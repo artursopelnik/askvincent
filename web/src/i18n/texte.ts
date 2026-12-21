@@ -8,7 +8,7 @@ export type Sprache = (typeof SPRACHEN)[number];
 /** Jede Sprache hat ihre Domain und ihren Namen: Frag Vincent auf Deutsch, AskVincent international. */
 // Zahlungslink für Unterstützer (Stripe). Vor dem Start gegen den Live-Link tauschen.
 export const GITHUB = 'https://github.com/artursopelnik/askvincent';
-export const STRIPE = 'https://buy.stripe.com/test_aFa14oe29co78Hw9FU8k800';
+export const STRIPE = 'https://buy.stripe.com/28E14o8L2fSVfT672C7ss00';
 export const DOMAINS = { de: 'https://fragvincent.sotec.app', en: 'https://askvincent.sotec.app' } as const;
 export const MARKE = { de: { vorn: 'Frag', name: 'Frag Vincent' }, en: { vorn: 'Ask', name: 'AskVincent' } } as const;
 
