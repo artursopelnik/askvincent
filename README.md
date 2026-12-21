@@ -22,6 +22,23 @@ Vincent finds the filler phrases and AI patterns that make a text interchangeabl
 
 ![Before: a book blurb with "In a world where", "delves into", "Ultimately" and "journey of self-discovery" marked. After: the same facts, plainly told, marked Unique](docs/before-after.png)
 
+## Meet Vincent
+
+Vincent reads your text the way an editor would and tells you what he thinks.
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="web/public/vincent/neutral.svg" width="140" height="140" alt="Vincent in his straw hat, looking at your text"></td>
+    <td align="center"><img src="web/public/vincent/zufrieden.svg" width="140" height="140" alt="Vincent smiling with his eyes closed, next to a yellow check mark"></td>
+    <td align="center"><img src="web/public/vincent/skeptisch.svg" width="140" height="140" alt="Vincent with one eyebrow raised, holding a red pencil"></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Let me see.</b><br>Checking your text</td>
+    <td align="center"><b>Unique</b><br>Score 90 and up</td>
+    <td align="center"><b>Lots of filler</b><br>Time for the red pencil</td>
+  </tr>
+</table>
+
 ## Try it
 
 **In the browser.** Paste a text, open a PDF or enter a URL. Texts are checked only in your browser.
