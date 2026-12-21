@@ -33,7 +33,9 @@ const alternativen = seite ? SPRACHEN.map((s) => ({ s, href: adresse(seite.seite
     <link rel="canonical" href={canonical}>
     {alternativen.map((a) => <link rel="alternate" hreflang={a.s} href={a.href} />)}
     {seite && <link rel="alternate" hreflang="x-default" href={adresse(seite.seite, 'en')} />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     {preload.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <meta name="theme-color" content="#172748">
     <meta property="og:type" content="website">
