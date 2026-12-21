@@ -8,7 +8,7 @@
     "dev": "node scripts/sync-engine.mjs && astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test test/*.test.mjs test/*.test.js",
     "test:e2e": "playwright test",
     "postbuild": "node scripts/no-orphans.mjs dist"
   },

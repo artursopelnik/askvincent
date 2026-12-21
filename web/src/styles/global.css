@@ -61,6 +61,13 @@ th { font-size: 14px; font-weight: 600; color: var(--muted); }
 .sprung .wert { font-family: var(--serif); font-size: 40px; line-height: 1; }
 .sprung .wert.alt { color: var(--red); }
 .sprung .wert.neu { color: #1E6B3A; }
+.sprung.gleich .wert { color: var(--ink); }
+.sprung.gesunken .wert.alt { color: var(--ink); }
+.sprung.gesunken .wert.neu { color: var(--red); }
+#vergleich:has(.gleich) { border-left-color: var(--muted); }
+#vergleich:has(.gesunken) { border-left-color: var(--red); }
+.unterschied-text del { color: var(--red); background: #FBE9E5; }
+.unterschied-text ins { color: #1E6B3A; background: #E6F3E8; text-decoration: none; font-weight: 600; }
 .sprung .pfeil { font-size: 28px; line-height: 1.2; color: var(--muted); }
 .sprung-hinweis { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--body); text-wrap: pretty; }
 

@@ -84,6 +84,8 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
         <h2 id="ergebnis-titel" tabindex="-1">{t.ergebnisTitel}</h2>
         <p id="ergebnis-summe" class="gedimmt"></p>
         <Scale value={0} id="ergebnis-skala" lang={lang} />
+        <button type="button" id="bild" class="knopf-link">{t.bildKopieren}</button>
+        <p id="bild-status" class="klein" role="status" aria-live="polite"></p>
       </div>
     </div>
     <div id="ergebnis-teile" class="teile" role="group" aria-label={lang === 'de' ? 'Teile der Seite' : 'Parts of the page'} hidden></div>
@@ -95,12 +97,24 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
     </div>
     <div class="mit-ki" id="mit-ki">
       <div id="vergleich" class="sprung-box" role="status" aria-live="polite"></div>
+      <div id="unterschied" class="unterschied" hidden>
+        <h3 id="unterschied-titel">{t.unterschiedTitel}</h3>
+        <p id="unterschied-anteil" class="klein"></p>
+        <div id="unterschied-text" class="unterschied-text" role="region" aria-labelledby="unterschied-titel" tabindex="0"></div>
+        <button type="button" id="neu-kopieren" class="knopf-rand">{t.neuKopieren}</button>
+      </div>
       <p id="komplett-text" class="klein gedimmt">{t.komplettText}</p>
       <div class="aktionen">
         <button type="button" id="komplett" class="knopf-dunkel" aria-expanded="false" aria-controls="anleitung">{t.komplett}</button>
         <button type="button" id="umschreiben" class="knopf-link dunkel">{t.sicher}</button>
+        <button type="button" id="bearbeiten" class="knopf-link dunkel" aria-expanded="false" aria-controls="bearbeiten-feld">{t.bearbeiten}</button>
         <button type="button" id="zurueck" class="knopf-link dunkel" hidden>{t.zurueck}</button>
       </div>
+      <form id="bearbeiten-feld" class="bearbeiten-feld" novalidate hidden>
+        <label for="bearbeiten-text">{t.bearbeitenLabel}</label>
+        <textarea id="bearbeiten-text" rows="8"></textarea>
+        <button type="submit" class="knopf-dunkel">{t.erneutPruefen}</button>
+      </form>
       <ol id="anleitung" class="anleitung" hidden>
         <li>
           <p>{t.schritt1}</p>
@@ -330,6 +344,8 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   .ergebnis-kopf .score { margin: 0; display: grid; justify-items: center; line-height: 1.3; }
   .urteil > :global(.scale) { margin-top: 18px; }
   .ergebnis-kopf h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.1; }
+  #bild { margin-top: 6px; padding: 0; }
+  #neu-kopieren { padding: 0 16px; }
   .ergebnis-kopf p { margin: 4px 0 0; }
   .score-zahl { font-family: var(--serif); font-size: clamp(84px, 12vw, 112px); line-height: 1; min-width: 1.6em; text-align: center; color: var(--ink); }
   @media (max-width: 640px) { .ergebnis-kopf { grid-template-columns: minmax(0, 1fr); justify-content: stretch; } .urteil { text-align: center; } }
@@ -374,6 +390,10 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   #aktion-status { padding: 10px 14px; border-radius: 6px; background: #fff; border-left: 3px solid var(--blue); }
   .sprung-box:empty { display: none; }
   .sprung-box { margin: 0 0 20px; padding: 16px 18px; border-radius: 8px; background: #fff; border-left: 4px solid #1E6B3A; }
+  .unterschied p { margin: 0; }
+  .unterschied-text { position: relative; margin: 12px 0 16px; padding: 14px 18px; border-radius: 8px; background: #fff; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 360px; overflow: auto; }
+  .bearbeiten-feld { display: grid; gap: 10px; justify-items: start; }
+  .bearbeiten-feld label { font-weight: 600; }
   .anleitung { margin: 20px 0 0; padding-left: 22px; display: grid; gap: 22px; }
   .anleitung > li { padding-left: 4px; }
   .anleitung p { margin: 0 0 10px; }

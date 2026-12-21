@@ -41,6 +41,11 @@ Für den Reiter „Website“ läuft im selben Container ein kleiner Node-Dienst
 - Limit: `SEITEN_AM_TAG` (Standard 5) je Besucher, im Speicher, nach einem Neustart wieder bei null.
 - Tests: `cd server && npm test`.
 
+## Ergebnis vergleichen und zeigen
+
+- `src/lib/unterschied.js` vergleicht zwei Fassungen Wort für Wort, `src/lib/bild.js` zeichnet Score und Einstufung als PNG. Beides läuft im Browser, gespeichert wird nichts.
+- Tests: `npm test`. Browsertests gegen den Build: `npm run build`, dann `npm run test:e2e` (einmal vorher `npx playwright install`).
+
 ## Deployment auf Coolify
 
 1. Repo in Coolify als neue Ressource anlegen, Build-Typ **Dockerfile**, Base Directory `/web`, Dockerfile Location `/Dockerfile` (relativ zum Base Directory).

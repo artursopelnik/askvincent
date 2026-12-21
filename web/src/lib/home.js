@@ -3,6 +3,8 @@ import { compileRules, checkWithRules, rewriteWithRules, rewritePrompt, erkenneS
 import rulesDe from './rules-de.json';
 import rulesEn from './rules-en.json';
 import { scalePos } from './scale.js';
+import { unterschied } from './unterschied.js';
+import { ergebnisBild } from './bild.js';
 
 const $ = (id) => document.getElementById(id);
 const T = JSON.parse($('i18n').textContent);
@@ -83,6 +85,8 @@ let aktuell = '';
 let vorher = null;
 let istSeite = false;
 let letzterScore = null;
+let letztesUrteil = '';
+const zuKurz = (text) => (text.match(/\p{L}[\p{L}\p{N}'-]*/gu) || []).length < 25;
 
 // Je Regel eine Nummer, in der Reihenfolge des ersten Vorkommens im Text
 function nummern(findings) {
@@ -129,6 +133,8 @@ function zeige(text, r, quelle = '', { fokus = true, magie = [], hinweis = '' } 
   // Bei einer Website steht dabei, zu welchem Teil Score und Zahl gehören
   $('ergebnis-summe').textContent = `${textName ? `${textName}: ` : ''}${summe}${r.floorOpen ? `. ${T.groberFehler}` : ''}`;
   letzterScore = r.vincentValue;
+  letztesUrteil = T.urteile[r.verdict];
+  $('bild-status').textContent = '';
   $('ergebnis-wert').textContent = String(r.vincentValue);
   $('ergebnis-wert').style.color = COLORS[r.verdict];
   const skala = $('ergebnis-skala');
@@ -189,18 +195,28 @@ document.addEventListener('click', (e) => {
   if (a && $('textbox').classList.contains('zu')) aufklappen(true);
 }, true);
 
-function textPruefen(text, { behalten = false, ...anzeige } = {}) {
-  if (!behalten) { $('vergleich').innerHTML = ''; $('anleitung').hidden = true; $('komplett').setAttribute('aria-expanded', 'false'); }
+// Alles, was zum vorigen Ergebnis gehört, vor einem neuen wegräumen
+function aufraeumen() {
+  $('vergleich').innerHTML = '';
+  $('unterschied').hidden = true;
+  for (const [knopf, bereich] of [['komplett', 'anleitung'], ['bearbeiten', 'bearbeiten-feld']]) {
+    $(bereich).hidden = true;
+    $(knopf).setAttribute('aria-expanded', 'false');
+  }
+  vorher = null;
+  $('zurueck').hidden = true;
+  $('aenderungen').hidden = true;
+  status('');
+}
+
+function textPruefen(text, anzeige) {
+  aufraeumen();
   istSeite = false;
   textName = '';
   // Sprache selbst erkennen: ein englischer Text bekommt die englischen Regeln
   const erkannt = erkenneSprache(text);
   setzeSprache(erkannt === 'de' || erkannt === 'en' ? erkannt : LANG);
   $('ergebnis-teile').hidden = true;
-  vorher = null;
-  $('zurueck').hidden = true;
-  $('aenderungen').hidden = true;
-  status('');
   zeige(text, check(text), sprache !== LANG ? T.textAndereSprache : '', anzeige);
 }
 
@@ -250,14 +266,14 @@ $('form-text').addEventListener('submit', (e) => {
     $('form-url').requestSubmit();
     return;
   }
-  const woerter = (text.match(/\p{L}[\p{L}\p{N}'-]*/gu) || []).length;
-  if (woerter < 25) {
+  if (zuKurz(text)) {
     meldung(T.zuKurz);
     $('eingabe').focus();
     return;
   }
   if (nurDeEn(text)) { nichtPruefbar(); return; }
   meldung('');
+  setzeSprache(LANG);
   textPruefen(text);
 });
 
@@ -295,9 +311,7 @@ $('form-url').addEventListener('submit', async (e) => {
     const schwach = teile.reduce((a, b) => (b.r.vincentValue < a.r.vincentValue || (b.r.floorOpen && !a.r.floorOpen) ? b : a));
     istSeite = true;
     geprueft = daten.url || adresse;
-    vorher = null;
-    $('zurueck').hidden = true;
-    $('aenderungen').hidden = true;
+    aufraeumen();
     const liste = $('ergebnis-teile');
     const name = (t) => T.teile[t.art] || t.art;
     const zeigeTeil = (t, fokus) => {
@@ -346,8 +360,28 @@ document.addEventListener('click', (e) => {
 });
 
 // ---------- Komplett umschreiben ----------
+/** Nach jeder neuen Fassung: Score vorher und nachher, die Änderungen im Text und der Weg zurück. */
+function vergleiche(altText, altScore, hinweis) {
+  zeigeSprung(altScore, letzterScore, hinweis);
+  const u = unterschied(altText, aktuell);
+  const prozent = u && (u.anteil < 1 ? T.unterEins : u.anteil === 100 ? 100 : Math.min(99, Math.round(u.anteil)));
+  $('unterschied-anteil').textContent = u ? T.anteil.replace('{n}', prozent).replace('{stellen}', n(u.stellen, ...T.stelle)) : T.zuVielGeaendert;
+  $('unterschied-text').hidden = !u;
+  // Leerraum bleibt außerhalb der Markierung
+  const marke = (tag, wort, text) => `<${tag}><span class="visually-hidden">${esc(wort)} </span>${esc(text.trimEnd())}</${tag}>`;
+  $('unterschied-text').innerHTML = (u?.teile ?? []).map(({ art, text }) => {
+    if (art === 'weg') return ` ${marke('del', T.gestrichen, text)} `;
+    return art === 'neu' ? marke('ins', T.ergaenzt, text) + text.slice(text.trimEnd().length) : esc(text);
+  }).join('').replace(/ {2,}/g, ' ').replace(/\n /g, '\n').trim();
+  $('unterschied-text').scrollTop = 0;
+  $('unterschied').hidden = false;
+  vorher = altText;
+  $('zurueck').hidden = false;
+}
+
 function zeigeSprung(alt, neu, hinweis) {
-  $('vergleich').innerHTML = `<div class="sprung" aria-label="${esc(`${T.scoreWort}: ${T.vorherWort} ${alt}, ${T.nachherWort} ${neu}`)}" role="img">
+  const richtung = neu < alt ? ' gesunken' : neu === alt ? ' gleich' : '';
+  $('vergleich').innerHTML = `<div class="sprung${richtung}" aria-label="${esc(`${T.scoreWort}: ${T.vorherWort} ${alt}, ${T.nachherWort} ${neu}`)}" role="img">
     <div><span class="etikett">${esc(T.vorherWort)}</span><span class="wert alt">${alt}</span></div>
     <span class="pfeil" aria-hidden="true">→</span>
     <div><span class="etikett">${esc(T.nachherWort)}</span><span class="wert neu">${neu}</span></div>
@@ -361,9 +395,7 @@ $('komplett').addEventListener('click', () => {
     const alt = aktuell;
     $('eingabe').value = T.beispielNachher;
     textPruefen(T.beispielNachher);
-    zeigeSprung(scoreVorher, letzterScore, T.demo);
-    vorher = alt;
-    $('zurueck').hidden = false;
+    vergleiche(alt, scoreVorher, T.demo);
     return;
   }
   const auf = $('anleitung').hidden;
@@ -374,17 +406,70 @@ $('komplett').addEventListener('click', () => {
 
 $('ki-pruefen').addEventListener('click', () => {
   const neu = $('ki-ergebnis').value.trim();
-  if ((neu.match(/\p{L}[\p{L}\p{N}'-]*/gu) || []).length < 25) { status(T.kiZuKurz); $('ki-ergebnis').focus(); return; }
+  if (zuKurz(neu)) { status(T.kiZuKurz); $('ki-ergebnis').focus(); return; }
+  neueFassung(neu, () => T.vergleich);
+  $('ki-ergebnis').value = '';
+});
+
+/** Eine Fassung, die jemand selbst mitbringt: prüfen und mit der davor vergleichen, in derselben Sprache. */
+function neueFassung(neu, hinweis) {
   const scoreVorher = letzterScore;
   const alt = aktuell;
+  beispielModus = false;
   $('eingabe').value = neu;
-  textPruefen(neu, { behalten: true });
-  $('anleitung').hidden = true;
-  $('komplett').setAttribute('aria-expanded', 'false');
-  zeigeSprung(scoreVorher, letzterScore, T.vergleich);
-  vorher = alt;
-  $('zurueck').hidden = false;
-  $('ki-ergebnis').value = '';
+  textPruefen(neu);
+  vergleiche(alt, scoreVorher, hinweis(scoreVorher, letzterScore));
+}
+
+// ---------- Text hier bearbeiten und erneut prüfen ----------
+$('bearbeiten').addEventListener('click', () => {
+  const auf = $('bearbeiten-feld').hidden;
+  $('bearbeiten-feld').hidden = !auf;
+  $('bearbeiten').setAttribute('aria-expanded', String(auf));
+  if (!auf) return;
+  $('bearbeiten-text').value = aktuell;
+  $('bearbeiten-text').focus();
+});
+
+$('bearbeiten-feld').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const neu = $('bearbeiten-text').value.trim();
+  const fehler = zuKurz(neu) ? T.zuKurz : unterschied(aktuell, neu)?.stellen === 0 ? T.unveraendert : '';
+  if (fehler) { status(fehler); $('bearbeiten-text').focus(); return; }
+  neueFassung(neu, (alt, jetzt) => T.erneut.replace('{alt}', alt).replace('{neu}', jetzt));
+});
+
+$('neu-kopieren').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(aktuell);
+    status(T.textKopiert);
+  } catch {
+    insFeld(aktuell);
+    status(T.textNichtKopiert);
+  }
+});
+
+// ---------- Ergebnis als Bild, nur Score und Einstufung ----------
+$('bild').addEventListener('click', async () => {
+  const wert = letzterScore;
+  const melde = (s) => { if (wert === letzterScore) $('bild-status').textContent = s; };
+  const bild = ergebnisBild({ wert, urteil: letztesUrteil, vorn: T.vorn, scoreWort: T.scoreWort, von100: T.von100, domain: T.domain.replace('https://', '') });
+  try {
+    // Safari verlangt das Versprechen direkt im Klick, nicht erst das fertige Bild
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': bild })]);
+    melde(T.bildKopiert);
+  } catch {
+    try {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(await bild);
+      link.download = `vincent-score-${wert}.png`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+      melde(T.bildGeladen);
+    } catch {
+      melde(T.bildFehler);
+    }
+  }
 });
 
 $('eingabe').addEventListener('input', () => { beispielModus = false; });
@@ -407,9 +492,7 @@ function stelleUmschreiben(regel, herkunft, quelle) {
   const alt = aktuell;
   $('eingabe').value = neu;
   textPruefen(neu, { fokus: false, magie });
-  zeigeSprung(scoreVorher, letzterScore, T.stelleDemo);
-  vorher = alt;
-  $('zurueck').hidden = false;
+  vergleiche(alt, scoreVorher, T.stelleDemo);
   status(fmt(T.stelleFertig, letzterScore));
   // Fokus bleibt dort, wo gearbeitet wird
   const ziel = document.querySelector('.ergebnis-text .magie');
@@ -432,11 +515,11 @@ $('umschreiben').addEventListener('click', () => {
     status(fmt(T.nichtsSicher, n(w.left.length, ...T.bleibt)));
     return;
   }
+  const scoreVorher = letzterScore;
   const alt = aktuell;
   $('eingabe').value = w.text;
   textPruefen(w.text);
-  vorher = alt;
-  $('zurueck').hidden = false;
+  vergleiche(alt, scoreVorher, T.sicherHinweis);
   const liste = $('aenderungen');
   liste.innerHTML = w.applied.map((a) => `<li>${esc(a.name)}: ${q(a.vorher)} ${a.nachher ? `${T.wird} ${q(a.nachher)}` : T.faelltWeg}</li>`).join('');
   liste.hidden = false;
@@ -458,13 +541,18 @@ $('auftrag').addEventListener('click', async () => {
     await navigator.clipboard.writeText(prompt);
     status(fmt(T.kopiert, n(offen.filter((f) => f.length > 0).length, ...T.stelle)));
   } catch {
-    zeigeTab(tabs[0], false);
-    $('eingabe').value = prompt;
-    $('eingabe').focus();
-    $('eingabe').select();
+    insFeld(prompt);
     status(T.nichtKopiert);
   }
 });
+
+// Wenn die Zwischenablage nicht geht: Text ins Eingabefeld und markieren
+function insFeld(text) {
+  zeigeTab(tabs[0], false);
+  $('eingabe').value = text;
+  $('eingabe').focus();
+  $('eingabe').select();
+}
 
 // ---------- Text aus dem Lesezeichen ----------
 // Der Text steht im Hash und geht deshalb nie an den Server.
