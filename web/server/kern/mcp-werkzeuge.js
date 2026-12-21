@@ -39,7 +39,7 @@ const ergebnis = (daten) => ({
 });
 const fehler = (text) => ({ content: [{ type: 'text', text }], isError: true });
 
-const ANNO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true };
+const ANNO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
 /**
  * Meldet die Werkzeuge an einem McpServer an.

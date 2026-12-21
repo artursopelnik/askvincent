@@ -212,7 +212,7 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
             <dd>
               {v.text}
               {v.code && <code class="klein-code">{v.code}</code>}
-              {v.link && <a class="knopf-gelb app-knopf" href={v.link}>{v.linkText}</a>}
+              {v.link && <a class="knopf-gelb app-knopf" href={v.link} target={v.link.startsWith('https:') ? '_blank' : undefined} rel={v.link.startsWith('https:') ? 'noopener noreferrer' : undefined} data-mitkopieren={v.kopiert ? 'verbinden-adresse' : undefined}>{v.linkText}</a>}
             </dd>
           </div>
         ))}
@@ -288,8 +288,8 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   .vorschau .alt { color: #B8C2D6; }
   .vorschau .alt .etikett { color: #F2A795; }
   .vorschau .alt mark { background: none; color: #F7F8FB; text-decoration: line-through; text-decoration-color: #F2A795; text-decoration-thickness: 2px; }
-  .vorschau .neu { position: relative; padding: 10px 12px 12px; border-radius: 8px; background: var(--paper); color: var(--ink); font-weight: 500; }
-  .vorschau .neu::before { content: ""; position: absolute; left: 18px; top: -7px; border: 7px solid transparent; border-top: 0; border-bottom-color: var(--paper); }
+  /* Ohne Sprechblasen-Pfeil: der gelbe Streifen zeigt die bessere Fassung, auf jeder Breite gleich */
+  .vorschau .neu { padding: 10px 12px 12px 14px; border-radius: 8px; border-left: 4px solid var(--yellow); background: var(--paper); color: var(--ink); font-weight: 500; }
   .vorschau .neu .etikett { color: var(--blue); }
   .vorschau > p { margin-top: 14px; }
   /* Umschalter: ein gelber Schieber gleitet unter die gewählte Seite */
@@ -438,7 +438,7 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   .apps dt { font-weight: 600; }
   .apps dd { margin: 0; color: #C9D2E3; overflow-wrap: anywhere; }
   .klein-code { display: block; margin-top: 6px; font-family: var(--mono); font-size: 12.5px; color: #F7F8FB; overflow-wrap: anywhere; }
-  .verbinden a.app-knopf { display: inline-flex; margin-top: 8px; min-height: 40px; padding: 0 14px; font-size: 15px; color: var(--night); text-decoration: none; }
+  .verbinden a.app-knopf { display: flex; width: fit-content; margin-top: 8px; min-height: 40px; padding: 0 14px; font-size: 15px; color: var(--night); text-decoration: none; }
   @media (max-width: 560px) { .verbinden > li { padding: 20px 18px; } .code-zeile code { font-size: 12.5px; } .apps div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
   .verbinden-danach { margin: 20px 0 6px; font-family: var(--serif); font-size: 22px; }
   .fuss { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; padding-top: 56px; padding-bottom: 32px; font-size: 15px; color: var(--muted); }

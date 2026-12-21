@@ -489,6 +489,14 @@ if (linkUrl && /^https?:\/\//i.test(linkUrl)) {
 }
 
 // ---------- Kopieren im Abschnitt Deine KI ----------
+// Verbinden-Knöpfe ohne Vorausfüllen (ChatGPT): Adresse kopieren, der Link öffnet normal weiter.
+for (const link of document.querySelectorAll('[data-mitkopieren]')) {
+  link.addEventListener('click', () => {
+    const text = document.getElementById(link.dataset.mitkopieren)?.textContent ?? '';
+    navigator.clipboard?.writeText(text).catch(() => {});
+  });
+}
+
 for (const knopf of document.querySelectorAll('[data-kopieren]')) {
   knopf.addEventListener('click', async () => {
     const text = document.getElementById(knopf.dataset.kopieren)?.textContent ?? '';

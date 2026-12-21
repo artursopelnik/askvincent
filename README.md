@@ -35,8 +35,8 @@ https://fragvincent.sotec.app/mcp
 | Where | How |
 |---|---|
 | Claude Code | `/plugin install askvincent --marketplace artursopelnik/askvincent` brings the MCP server and the skill, and `/plugin marketplace update askvincent` keeps both current |
-| Claude | Settings, Connectors, add custom connector, paste the address |
-| ChatGPT | On the web, turn on developer mode, then add a custom MCP server with the address, no sign-in (Plus and up) |
+| Claude | [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=AskVincent&connectorUrl=https%3A%2F%2Faskvincent.sotec.app%2Fmcp), name and address are filled in |
+| ChatGPT | Open [Plugins](https://chatgpt.com/plugins), "+", Add custom MCP server, paste the address, no authentication |
 | Cursor | [Add to Cursor](https://cursor.com/en/install-mcp?name=askvincent&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vZnJhZ3ZpbmNlbnQuc290ZWMuYXBwL21jcCJ9) or paste the address into your MCP settings |
 
 Then add one line to `CLAUDE.md`, `AGENTS.md`, `.cursorrules` or your project instructions. The rules live with Vincent, so they stay current:
