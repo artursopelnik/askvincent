@@ -50,7 +50,7 @@ const alternativen = seite ? SPRACHEN.map((s) => ({ s, href: adresse(seite.seite
     <meta property="og:site_name" content={lang === 'en' ? 'AskVincent' : 'Frag Vincent'}>
     <meta name="twitter:card" content="summary_large_image">
     <!-- Reichweitenmessung mit Umami: eigener Server, ohne Cookies (siehe Datenschutz) -->
-    <script defer src="https://umami.sotec.app/script.js" data-website-id="b7c99f1e-edef-4aec-9695-37511140d345" data-do-not-track="true" data-exclude-search="true" data-exclude-hash="true"></script>
+    <script is:inline defer src="https://umami.sotec.app/script.js" data-website-id="b7c99f1e-edef-4aec-9695-37511140d345" data-do-not-track="true" data-exclude-search="true" data-exclude-hash="true"></script>
   </head>
   <body>
     <a class="skip-link" href="#inhalt">{lang === 'en' ? 'Skip to content' : 'Zum Inhalt springen'}</a>
