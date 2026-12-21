@@ -27,6 +27,7 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
     <p class="lead">{t.lead}</p>
     <ul class="vorteile">{t.vorteile.map((v) => <li>{v}</li>)}</ul>
 
+    <div class="hero-vincent" aria-hidden="true"><img src="/vincent/neutral.svg" alt="" width="200" height="200" decoding="async"><span>{lang === 'de' ? 'Zeig mal her.' : 'Let me see.'}</span></div>
     <div class="karte">
       <div role="tablist" aria-label={t.tabsLabel} class="tabs" data-aktiv="0">
         <span class="schieber" aria-hidden="true"></span>
@@ -79,7 +80,7 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   <div class="ergebnis-karte">
     <div class="ergebnis-kopf">
       <p class="klein gedimmt" id="ergebnis-quelle"></p>
-      <p class="score"><span class="klein gedimmt">{t.score}</span> <span id="ergebnis-wert" class="score-zahl">0</span> <span class="klein gedimmt">{t.von100}</span></p>
+      <p class="score"><img id="ergebnis-vincent" class="ergebnis-vincent" src="/vincent/neutral.svg" alt="" width="88" height="88"><span class="klein gedimmt">{t.score}</span> <span id="ergebnis-wert" class="score-zahl">0</span> <span class="klein gedimmt">{t.von100}</span></p>
       <div class="urteil">
         <h2 id="ergebnis-titel" tabindex="-1">{t.ergebnisTitel}</h2>
         <p id="ergebnis-summe" class="gedimmt"></p>
@@ -281,6 +282,13 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   /* Das Bild bleibt als Stimmung, der Schleier sorgt für genug Kontrast unter dem Text */
   .hero-schleier { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 22, 44, .97) 0%, rgba(14, 22, 44, .95) 55%, rgba(14, 22, 44, .82) 100%); }
   .hero-innen { position: relative; padding-top: 8px; padding-bottom: 48px; }
+  /* Maskottchen: nur wo Platz ist, rechts neben der Überschrift */
+  .hero-vincent { position: absolute; right: 24px; margin-top: 8px; width: 200px; display: grid; justify-items: center; gap: 14px; }
+  .hero-vincent img { width: 200px; height: 200px; filter: drop-shadow(0 8px 20px rgba(0, 0, 0, .4)); }
+  .hero-vincent span { position: relative; padding: 8px 14px; border-radius: 12px; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 20px; }
+  .hero-vincent span::before { content: ""; position: absolute; left: 50%; top: -8px; margin-left: -8px; border: 8px solid transparent; border-top: 0; border-bottom-color: var(--paper); }
+  @media (max-width: 1100px) { .hero-vincent { display: none; } }
+  .ergebnis-vincent { width: 88px; height: 88px; margin-bottom: 6px; }
   @media (prefers-reduced-motion: no-preference) { :global(html) { scroll-behavior: smooth; } }
   .vertrauen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
   .vertrauen li { border-top: 3px solid var(--yellow); padding-top: 14px; }

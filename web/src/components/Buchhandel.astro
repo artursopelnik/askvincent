@@ -126,7 +126,7 @@ if (buecher[1].r.verdict === 'Einzigartig') throw new Error(`Buchhandel (${lang}
           <p class="klappe">{b.text}</p>
           {b.r.verdict === 'Einzigartig' ? (
             <details class="vincent">
-              <summary><span class="punkt" aria-hidden="true"></span>{T.sagt}: <strong>{T.einzigartig}</strong> <span class="wert">{b.r.vincentValue} {T.von100}</span></summary>
+              <summary><img class="vincent-bild" src="/vincent/zufrieden.svg" alt="" width="32" height="32">{T.sagt}: <strong>{T.einzigartig}</strong> <span class="wert">{b.r.vincentValue} {T.von100}</span></summary>
               <p>{T.geprueft}: {b.r.words} {T.woerter}, {T.floskeln(b.zahl)}. {T.stand} {datum}. {T.stilNicht}</p>
             </details>
           ) : (
@@ -175,7 +175,7 @@ if (buecher[1].r.verdict === 'Einzigartig') throw new Error(`Buchhandel (${lang}
   .vincent summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 44px; padding: 6px 14px; box-sizing: border-box; color: var(--ink); }
   .vincent summary::-webkit-details-marker { display: none; }
   .vincent summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 10px; }
-  .vincent .punkt { width: 12px; height: 12px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 2px var(--night); }
+  .vincent .vincent-bild { width: 32px; height: 32px; }
   .vincent .wert { color: var(--muted); font-size: 15px; }
   .vincent p { margin: 0; padding: 0 14px 12px; font-size: 15px; line-height: 1.5; }
   .leer { margin: 14px 0 0; font-size: 15px; color: var(--muted); }

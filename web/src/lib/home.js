@@ -136,6 +136,8 @@ function zeige(text, r, quelle = '', { fokus = true, magie = [], hinweis = '' } 
   letztesUrteil = T.urteile[r.verdict];
   $('bild-status').textContent = '';
   $('ergebnis-wert').textContent = String(r.vincentValue);
+  // Vincent zeigt das Urteil: zufrieden ab 90, Stift bei vielen Floskeln
+  $('ergebnis-vincent').src = `/vincent/${r.verdict === 'Einzigartig' ? 'zufrieden' : r.verdict === 'Viele Floskeln' ? 'skeptisch' : 'neutral'}.svg`;
   $('ergebnis-wert').style.color = COLORS[r.verdict];
   const skala = $('ergebnis-skala');
   skala.setAttribute('aria-label', fmt(T.wertLabel, r.vincentValue));
