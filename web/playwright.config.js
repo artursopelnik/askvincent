@@ -6,7 +6,8 @@ export default defineConfig({
   testDir: 'e2e',
   workers: 4,
   use: { baseURL: `http://localhost:${port}`, locale: 'de-DE', contextOptions: { reducedMotion: 'reduce' } },
-  webServer: { command: `npx astro preview --port ${port}`, port, reuseExistingServer: false },
+  // --ignore-lock: Sonst startet Astro 7 die Vorschau bei KI-Agenten im Hintergrund, und sie bliebe nach den Tests offen
+  webServer: { command: `npx astro preview --ignore-lock --port ${port}`, port, reuseExistingServer: false },
   projects: [
     { name: 'computer', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 }, permissions: ['clipboard-read', 'clipboard-write'] } },
     { name: 'handy', use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, permissions: ['clipboard-read', 'clipboard-write'] } },

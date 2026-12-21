@@ -33,7 +33,7 @@ async function pdf(buf) {
   pdfjs.GlobalWorkerOptions.workerSrc = worker;
   let dok;
   try {
-    dok = await pdfjs.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise;
+    dok = await pdfjs.getDocument({ data: new Uint8Array(buf) }).promise;
   } catch (e) {
     throw new DateiFehler(e?.name === 'PasswordException' ? 'passwort' : 'kaputt');
   }
