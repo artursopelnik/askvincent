@@ -116,21 +116,24 @@ function marked(text, findings, nr, magie = []) {
   return html + esc(text.slice(pos));
 }
 
-function zeige(text, r, quelle = '', { fokus = true, magie = [] } = {}) {
+function zeige(text, r, quelle = '', { fokus = true, magie = [], hinweis = '' } = {}) {
   aktuell = text;
   $('ergebnis').hidden = false;
   $('ergebnis-quelle').textContent = quelle;
+  $('ergebnis-hinweis').textContent = hinweis;
   const titel = $('ergebnis-titel');
   titel.textContent = T.urteile[r.verdict];
   titel.style.color = COLORS[r.verdict];
   const zahl = r.findings.filter((f) => f.tier !== 'finish').length;
   const summe = zahl === 0 ? T.keineFloskeln : `${n(zahl, ...T.floskeln)} ${fmt(T.inWoertern, r.words)}`;
-  $('ergebnis-summe').textContent = r.floorOpen ? `${summe}. ${T.groberFehler}` : summe;
+  // Bei einer Website steht dabei, zu welchem Teil Score und Zahl gehören
+  $('ergebnis-summe').textContent = `${textName ? `${textName}: ` : ''}${summe}${r.floorOpen ? `. ${T.groberFehler}` : ''}`;
   letzterScore = r.vincentValue;
   $('ergebnis-wert').textContent = String(r.vincentValue);
+  $('ergebnis-wert').style.color = COLORS[r.verdict];
   const skala = $('ergebnis-skala');
   skala.setAttribute('aria-label', fmt(T.wertLabel, r.vincentValue));
-  skala.querySelector('[data-fill]').style.clipPath = `inset(0 ${100 - scalePos(r.vincentValue)}% 0 0)`;
+  skala.style.setProperty('--pos', `${scalePos(r.vincentValue)}%`);
   $('funde-titel').hidden = r.findings.length === 0;
   // Je Regel ein Eintrag mit derselben Nummer wie im Text
   const nr = nummern(r.findings);
@@ -300,10 +303,14 @@ $('form-url').addEventListener('submit', async (e) => {
     const zeigeTeil = (t, fokus) => {
       textName = name(t);
       for (const b of liste.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.teil === String(teile.indexOf(t))));
-      zeige(t.text, t.r, [`${daten.titel || daten.url}: ${name(t)}.`, teile.length > 1 ? T.schlechtester : '', sprache !== LANG ? T.andereSprache : ''].filter(Boolean).join(' '), { fokus });
+      zeige(t.text, t.r, daten.titel || daten.url, { fokus, hinweis: [teile.length > 1 ? T.schlechtester : '', sprache !== LANG ? T.andereSprache : ''].filter(Boolean).join(' ') });
     };
-    // Nur bei mehreren Teilen Knöpfe zeigen: Antippen wechselt den gezeigten Text
-    liste.innerHTML = teile.length > 1 ? teile.map((t, i) => `<button type="button" data-teil="${i}" aria-pressed="false">${esc(name(t))}: <strong>${esc(T.urteile[t.r.verdict])}</strong>, ${t.r.vincentValue}</button>`).join('') : '';
+    // Nur bei mehreren Teilen Karten zeigen: Antippen wechselt den gezeigten Text, der schwächste trägt die Marke
+    const karte = (t, i) => {
+      const marke = t === schwach ? ` <span class="teil-marke">${esc(T.zaehlt)}</span>` : '';
+      return `<button type="button" data-teil="${i}" aria-pressed="false"${marke && ' class="zaehlt"'}><span class="teil-name">${esc(name(t))}</span> <span class="teil-score"><span class="teil-wert" style="color: ${COLORS[t.r.verdict]}">${t.r.vincentValue}</span>${marke}</span> <span>${esc(T.urteile[t.r.verdict])}</span></button>`;
+    };
+    liste.innerHTML = teile.length > 1 ? teile.map(karte).join('') : '';
     liste.hidden = teile.length < 2;
     liste.onclick = (e) => { const b = e.target.closest('button'); if (b) zeigeTeil(teile[Number(b.dataset.teil)], false); };
     zeigeTeil(schwach, true);

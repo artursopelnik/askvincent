@@ -1,21 +1,22 @@
 ---
 import { scalePos } from '../lib/scale.js';
 
-// Pinselstrich-Skala für den Vincent-Score (0 bis 100, höher ist besser).
-interface Props { value: number; width?: number; labels?: boolean; id?: string; lang?: 'de' | 'en' }
-const { value, width = 280, labels = true, id, lang = 'de' } = Astro.props;
+// Pinselstrich-Skala für den Vincent-Score (0 bis 100, höher ist besser), mit Markierung beim Score.
+// Die Stelle steht in --pos, home.js setzt sie nach jeder Prüfung neu.
+interface Props { value: number; labels?: boolean; id?: string; lang?: 'de' | 'en' }
+const { value, labels = true, id, lang = 'de' } = Astro.props;
 const T = {
   de: { label: (v: number) => `Vincent-Score ${v} von 100`, stufen: ['Viele Floskeln', 'Ein paar', 'Einzigartig'] },
   en: { label: (v: number) => `Vincent score ${v} of 100`, stufen: ['Lots of filler', 'A little', 'Unique'] },
 }[lang];
 ---
-<div class="scale" style={`width: ${width}px`} id={id} role="img" aria-label={T.label(value)}>
+<div class="scale" style={`--pos: ${scalePos(value)}%`} id={id} role="img" aria-label={T.label(value)}>
   <div class="bar">
     <img src="/scale-track.svg" alt="" width="360" height="22">
-    <img class="fill" src="/scale-fill.svg" alt="" width="360" height="22" data-fill
-         style={`clip-path: inset(0 ${100 - scalePos(value)}% 0 0)`}>
+    <img class="fill" src="/scale-fill.svg" alt="" width="360" height="22">
     <span class="tick" style="left: 50%"></span>
     <span class="tick" style="left: 75%"></span>
+    <span class="marke"></span>
   </div>
   {labels && (
     <div class="labels" aria-hidden="true">
@@ -25,10 +26,17 @@ const T = {
 </div>
 
 <style>
-  .scale { display: inline-block; max-width: 100%; }
-  .bar { position: relative; height: 22px; }
+  .scale { max-width: 100%; }
+  .bar { position: relative; aspect-ratio: 360 / 22; }
   .bar img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .tick { position: absolute; top: 0; width: 1.5px; height: 22px; background: var(--muted); }
-  .labels { display: grid; grid-template-columns: 2fr 1fr 1fr; font-size: 12px; color: var(--muted); margin-top: 4px; }
-  .labels span:nth-child(2), .labels span:nth-child(3) { text-align: center; }
+  .fill { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .tick { position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--muted); }
+  .marke { position: absolute; top: -5px; bottom: -5px; left: clamp(4px, var(--pos), 100% - 4px); width: 8px; box-sizing: border-box; transform: translateX(-50%); border: 2px solid #fff; border-radius: 999px; background: var(--night); box-shadow: 0 0 0 2px var(--night); }
+  .labels { display: grid; grid-template-columns: 2fr 1fr 1fr; font-size: 13px; color: var(--muted); margin-top: 9px; text-align: left; }
+  .labels span:nth-child(2) { text-align: center; }
+  .labels span:nth-child(3) { text-align: right; }
+  @media (prefers-reduced-motion: no-preference) {
+    .fill { transition: clip-path .4s ease-out; }
+    .marke { transition: left .4s ease-out; }
+  }
 </style>

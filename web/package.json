@@ -9,6 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "node --test test/*.test.mjs",
+    "test:e2e": "playwright test",
     "postbuild": "node scripts/no-orphans.mjs dist"
   },
   "dependencies": {
@@ -19,5 +20,8 @@
     "astro": "^5.18.2",
     "fflate": "^0.8.4",
     "pdfjs-dist": "^5.7.284"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
   }
 }

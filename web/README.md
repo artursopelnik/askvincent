@@ -9,6 +9,7 @@ npm install
 npm run dev        # Entwicklung
 npm run build      # Produktions-Build nach dist/
 npm run preview    # Build ansehen
+npm run test:e2e   # Browsertests gegen den Build (vorher npm run build)
 ```
 
 ## Wie die Prüfung funktioniert
