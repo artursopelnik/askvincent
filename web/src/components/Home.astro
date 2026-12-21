@@ -241,7 +241,7 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
         <code id="verbinden-regel">{t.verbindenRegel}</code>
         <button type="button" class="knopf-gelb kopier-knopf" data-kopieren="verbinden-regel" data-kopiert={t.kopiertKurz} aria-label={`${t.kopieren}: ${t.verbindenSchritt2}`}>{t.kopieren}</button>
       </div>
-      <p class="klein"><a href="/askvincent/SKILL.md">{t.skillAnsehen}</a></p>
+      <p class="klein"><a href="/askvincent/SKILL.md" target="_blank" rel="noopener">{t.skillAnsehen}<span class="visually-hidden">{lang === 'de' ? ' (öffnet in neuem Tab)' : ' (opens in a new tab)'}</span></a></p>
     </li>
   </ol>
   <p class="verbinden-danach">{t.verbindenDanach}</p>
