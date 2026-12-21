@@ -36,3 +36,32 @@ test('MCP über HTTP: prüft Text, sperrt interne Adressen, zählt Website-Prüf
     srv.close();
   }
 });
+
+test('MCP 2026-07-28: meldet den Skill, liefert ihn passend zum Manifest und prüft Texte', async () => {
+  const { createHash } = await import('node:crypto');
+  const srv = http.createServer((req, res) => mcpAnfrage(req, res, () => true));
+  await new Promise((ok) => srv.listen(0, '127.0.0.1', ok));
+  const url = `http://127.0.0.1:${srv.address().port}/mcp`;
+  const meta = { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientInfo': { name: 'test', version: '1' }, 'io.modelcontextprotocol/clientCapabilities': {} };
+  const rufe = async (method, params = {}, name) => {
+    const headers = { 'content-type': 'application/json', accept: 'application/json, text/event-stream', 'mcp-protocol-version': '2026-07-28', 'mcp-method': method };
+    if (name) headers['mcp-name'] = name;
+    const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params: { ...params, _meta: meta } }) });
+    return (await r.json()).result;
+  };
+  try {
+    const d = await rufe('server/discover');
+    assert.ok(d.capabilities.extensions['io.modelcontextprotocol/skills']);
+    const { skills } = await rufe('skills/list');
+    const s = skills.find((x) => x.frontmatter.name === 'askvincent');
+    assert.equal(s.uri, 'skill://askvincent/SKILL.md');
+    const datei = (await rufe('resources/read', { uri: s.uri }, s.uri)).contents[0].text;
+    const bytes = Buffer.from(datei, 'utf8');
+    assert.equal(bytes.length, s.resources[0].size);
+    assert.equal(`sha256:${createHash('sha256').update(bytes).digest('hex')}`, s.resources[0].digest);
+    const t = await rufe('tools/call', { name: 'check_text', arguments: { text: 'Es ist wichtig zu beachten, dass die Farbe zwei Tage trocknen muss.' } }, 'check_text');
+    assert.ok(daten(t).findings.length > 0);
+  } finally {
+    srv.close();
+  }
+});

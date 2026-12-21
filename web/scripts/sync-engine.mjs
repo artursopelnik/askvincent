@@ -20,4 +20,6 @@ for (const lang of ['de', 'en']) copyFileSync(`src/lib/rules-${lang}.json`, `ser
 // Skill zum Herunterladen auf der Website
 const skill = resolve(cli, '../plugins/askvincent/skills/askvincent/SKILL.md');
 if (existsSync(skill)) { mkdirSync('public/askvincent', { recursive: true }); copyFileSync(skill, 'public/askvincent/SKILL.md'); }
+// Derselbe Skill für den MCP-Server: Claude lädt ihn über Skills over MCP (dann per / auswählbar)
+if (existsSync(skill)) { mkdirSync('server/kern/skills/askvincent', { recursive: true }); copyFileSync(skill, 'server/kern/skills/askvincent/SKILL.md'); }
 console.log(`Kern und Regeln aus ${cli} übernommen.`);

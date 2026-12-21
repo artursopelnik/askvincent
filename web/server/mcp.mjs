@@ -3,6 +3,10 @@
 import { readFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+// Protokoll 2026-07-28 mit Skills over MCP: Claude zeigt den Skill dann im /-Menü
+import { McpServer as McpServerNeu, createMcpHandler } from '@modelcontextprotocol/server';
+import { loadSkills } from '@modelcontextprotocol/server/ext/skills/node';
+import { toNodeHandler } from '@modelcontextprotocol/node';
 import { compileRules, checkWithRules, rewriteWithRules, erkenneSprache } from './kern/core.js';
 import { werkzeugeAnmelden } from './kern/mcp-werkzeuge.js';
 import { seiteLaden } from './seite.mjs';
@@ -13,8 +17,7 @@ const REGELN = {
 };
 export const MAX_KOERPER = 256 * 1024;
 
-function serverFuer(darfSeite) {
-  const server = new McpServer({
+const INFO = {
     name: 'askvincent',
     title: 'Frag Vincent',
     version: '1.0.1',
@@ -24,14 +27,32 @@ function serverFuer(darfSeite) {
       { src: 'https://fragvincent.sotec.app/icon-192.png', mimeType: 'image/png', sizes: ['192x192'] },
       { src: 'https://fragvincent.sotec.app/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] },
     ],
-  }, {
-    instructions: 'AskVincent prüft Texte auf Floskeln und KI-Muster, ohne Sprachmodell. Ablauf: check_text, dann die Fundstellen selbst umschreiben, dann erneut check_text. Höchstens drei Runden, Fakten nie ändern. Texte werden nicht gespeichert.',
-  });
+};
+const ANWEISUNG = 'AskVincent prüft Texte auf Floskeln und KI-Muster, ohne Sprachmodell. Ablauf: check_text, dann die Fundstellen selbst umschreiben, dann erneut check_text. Höchstens drei Runden, Fakten nie ändern. Texte werden nicht gespeichert. Der Skill askvincent beschreibt den Ablauf genauer.';
+const SKILLS = await loadSkills(new URL('./kern/skills', import.meta.url).pathname);
+
+function werkzeuge(server, darfSeite) {
   werkzeugeAnmelden(server, {
     checkWithRules, rewriteWithRules, erkenneSprache, regeln: (l) => REGELN[l] ?? REGELN.de, seiteLaden, darfSeite,
     quelle: 'fragvincent.sotec.app/mcp',
   });
   return server;
+}
+// Ältere Clients (initialize, 2025er Protokoll): unverändert über SDK 1 mit reinen JSON-Antworten, z. B. ArtOS
+const serverFuer = (darfSeite) => werkzeuge(new McpServer(INFO, { instructions: ANWEISUNG }), darfSeite);
+
+// Neue Clients (2026-07-28): SDK 2 mit Skill. darfSeite hängt am Besucher, deshalb pro Anfrage ein Handler.
+const neuFuer = (darfSeite) => toNodeHandler(createMcpHandler(
+  () => werkzeuge(new McpServerNeu(INFO, { instructions: ANWEISUNG, extensions: [SKILLS] }), darfSeite),
+  { legacy: 'reject', responseMode: 'json', maxRequestBodySize: MAX_KOERPER },
+));
+
+/** Neues Protokoll erkennt man am _meta-Umschlag mit der Protokollversion oder am Header. */
+export function istNeu(req, koerper) {
+  const kopf = String(req.headers['mcp-protocol-version'] ?? '');
+  if (kopf && kopf >= '2026-07-28') return true;
+  const liste = Array.isArray(koerper) ? koerper : [koerper];
+  return liste.some((m) => m && typeof m === 'object' && m.params?._meta?.['io.modelcontextprotocol/protocolVersion']);
 }
 
 function koerperLesen(req) {
@@ -60,6 +81,7 @@ export async function mcpAnfrage(req, res, darfSeite) {
   if (req.method !== 'POST') return jsonFehler(res, 405, 'Nur POST. Dieser Server arbeitet ohne Sitzungen.');
   let koerper;
   try { koerper = await koerperLesen(req); } catch (e) { return jsonFehler(res, e.status ?? 400, e.message); }
+  if (istNeu(req, koerper)) return neuFuer(darfSeite)(req, res, koerper);
   const server = serverFuer(darfSeite);
   const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
   res.on('close', () => { transport.close(); server.close(); });
