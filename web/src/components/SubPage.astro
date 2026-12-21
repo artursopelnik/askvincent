@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Kopf from './Kopf.astro';
+import { GITHUB, PFADE, type Sprache } from '../i18n/texte';
+interface Props { title: string; description: string; heading: string; lang?: Sprache; noindex?: boolean }
+const { title, description, heading, lang = 'de', noindex = false } = Astro.props;
+const t = {
+  de: { warum: 'Warum Vincent', grenzen: 'Grenzen', impressum: 'Impressum', datenschutz: 'Datenschutz', unterstuetzer: 'Unterstützer', code: 'Code auf GitHub' },
+  en: { warum: 'Why Vincent', grenzen: 'Limits', impressum: 'Legal notice', datenschutz: 'Privacy', unterstuetzer: 'Supporters', code: 'Code on GitHub' },
+}[lang];
+---
+<Base title={title} description={description} lang={lang} noindex={noindex}>
+  <Kopf lang={lang} />
+  <main id="inhalt" class="sub-main">
+    <h1>{heading}</h1>
+    <slot />
+  </main>
+  <footer class="sub-foot">
+    <span><a href={PFADE.warum[lang]}>{t.warum}</a> <a href={PFADE.grenzen[lang]}>{t.grenzen}</a> <a href={GITHUB} rel="noopener">{t.code}</a> <a href={PFADE.impressum[lang]}>{t.impressum}</a> <a href={PFADE.datenschutz[lang]}>{t.datenschutz}</a></span>
+  </footer>
+</Base>
+
+<style>
+  /* Breite und Rand wie in Kopf.astro, damit Logo und Text auf einer Linie stehen */
+  .sub-main, .sub-foot { max-width: 1040px; box-sizing: border-box; margin: 0 auto; padding: 22px 24px; }
+  .sub-foot { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 15px; color: var(--muted); }
+  .sub-foot span:last-child { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .sub-foot a { display: inline-block; padding: 6px 0; }
+  .sub-main { padding-top: 32px; padding-bottom: 80px; line-height: 1.6; color: var(--body); }
+  .sub-main :global(h1) { overflow-wrap: normal; hyphens: manual; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 9vw, 48px); line-height: 1.1; color: var(--ink); margin: 0 0 16px; }
+  .sub-main :global(h2) { font-family: var(--serif); font-weight: 400; font-size: 28px; color: var(--ink); margin: 40px 0 8px; }
+  .sub-main :global(.knopf) { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 6px; background: var(--yellow); color: var(--night); font-weight: 600; text-decoration: none; }
+</style>

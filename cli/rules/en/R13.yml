@@ -1,0 +1,17 @@
+id: R13
+lang: en
+tier: reflex
+weight: 2
+name: Unsourced authority
+patterns:
+  - '\bindustry reports (?:show|suggest|indicate)\b'
+  - '\bobservers (?:have noted|say|note)\b'
+  - '\bsome critics (?:argue|say)\b'
+  - '\bstudies (?:show|prove|suggest|have shown)\b'
+  - '\bexperts (?:agree|say|recommend)\b'
+  - '\bresearch (?:shows|proves|suggests|has shown)\b'
+  - '\bscientifically proven\b'
+examples:
+  hit: 'Studies show that customers prefer fast sites.'
+  miss: 'Google reports that 53 percent of mobile visits end after three seconds (2016).'
+hint: 'Name the source or drop the claim.'

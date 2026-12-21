@@ -1,0 +1,9 @@
+id: F4
+lang: de
+tier: floor
+name: Anrede wechselt zwischen Sie und du
+detector: address_mix
+examples:
+  hit: 'Wir freuen uns, Sie bald zu sehen. Melde dich gerne bei uns.'
+  miss: 'Wir freuen uns, Sie bald zu sehen. Melden Sie sich gerne bei uns.'
+hint: 'Eine Anrede für den ganzen Text wählen.'

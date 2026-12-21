@@ -1,0 +1,9 @@
+id: F5
+lang: de
+tier: floor
+name: Abgebrochener Text
+detector: truncated
+examples:
+  hit: 'Wir bieten drei Leistungen an. Erstens die Beratung und zweitens die Umsetzung von'
+  miss: 'Wir bieten drei Leistungen an. Erstens die Beratung, zweitens die Umsetzung.'
+hint: 'Text vervollständigen, offene Klammern schließen.'

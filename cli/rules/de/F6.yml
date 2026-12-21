@@ -1,0 +1,16 @@
+id: F6
+lang: de
+tier: floor
+name: Spuren aus dem Chat-Werkzeug
+patterns:
+  - '\bgehe zu suche nr\.?'
+  - 'turn\d+(?:search|news|view)\d+'
+  - '\boaicite\b'
+  - 'contentreference\['
+  - 'utm_source=chatgpt\.com'
+  - '^\s*betreff:'
+flags: gimu
+examples:
+  hit: 'Die Burg wurde 1210 erbaut (Gehe zu Suche Nr.) und später erweitert.'
+  miss: 'Die Burg wurde 1210 erbaut und im 16. Jahrhundert erweitert.'
+hint: 'Reste aus dem Chat entfernen und die Quelle richtig angeben.'

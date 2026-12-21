@@ -1,0 +1,16 @@
+id: R14
+lang: en
+tier: reflex
+weight: 1
+name: Hedging fillers
+patterns:
+  - '\bno discussion of [^.!?]{1,40} would be complete without\b'
+  - '\bit(?:[''’]s| is) (?:important|worth|crucial) (?:to note|noting|to remember|to mention) that\s+'
+  - '\bit should be noted that\s+'
+fix:
+  art: streichen
+  nur: [1, 2]
+examples:
+  hit: 'It''s worth noting that the costs vary.'
+  miss: 'The costs vary by region.'
+hint: 'Say directly what matters.'

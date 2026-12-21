@@ -1,0 +1,20 @@
+id: R16
+lang: de
+tier: reflex
+weight: 2
+name: Werbesprache
+patterns:
+  - '\breiche[mnrs]? (?:kulturelle[mnrs]? )?(?:erbe|geschichte)\b'
+  - '\batemberaubend(?:e[mnrs]?)?\b'
+  - '\bunbedingt (?:besuchen|sehen|erleben)\b'
+  - '\bim herzen (?:von|des|der)\b'
+  - '\b(?:malerisch|idyllisch) eingebettet\b'
+  - '\bbeeindruckende[mnrs]? natürliche[mnrs]? schönheit\b'
+fix:
+  art: streichen
+  vorNomen: true
+  nur: [1]
+examples:
+  hit: 'Im Herzen der Altstadt erwartet Sie eine atemberaubende Aussicht.'
+  miss: 'Das Hotel liegt in der Altstadt, fünf Minuten vom Bahnhof.'
+hint: 'Lage und Angebot sachlich beschreiben.'

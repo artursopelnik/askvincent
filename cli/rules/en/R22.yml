@@ -1,0 +1,10 @@
+id: R22
+lang: en
+tier: reflex
+weight: 2
+name: Uniform sentence rhythm
+detector: gleicher_rhythmus
+examples:
+  hit: 'Our team plans every project with great care in advance. We discuss all the important points with you first. Then we create a clear plan for the work ahead. Every single step is documented and checked by us. You receive a regular report on the current status. You can reach us at any time by phone or email. At the end we hand over all documents for the project. That way you always keep track of your plans.'
+  miss: 'We plan every project first. Carefully. Before a single stone moves, we talk through everything that matters to you and write it down. Then the plan. Every step gets documented. You get a short report each week, with photos from the site if you like. Questions? Call us. At the end you receive all documents, sorted and complete, in one folder.'
+hint: 'Mix sentence lengths: a short one after two long ones, an aside, sometimes a question.'

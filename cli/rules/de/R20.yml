@@ -1,0 +1,12 @@
+id: R20
+lang: de
+tier: reflex
+weight: 1
+name: Semikolon statt Punkt
+min_count: 2
+patterns:
+  - '[\p{L}\p{N})]; [\p{Ll}\p{N}]'
+examples:
+  hit: 'Seit 1999 ist er verheiratet; aus der Ehe gingen zwei Kinder hervor. Er zog nach Bonn; dort lebt er bis heute.'
+  miss: 'Seit 1999 ist er verheiratet. Aus der Ehe gingen zwei Kinder hervor.'
+hint: 'Einen Punkt setzen und zwei Sätze schreiben.'

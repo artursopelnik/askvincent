@@ -1,0 +1,493 @@
+// Startseite: Reiter, Prüfung von Text oder Website, Ergebnis, Umschreiben.
+import { compileRules, checkWithRules, rewriteWithRules, rewritePrompt, erkenneSprache } from './core.js';
+import rulesDe from './rules-de.json';
+import rulesEn from './rules-en.json';
+import { scalePos } from './scale.js';
+
+const $ = (id) => document.getElementById(id);
+const T = JSON.parse($('i18n').textContent);
+const LANG = T.lang;
+const REGELN = { de: compileRules(rulesDe), en: compileRules(rulesEn) };
+let sprache = LANG;
+let rules = REGELN[LANG];
+const n = (x, eins, mehr) => `${x} ${x === 1 ? eins : mehr}`;
+const fmt = (s, x) => s.replace('{n}', x).replace('{rest}', x);
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const q = (s) => `${T.anf[0]}${esc(s)}${T.anf[1]}`;
+const glue = (s) => s.replace(/ (\S+)$/, (m, last) => (last.length < 18 ? '\u00a0' + last : m));
+const COLORS = { 'Viele Floskeln': '#B23A26', 'Ein paar Floskeln': '#1F3A6B', Einzigartig: '#1E2433' };
+const check = (text) => checkWithRules(text, rules, { lang: sprache });
+// Beim geladenen Beispiel gibt es vorbereitete Umschreibungen je Stelle, bis jemand selbst etwas tippt.
+let beispielModus = false;
+let geprueft = '';
+const KI_TEXT = $('komplett-text').textContent;
+const setzeSprache = (s) => { sprache = REGELN[s] ? s : LANG; rules = REGELN[sprache]; };
+// Name und Länge über dem Text, damit klar ist, wo er anfängt und aufhört
+let textName = '';
+const nurDeEn = (text) => erkenneSprache(text) === 'andere';
+function nichtPruefbar() {
+  $('ergebnis').hidden = true;
+  meldung(T.nurDeEn);
+}
+
+// ---------- Reiter (Muster der WAI-ARIA Authoring Practices) ----------
+const tabs = [$('tab-text'), $('tab-url')];
+const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
+function zeigeTab(tab, fokus = true) {
+  const box = $('panels');
+  const alt = box.offsetHeight;
+  const vorher = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+  for (const t of tabs) {
+    const an = t === tab;
+    t.setAttribute('aria-selected', String(an));
+    t.tabIndex = an ? 0 : -1;
+    $(t.getAttribute('aria-controls')).hidden = !an;
+  }
+  tab.parentElement.dataset.aktiv = String(tabs.indexOf(tab));
+  meldung('');
+  if (fokus) tab.focus();
+  if (tab === vorher || ruhig.matches || !box.animate) return;
+  // Höhe weich anpassen, neuen Inhalt einblenden
+  const neu = box.offsetHeight;
+  box.animate([{ height: `${alt}px` }, { height: `${neu}px` }], { duration: 320, easing: 'cubic-bezier(.3, .7, .2, 1)' });
+  box.style.overflow = 'hidden';
+  setTimeout(() => { box.style.overflow = ''; }, 330);
+  $(tab.getAttribute('aria-controls')).animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 60, easing: 'ease-out', fill: 'backwards' });
+}
+for (const t of tabs) {
+  t.addEventListener('click', () => zeigeTab(t));
+  t.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(t);
+    const ziel = { ArrowRight: tabs[(i + 1) % tabs.length], ArrowLeft: tabs[(i + tabs.length - 1) % tabs.length], Home: tabs[0], End: tabs[tabs.length - 1] }[e.key];
+    if (ziel) { e.preventDefault(); zeigeTab(ziel); }
+  });
+}
+
+const meldung = (s) => { $('meldung').textContent = s; };
+function ausweg(text) {
+  $('meldung').innerHTML = `${esc(text)} ${esc(T.auswegText)} <button type="button" class="knopf-link" id="ausweg-text">${esc(T.auswegEinfuegen)}</button> ${esc(T.oder)} <a href="#lesezeichen">${esc(T.auswegLesezeichen)}</a>`;
+  $('ausweg-text').addEventListener('click', () => zeigeTab(tabs[0]));
+}
+const status = (s) => { $('aktion-status').textContent = s; };
+
+// Knopf in der Kopfzeile: hoch zum Eingabefeld, Fokus ins aktive Feld
+$('kopf-pruefen').addEventListener('click', (e) => {
+  e.preventDefault();
+  const feld = $('tab-url').getAttribute('aria-selected') === 'true' ? $('url') : $('eingabe');
+  $('pruefen').scrollIntoView({ behavior: ruhig.matches ? 'auto' : 'smooth', block: 'start' });
+  feld.focus({ preventScroll: true });
+});
+
+// ---------- Ergebnis ----------
+let aktuell = '';
+let vorher = null;
+let istSeite = false;
+let letzterScore = null;
+
+// Je Regel eine Nummer, in der Reihenfolge des ersten Vorkommens im Text
+function nummern(findings) {
+  const nr = new Map();
+  for (const f of [...findings].sort((a, b) => a.index - b.index)) if (!nr.has(f.rule)) nr.set(f.rule, nr.size + 1);
+  return nr;
+}
+
+function marked(text, findings, nr, magie = []) {
+  const spans = [...findings.filter((f) => f.length > 0), ...magie.map((m) => ({ ...m, magie: true }))].sort((a, b) => a.index - b.index);
+  const erste = new Set();
+  let html = '';
+  let pos = 0;
+  for (const f of spans) {
+    if (f.index < pos) continue;
+    if (f.magie) {
+      // Frisch umgeschriebene Stelle: kurz hervorgehoben
+      html += esc(text.slice(pos, f.index)) + `<span class="magie" tabindex="-1">${esc(text.slice(f.index, f.index + f.length))}</span>`;
+      pos = f.index + f.length;
+      continue;
+    }
+    const n = nr.get(f.rule);
+    // Die erste Stelle einer Regel ist das Sprungziel aus der Liste
+    const id = erste.has(f.rule) ? '' : ` id="stelle-${n}"`;
+    erste.add(f.rule);
+    const klick = beispielModus && !istSeite && T.beispielPaare[f.rule] ? ` data-regel="${esc(f.rule)}"` : '';
+    const sr = klick ? `, ${T.klickUmschreiben}` : '';
+    html += esc(text.slice(pos, f.index)) + `<a class="stelle" href="#fund-${n}"${id}${klick}><mark>${esc(text.slice(f.index, f.index + f.length))}</mark><span class="nr" aria-hidden="true">${n}</span><span class="visually-hidden"> (${esc(T.fund)} ${n}: ${esc(f.name)}${esc(sr)})</span></a>`;
+    pos = f.index + f.length;
+  }
+  return html + esc(text.slice(pos));
+}
+
+function zeige(text, r, quelle = '', { fokus = true, magie = [] } = {}) {
+  aktuell = text;
+  $('ergebnis').hidden = false;
+  $('ergebnis-quelle').textContent = quelle;
+  const titel = $('ergebnis-titel');
+  titel.textContent = T.urteile[r.verdict];
+  titel.style.color = COLORS[r.verdict];
+  const zahl = r.findings.filter((f) => f.tier !== 'finish').length;
+  const summe = zahl === 0 ? T.keineFloskeln : `${n(zahl, ...T.floskeln)} ${fmt(T.inWoertern, r.words)}`;
+  $('ergebnis-summe').textContent = r.floorOpen ? `${summe}. ${T.groberFehler}` : summe;
+  letzterScore = r.vincentValue;
+  $('ergebnis-wert').textContent = String(r.vincentValue);
+  const skala = $('ergebnis-skala');
+  skala.setAttribute('aria-label', fmt(T.wertLabel, r.vincentValue));
+  skala.querySelector('[data-fill]').style.clipPath = `inset(0 ${100 - scalePos(r.vincentValue)}% 0 0)`;
+  $('funde-titel').hidden = r.findings.length === 0;
+  // Je Regel ein Eintrag mit derselben Nummer wie im Text
+  const nr = nummern(r.findings);
+  $('ergebnis-text').innerHTML = marked(text, r.findings, nr, magie);
+  $('textbox-name').textContent = textName || T.deinText;
+  $('textbox-woerter').textContent = n(r.words, ...T.woerter);
+  einklappen();
+  const gruppen = new Map();
+  for (const f of r.findings) gruppen.set(f.rule, [...(gruppen.get(f.rule) || []), f]);
+  $('ergebnis-liste').innerHTML = [...gruppen.entries()].sort((a, b) => nr.get(a[0]) - nr.get(b[0])).map(([regel, fs]) => {
+    const f = fs[0];
+    const n = nr.get(regel);
+    const stelle = text.slice(f.index, f.index + f.length).replace(/\s+/g, ' ').trim();
+    const beispiel = stelle ? q(stelle.length > 70 ? `${stelle.slice(0, 68)}…` : stelle) : '';
+    const mehr = fs.length > 1 ? ` <span style="color: var(--muted)">${fmt(T.weitere, fs.length - 1)}</span>` : '';
+    const link = f.length > 0 ? ` <a class="zurueck-link" href="#stelle-${n}">${esc(T.imText)}</a>` : '';
+    return `<li id="fund-${n}"><span class="nr">${n}</span>
+    <span><strong>${esc(f.name)}</strong> <span class="regel">${esc(regel)}</span><br>${beispiel}${mehr}<br><span style="color: var(--blue)">${esc(glue(f.hint || ''))}</span>${link}</span></li>`;
+  }).join('');
+  kiLinks();
+  $('umschreiben').hidden = istSeite || beispielModus;
+  // Beim Beispiel: statt des KI-Hinweises der Tipp, einzelne Stellen anzutippen
+  const tipp = beispielModus && !istSeite && r.findings.some((f) => T.beispielPaare[f.rule]);
+  $('komplett-text').textContent = tipp ? T.tippBeispiel : KI_TEXT;
+  const nichtsZuTun = r.findings.length === 0;
+  $('komplett-text').hidden = (beispielModus && !tipp) || nichtsZuTun;
+  $('komplett').hidden = nichtsZuTun;
+  $('umschreiben').disabled = r.findings.length === 0;
+  $('auftrag').disabled = r.findings.length === 0;
+  if (fokus) titel.focus();
+}
+
+function einklappen() {
+  const box = $('textbox');
+  const knopf = $('text-mehr');
+  box.classList.add('zu');
+  const lang = $('ergebnis-text').scrollHeight > $('ergebnis-text').clientHeight + 8;
+  box.classList.toggle('zu', lang);
+  knopf.hidden = !lang;
+  knopf.setAttribute('aria-expanded', 'false');
+  knopf.textContent = T.ganzerText;
+}
+function aufklappen(an = true) {
+  $('textbox').classList.toggle('zu', !an);
+  $('text-mehr').setAttribute('aria-expanded', String(an));
+  $('text-mehr').textContent = an ? T.wenigerText : T.ganzerText;
+}
+$('text-mehr').addEventListener('click', () => aufklappen($('text-mehr').getAttribute('aria-expanded') !== 'true'));
+// Sprung zu einer Stelle oder Tastaturfokus im Text: ganzen Text zeigen
+$('ergebnis-text').addEventListener('focusin', () => { if ($('textbox').classList.contains('zu')) aufklappen(true); });
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="#stelle-"]');
+  if (a && $('textbox').classList.contains('zu')) aufklappen(true);
+}, true);
+
+function textPruefen(text, { behalten = false, ...anzeige } = {}) {
+  if (!behalten) { $('vergleich').innerHTML = ''; $('anleitung').hidden = true; $('komplett').setAttribute('aria-expanded', 'false'); }
+  istSeite = false;
+  textName = '';
+  // Sprache selbst erkennen: ein englischer Text bekommt die englischen Regeln
+  const erkannt = erkenneSprache(text);
+  setzeSprache(erkannt === 'de' || erkannt === 'en' ? erkannt : LANG);
+  $('ergebnis-teile').hidden = true;
+  vorher = null;
+  $('zurueck').hidden = true;
+  $('aenderungen').hidden = true;
+  status('');
+  zeige(text, check(text), sprache !== LANG ? T.textAndereSprache : '', anzeige);
+}
+
+// ---------- Datei (PDF, DOCX, TXT), nur im Browser ----------
+async function dateiPruefen(datei) {
+  if (!datei) return;
+  meldung('');
+  $('meldung').textContent = fmt(T.dateiLiest.replace('{name}', datei.name), '');
+  try {
+    const { dateiLesen } = await import('./datei.js');
+    const text = await dateiLesen(datei);
+    $('eingabe').value = text;
+    beispielModus = false;
+    $('meldung').textContent = T.dateiGelesen.replace('{name}', datei.name);
+    $('form-text').requestSubmit();
+  } catch (e) {
+    meldung(T.dateiFehler[e?.code] || T.dateiFehler.kaputt);
+  } finally {
+    $('datei').value = '';
+  }
+}
+$('datei').addEventListener('change', () => dateiPruefen($('datei').files?.[0]));
+// Datei auf das Textfeld ziehen
+const feld = $('eingabe');
+feld.addEventListener('dragover', (e) => { if (e.dataTransfer?.types.includes('Files')) { e.preventDefault(); feld.classList.add('ziehen'); } });
+feld.addEventListener('dragleave', () => feld.classList.remove('ziehen'));
+feld.addEventListener('drop', (e) => {
+  if (!e.dataTransfer?.files.length) return;
+  e.preventDefault();
+  feld.classList.remove('ziehen');
+  dateiPruefen(e.dataTransfer.files[0]);
+});
+
+// ---------- Text ----------
+$('beispiel-laden').addEventListener('click', () => {
+  $('eingabe').value = T.beispiel;
+  beispielModus = true;
+  $('eingabe').focus();
+});
+
+$('form-text').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const text = $('eingabe').value.trim();
+  if (/^https?:\/\/\S+$/i.test(text)) {
+    zeigeTab(tabs[1]);
+    $('url').value = text;
+    $('form-url').requestSubmit();
+    return;
+  }
+  const woerter = (text.match(/\p{L}[\p{L}\p{N}'-]*/gu) || []).length;
+  if (woerter < 25) {
+    meldung(T.zuKurz);
+    $('eingabe').focus();
+    return;
+  }
+  if (nurDeEn(text)) { nichtPruefbar(); return; }
+  meldung('');
+  textPruefen(text);
+});
+
+// ---------- Website ----------
+$('form-url').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  let adresse = $('url').value.trim();
+  if (!adresse) { meldung(T.keineUrl); $('url').focus(); return; }
+  if (!/^https?:\/\//i.test(adresse)) adresse = `https://${adresse}`;
+  const knopf = e.submitter ?? $('form-url').querySelector('button');
+  knopf.disabled = true;
+  meldung('');
+  status('');
+  $('meldung').textContent = T.laedt;
+  try {
+    const res = await fetch(`/api/seite?url=${encodeURIComponent(adresse)}`);
+    const daten = await res.json().catch(() => ({}));
+    if (res.status === 429) { meldung(fmt(T.limit, daten.limit ?? 5)); return; }
+    if (!res.ok) {
+      const text = T.fehler[daten.fehler] || T.netz;
+      // Geschützt oder intern: Ausweg anbieten statt nach Zugangsdaten zu fragen
+      if (daten.fehler === 'geschuetzt' || daten.fehler === 'intern') ausweg(text);
+      else meldung(text);
+      return;
+    }
+    const roh = daten.teile || [];
+    if (roh.length === 0) { meldung(T.keinText); return; }
+    const gesamt = roh.map((t) => t.text).join('\n');
+    if (nurDeEn(gesamt)) { nichtPruefbar(); return; }
+    const erkannt = erkenneSprache(gesamt);
+    setzeSprache(erkannt === 'de' || erkannt === 'en' ? erkannt : daten.sprache);
+    const teile = roh.map((t) => ({ ...t, r: check(t.text) }));
+    meldung('');
+    // Gewertet wird der schwächste Teil, gezeigt wird dessen Text
+    const schwach = teile.reduce((a, b) => (b.r.vincentValue < a.r.vincentValue || (b.r.floorOpen && !a.r.floorOpen) ? b : a));
+    istSeite = true;
+    geprueft = daten.url || adresse;
+    vorher = null;
+    $('zurueck').hidden = true;
+    $('aenderungen').hidden = true;
+    const liste = $('ergebnis-teile');
+    const name = (t) => T.teile[t.art] || t.art;
+    const zeigeTeil = (t, fokus) => {
+      textName = name(t);
+      for (const b of liste.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.teil === String(teile.indexOf(t))));
+      zeige(t.text, t.r, [`${daten.titel || daten.url}: ${name(t)}.`, teile.length > 1 ? T.schlechtester : '', sprache !== LANG ? T.andereSprache : ''].filter(Boolean).join(' '), { fokus });
+    };
+    // Nur bei mehreren Teilen Knöpfe zeigen: Antippen wechselt den gezeigten Text
+    liste.innerHTML = teile.length > 1 ? teile.map((t, i) => `<button type="button" data-teil="${i}" aria-pressed="false">${esc(name(t))}: <strong>${esc(T.urteile[t.r.verdict])}</strong>, ${t.r.vincentValue}</button>`).join('') : '';
+    liste.hidden = teile.length < 2;
+    liste.onclick = (e) => { const b = e.target.closest('button'); if (b) zeigeTeil(teile[Number(b.dataset.teil)], false); };
+    zeigeTeil(schwach, true);
+  } catch {
+    meldung(T.netz);
+  } finally {
+    knopf.disabled = false;
+  }
+});
+
+// ---------- Mit eigener KI ----------
+// ChatGPT und Claude öffnen mit vorausgefülltem Auftrag. Sehr lange Texte passen nicht in einen Link.
+const MAX_LINK = 6000;
+function kiLinks() {
+  const prompt = rewritePrompt(aktuell, check(aktuell).findings, sprache);
+  const passt = prompt.length <= MAX_LINK;
+  $('ki-chatgpt').href = passt ? `https://chatgpt.com/?q=${encodeURIComponent(prompt)}` : 'https://chatgpt.com/';
+  $('ki-claude').href = passt ? `https://claude.ai/new?q=${encodeURIComponent(prompt)}` : 'https://claude.ai/new';
+  $('ki-chatgpt').dataset.passt = $('ki-claude').dataset.passt = String(passt);
+}
+for (const id of ['ki-chatgpt', 'ki-claude']) {
+  $(id).addEventListener('click', () => { if ($(id).dataset.passt === 'false') status(T.zuLang); });
+}
+
+// Sprung zwischen Text und Liste: Ziel kurz hervorheben
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a.stelle, a.zurueck-link');
+  if (!a) return;
+  const ziel = document.querySelector(a.getAttribute('href'));
+  if (!ziel) return;
+  ziel.classList.add('leuchtet');
+  setTimeout(() => ziel.classList.remove('leuchtet'), 1600);
+});
+
+// ---------- Komplett umschreiben ----------
+function zeigeSprung(alt, neu, hinweis) {
+  $('vergleich').innerHTML = `<div class="sprung" aria-label="${esc(`${T.scoreWort}: ${T.vorherWort} ${alt}, ${T.nachherWort} ${neu}`)}" role="img">
+    <div><span class="etikett">${esc(T.vorherWort)}</span><span class="wert alt">${alt}</span></div>
+    <span class="pfeil" aria-hidden="true">→</span>
+    <div><span class="etikett">${esc(T.nachherWort)}</span><span class="wert neu">${neu}</span></div>
+  </div><p class="sprung-hinweis">${esc(hinweis)}</p>`;
+}
+
+// Beim Beispiel zeigt Vincent eine vorbereitete Fassung, sonst die Anleitung für die eigene KI.
+$('komplett').addEventListener('click', () => {
+  if (!istSeite && beispielModus) {
+    const scoreVorher = letzterScore;
+    const alt = aktuell;
+    $('eingabe').value = T.beispielNachher;
+    textPruefen(T.beispielNachher);
+    zeigeSprung(scoreVorher, letzterScore, T.demo);
+    vorher = alt;
+    $('zurueck').hidden = false;
+    return;
+  }
+  const auf = $('anleitung').hidden;
+  $('anleitung').hidden = !auf;
+  $('komplett').setAttribute('aria-expanded', String(auf));
+  if (auf) $('ki-chatgpt').focus();
+});
+
+$('ki-pruefen').addEventListener('click', () => {
+  const neu = $('ki-ergebnis').value.trim();
+  if ((neu.match(/\p{L}[\p{L}\p{N}'-]*/gu) || []).length < 25) { status(T.kiZuKurz); $('ki-ergebnis').focus(); return; }
+  const scoreVorher = letzterScore;
+  const alt = aktuell;
+  $('eingabe').value = neu;
+  textPruefen(neu, { behalten: true });
+  $('anleitung').hidden = true;
+  $('komplett').setAttribute('aria-expanded', 'false');
+  zeigeSprung(scoreVorher, letzterScore, T.vergleich);
+  vorher = alt;
+  $('zurueck').hidden = false;
+  $('ki-ergebnis').value = '';
+});
+
+$('eingabe').addEventListener('input', () => { beispielModus = false; });
+
+// Beim Beispiel: eine einzelne Stelle mit der vorbereiteten Fassung umschreiben, ohne dass die Seite springt
+function stelleUmschreiben(regel, herkunft, quelle) {
+  if (!beispielModus) return;
+  const obenVorher = quelle?.getBoundingClientRect().top;
+  let neu = aktuell;
+  const magie = [];
+  for (const [a, b] of T.beispielPaare[regel] || []) {
+    const i = neu.indexOf(a);
+    if (i < 0) continue;
+    neu = neu.slice(0, i) + b + neu.slice(i + a.length);
+    for (const m of magie) if (m.index > i) m.index += b.length - a.length;
+    if (b.trim()) magie.push({ index: i, length: b.length });
+  }
+  if (neu === aktuell) return;
+  const scoreVorher = letzterScore;
+  const alt = aktuell;
+  $('eingabe').value = neu;
+  textPruefen(neu, { fokus: false, magie });
+  zeigeSprung(scoreVorher, letzterScore, T.stelleDemo);
+  vorher = alt;
+  $('zurueck').hidden = false;
+  status(fmt(T.stelleFertig, letzterScore));
+  // Fokus bleibt dort, wo gearbeitet wird
+  const ziel = document.querySelector('.ergebnis-text .magie');
+  (ziel || $('ergebnis-titel')).focus({ preventScroll: Boolean(ziel) });
+  // Die Liste bleibt an derselben Stelle im Bild, auch wenn darüber etwas dazukommt
+  if (ziel && obenVorher !== undefined) window.scrollBy(0, ziel.getBoundingClientRect().top - obenVorher);
+  else if (ziel) ziel.scrollIntoView({ block: 'nearest' });
+}
+$('ergebnis-text').addEventListener('click', (e) => {
+  const stelle = e.target.closest('a.stelle[data-regel]');
+  if (!stelle || !beispielModus) return;
+  e.preventDefault();
+  stelleUmschreiben(stelle.dataset.regel, 'text', stelle);
+});
+
+// ---------- Umschreiben ----------
+$('umschreiben').addEventListener('click', () => {
+  const w = rewriteWithRules(aktuell, check(aktuell), rules);
+  if (w.applied.length === 0) {
+    status(fmt(T.nichtsSicher, n(w.left.length, ...T.bleibt)));
+    return;
+  }
+  const alt = aktuell;
+  $('eingabe').value = w.text;
+  textPruefen(w.text);
+  vorher = alt;
+  $('zurueck').hidden = false;
+  const liste = $('aenderungen');
+  liste.innerHTML = w.applied.map((a) => `<li>${esc(a.name)}: ${q(a.vorher)} ${a.nachher ? `${T.wird} ${q(a.nachher)}` : T.faelltWeg}</li>`).join('');
+  liste.hidden = false;
+  status([fmt(T.umgeschrieben, n(w.applied.length, ...T.stelle)), w.left.length === 0 ? T.nichtsOffen : fmt(T.fuerDich, n(w.left.length, ...T.uebrig))].join(' '));
+});
+
+$('zurueck').addEventListener('click', () => {
+  if (vorher === null) return;
+  const alt = vorher;
+  $('eingabe').value = alt;
+  textPruefen(alt);
+  status(T.zurueck);
+});
+
+$('auftrag').addEventListener('click', async () => {
+  const offen = check(aktuell).findings;
+  const prompt = rewritePrompt(aktuell, offen, sprache);
+  try {
+    await navigator.clipboard.writeText(prompt);
+    status(fmt(T.kopiert, n(offen.filter((f) => f.length > 0).length, ...T.stelle)));
+  } catch {
+    zeigeTab(tabs[0], false);
+    $('eingabe').value = prompt;
+    $('eingabe').focus();
+    $('eingabe').select();
+    status(T.nichtKopiert);
+  }
+});
+
+// ---------- Text aus dem Lesezeichen ----------
+// Der Text steht im Hash und geht deshalb nie an den Server.
+if (location.hash.startsWith('#text=')) {
+  let text = '';
+  try { text = decodeURIComponent(location.hash.slice(6)); } catch { text = ''; }
+  history.replaceState(null, '', location.pathname + location.search);
+  if (text.trim()) {
+    $('eingabe').value = text;
+    beispielModus = false;
+    $('form-text').requestSubmit();
+  }
+}
+
+// ---------- Link mit ?url=: Seite gleich prüfen ----------
+const linkUrl = new URLSearchParams(location.search).get('url');
+if (linkUrl && /^https?:\/\//i.test(linkUrl)) {
+  history.replaceState(null, '', location.pathname);
+  zeigeTab(tabs[1], false);
+  $('url').value = linkUrl;
+  $('form-url').requestSubmit();
+}
+
+// ---------- Kopieren im Abschnitt Deine KI ----------
+for (const knopf of document.querySelectorAll('[data-kopieren]')) {
+  knopf.addEventListener('click', async () => {
+    const text = document.getElementById(knopf.dataset.kopieren)?.textContent ?? '';
+    try { await navigator.clipboard.writeText(text); } catch { return; }
+    const alt = knopf.textContent;
+    knopf.textContent = knopf.dataset.kopiert;
+    setTimeout(() => { knopf.textContent = alt; }, 2000);
+  });
+}

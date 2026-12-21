@@ -1,0 +1,13 @@
+id: R8
+lang: en
+tier: reflex
+weight: 2
+name: Contrast formula repeated
+min_count: 2
+patterns:
+  - '\bit(?:[''’]s| is) not (?:just|only|merely) (?:about )?[^.!?]{1,80}(?:,|;|—) ?it(?:[''’]s| is)\b'
+  - '\bnot only\b[^.!?]{0,80}\bbut also\b'
+examples:
+  hit: 'It''s not just a website, it''s a promise. We are not only fast but also reliable.'
+  miss: 'The website loads fast and works offline.'
+hint: 'State the point directly instead of through a contrast.'

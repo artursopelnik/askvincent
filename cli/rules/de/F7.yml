@@ -1,0 +1,14 @@
+id: F7
+lang: de
+tier: floor
+name: Hinweis auf den Wissensstand des Modells
+patterns:
+  - '\bbis zu meinem letzten (?:wissens)?(?:update|stand|trainingsstand)\b'
+  - '\bstand meines (?:letzten )?wissens(?:updates|stands)?\b'
+  - '\bbasierend auf (?:den )?verfügbaren informationen\b'
+  - '\bin den (?:bereitgestellten|verfügbaren) (?:quellen|suchergebnissen|informationen)\b'
+  - '\bobwohl (?:spezifische |genaue )?details (?:begrenzt|rar|nicht verfügbar) sind\b'
+examples:
+  hit: 'Bis zu meinem letzten Update hatte die Firma 40 Mitarbeitende.'
+  miss: 'Laut Geschäftsbericht 2025 hat die Firma 40 Mitarbeitende.'
+hint: 'Satz entfernen und die Angabe mit einer echten Quelle und Datum belegen.'

@@ -1,0 +1,21 @@
+id: R16
+lang: en
+tier: reflex
+weight: 2
+name: Promotional language
+patterns:
+  - '\brich (?:cultural )?(?:heritage|history|tapestry)\b'
+  - '\bbreathtaking\b'
+  - '\bmust-(?:see|visit)\b'
+  - '\bin the heart of\b'
+  - '\bnestled (?:in|among|between)\b'
+  - '\bvibrant\b'
+fix:
+  art: streichen
+  vorWort: true
+  nichtNach: ['a', 'an']
+  nur: [1, 5]
+examples:
+  hit: 'Nestled in the heart of the old town, the hotel offers breathtaking views.'
+  miss: 'The hotel is in the old town, five minutes from the station.'
+hint: 'Describe location and offer plainly.'

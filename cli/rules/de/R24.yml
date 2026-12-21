@@ -1,0 +1,16 @@
+id: R24
+lang: de
+tier: reflex
+weight: 1
+name: Umschreibung statt „ist“
+min_count: 2
+patterns:
+  - '\bstell(?:t|en) (?:eine?n?|die|den|das|ein) [^.!?\n]{1,40}? dar\b'
+  - '\bfungier(?:t|en) als\b'
+  - '\bbilde(?:t|n) (?:die|eine) (?:Grundlage|Basis|Brücke)\b'
+  - '\bnimmt eine (?:zentrale|wichtige|besondere) (?:Rolle|Stellung) ein\b'
+  - '\brepräsentier(?:t|en)\b'
+examples:
+  hit: 'Das Rathaus stellt ein wichtiges Wahrzeichen der Stadt dar. Der Platz davor fungiert als Treffpunkt für alle.'
+  miss: 'Das Rathaus ist das Wahrzeichen der Stadt. Auf dem Platz davor treffen sich alle.'
+hint: 'Einfach „ist“ oder ein Verb sagen, was passiert: „ist ein Wahrzeichen“ statt „stellt ein Wahrzeichen dar“.'

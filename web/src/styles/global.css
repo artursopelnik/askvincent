@@ -1,0 +1,77 @@
+@import '@fontsource/gloock/400.css';
+@import '@fontsource/source-sans-3/400.css';
+@import '@fontsource/source-sans-3/600.css';
+@import '@fontsource/caveat/500.css';
+@import '@fontsource/caveat/600.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+
+:root {
+  --night: #172748;
+  --ink: #1E2433;
+  --paper: #F7F8FB;
+  --ground: #E7EAF0;
+  --line: #CBD2DE;
+  --muted: #4A5266;
+  --body: #3F4659;
+  --yellow: #F2C94C;
+  --red: #B23A26;
+  --blue: #1F3A6B;
+  --serif: 'Gloock', Georgia, serif;
+  --sans: 'Source Sans 3', system-ui, sans-serif;
+  --hand: 'Caveat', cursive;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html, body { margin: 0; overflow-x: clip; background: var(--ground); }
+body { font-family: var(--sans); font-size: 18px; color: var(--ink); }
+h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+a { color: inherit; }
+@media (hover: hover) { a:hover { color: var(--red); } button:hover { filter: brightness(.94); } }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+button:active { transform: translateY(1px); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+mark { background: #F6E3A1; color: inherit; text-decoration: underline wavy var(--red); text-decoration-thickness: 1.5px; text-underline-offset: 5px; padding: 0 1px; }
+table { border-collapse: collapse; width: 100%; }
+td, th { text-align: left; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 14px; font-weight: 600; color: var(--muted); }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: absolute; left: 16px; top: -60px; z-index: 30; background: var(--yellow); color: var(--night); padding: 10px 16px; border-radius: 4px; font-weight: 600; }
+.skip-link:focus { top: 12px; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+@media (max-width: 760px) { .hero-bg { object-position: 12% 50%; } }
+
+/* Vom Skript eingefügt: Funde und Markierungen im Ergebnis (darum global) */
+.funde li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 2px 12px; line-height: 1.45; scroll-margin-top: 96px; }
+.funde li:target, .funde li.leuchtet { background: #FFF6D6; border-radius: 6px; box-shadow: 0 0 0 6px #FFF6D6; }
+.funde .regel { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.funde .zurueck-link { font-size: 15px; white-space: nowrap; }
+.funde li > .nr { align-self: start; justify-self: start; margin-top: 1px; }
+.nr { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: var(--red); color: #fff; font-size: 14px; font-weight: 600; line-height: 1; }
+.ergebnis-text a.stelle { color: inherit; text-decoration: none; scroll-margin-top: 96px; }
+.ergebnis-text a.stelle .nr { min-width: 20px; height: 20px; font-size: 12px; margin-left: 2px; vertical-align: 2px; }
+.ergebnis-text a.stelle:hover mark, .ergebnis-text a.stelle:focus-visible mark, .ergebnis-text a.stelle.leuchtet mark { background: #F2C94C; }
+
+/* Ergebnis vorher und nachher, vom Skript eingefügt */
+.sprung { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 6px 18px; }
+.sprung div { display: grid; }
+.sprung .etikett { font-size: 14px; color: var(--muted); }
+.sprung .wert { font-family: var(--serif); font-size: 40px; line-height: 1; }
+.sprung .wert.alt { color: var(--red); }
+.sprung .wert.neu { color: #1E6B3A; }
+.sprung .pfeil { font-size: 28px; line-height: 1.2; color: var(--muted); }
+.sprung-hinweis { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--body); text-wrap: pretty; }
+
+/* Beispiel: Stellen im Text lassen sich anklicken und werden umgeschrieben */
+.ergebnis-text a.stelle[data-regel] { cursor: pointer; }
+.ergebnis-text a.stelle[data-regel] mark { box-shadow: 0 -2px 0 inset #B23A26; }
+.ergebnis-text .magie { border-radius: 3px; outline: none; animation: magie 1.6s ease-out both; }
+.ergebnis-text .magie:focus-visible { outline: 2px solid var(--night); outline-offset: 2px; }
+@keyframes magie {
+  0% { background: #F2C94C; box-shadow: 0 0 0 4px #F2C94C, 0 0 18px 6px rgba(242, 201, 76, .7); color: var(--night); }
+  60% { background: #FFF1BF; box-shadow: 0 0 0 4px #FFF1BF; }
+  100% { background: #E6F3E8; box-shadow: 0 0 0 3px #E6F3E8; }
+}
+@media (prefers-reduced-motion: reduce) { .ergebnis-text .magie { animation: none; background: #E6F3E8; box-shadow: 0 0 0 3px #E6F3E8; } }

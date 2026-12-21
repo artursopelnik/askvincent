@@ -1,0 +1,10 @@
+id: R22
+lang: de
+tier: reflex
+weight: 2
+name: Gleichförmiger Satzrhythmus
+detector: gleicher_rhythmus
+examples:
+  hit: 'Unser Team plant jedes Projekt mit großer Sorgfalt im Voraus. Wir sprechen alle wichtigen Punkte vorher mit Ihnen durch. Danach erstellen wir einen klaren Plan für die Umsetzung. Jeder Schritt wird von uns genau dokumentiert und geprüft. Sie erhalten regelmäßig einen Bericht über den Stand. Bei Fragen erreichen Sie uns jederzeit per Telefon oder Mail. Am Ende übergeben wir Ihnen alle Unterlagen zum Projekt. So behalten Sie immer den Überblick über Ihr Vorhaben.'
+  miss: 'Wir planen jedes Projekt vorher. Gründlich. Bevor auch nur ein Stein bewegt wird, sprechen wir mit Ihnen alles durch, was Ihnen wichtig ist, und halten es schriftlich fest. Dann der Plan. Jeder Schritt wird dokumentiert. Sie bekommen jede Woche einen kurzen Bericht, auf Wunsch auch mit Fotos von der Baustelle. Fragen? Rufen Sie an. Am Ende bekommen Sie alle Unterlagen, sortiert und vollständig, in einem Ordner.'
+hint: 'Satzlängen mischen: ein kurzer Satz nach zwei langen, ein Einschub, auch mal eine Frage.'

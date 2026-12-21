@@ -1,0 +1,15 @@
+id: R15
+lang: en
+tier: reflex
+weight: 2
+name: Inflated significance
+patterns:
+  - '\b(?:serves|stands) as a (?:testament|reminder|symbol)\b'
+  - '\bplays? an? (?:vital|crucial|pivotal|significant|key|important) role\b'
+  - '\bunderscores? (?:its|their|the) (?:importance|significance)\b'
+  - '\bleaves? a lasting (?:impression|legacy)\b'
+  - '\b(?:deeply rooted|enduring legacy|pivotal moment)\b'
+examples:
+  hit: 'The town hall serves as a testament to local history and plays a vital role in civic life.'
+  miss: 'The town hall was built in 1612 and houses the registry office.'
+hint: 'State what is documented instead of claiming importance.'

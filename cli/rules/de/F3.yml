@@ -1,0 +1,17 @@
+id: F3
+lang: de
+tier: floor
+name: Markdown-Reste in Fließtext
+flags: gmu
+skip_formats: [markdown]
+patterns:
+  - '^#{1,6}\s+\S'
+  - '\*\*[^*\n]+\*\*'
+  - '^\s*[-*]\s+\[[ x]\]'
+examples:
+  hit: 'Unsere Leistungen sind **besonders wichtig** für Sie.'
+  miss: 'Unsere Leistungen sind besonders wichtig für Sie.'
+fix:
+  art: markdown
+  nur: [0, 1]
+hint: 'Markdown-Syntax entfernen oder das Format auf Markdown stellen.'

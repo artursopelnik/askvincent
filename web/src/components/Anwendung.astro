@@ -1,0 +1,99 @@
+---
+// Seite für einen Anwendungsfall: Floskeln, drei Beispiele, Fragen. Markiert wird beim Build mit den echten Regeln,
+// damit die Seite nichts verspricht, was die Prüfung nicht findet.
+import SubPage from './SubPage.astro';
+import { ANWENDUNGEN } from '../data/anwendungen';
+import { TEXTE } from '../i18n/texte';
+import { compileRules, checkWithRules } from '../lib/core.js';
+import regelnDe from '../lib/rules-de.json';
+
+interface Props { fall: keyof typeof ANWENDUNGEN }
+const { fall } = Astro.props;
+const a = ANWENDUNGEN[fall];
+const t = TEXTE.de;
+const regeln = compileRules(regelnDe);
+const funde = (text: string) => checkWithRules(text, regeln).findings;
+
+// Mit Punkt geprüft, sonst gilt jede Floskel als abgebrochener Text
+const floskeln = a.floskeln.map(([satz, tipp]) => ({ satz, tipp, regel: funde(`${satz}.`)[0]?.name }));
+const gruppen = [
+  { titel: 'Diese markiert Vincent', liste: floskeln.filter((f) => f.regel) },
+  { titel: 'Auf diese achtest du selbst', liste: floskeln.filter((f) => !f.regel) },
+];
+
+// Abwechselnd normaler und markierter Text, wie vorherText auf der Startseite
+const stuecke = (text: string) => {
+  const teile: string[] = [];
+  let pos = 0;
+  for (const f of funde(text).sort((x, y) => x.index - y.index)) {
+    if (f.index < pos) continue;
+    teile.push(text.slice(pos, f.index), text.slice(f.index, f.index + f.length));
+    pos = f.index + f.length;
+  }
+  return [...teile, text.slice(pos)];
+};
+for (const b of a.beispiele) {
+  if (!funde(b.vorher).length || funde(b.nachher).length) throw new Error(`${a.pfad}: Beispiel „${b.name}“ passt nicht mehr zu den Regeln.`);
+}
+const andere = Object.values(ANWENDUNGEN).filter((x) => x !== a);
+const pruefen = `${t.pfadStart}#pruefen`;
+---
+<SubPage title={a.titel} description={a.beschreibung} heading={a.h1}>
+  <p class="lead">{a.lead}</p>
+  <p class="cta"><a class="knopf" href={pruefen}>{a.cta}</a></p>
+
+  <h2>Typische Floskeln</h2>
+  {gruppen.map((g) => (
+    <h3>{g.titel}</h3>
+    <ul class="floskeln">
+      {g.liste.map((f) => <li><strong>„{f.satz}“</strong>{f.regel && <span class="regel">{f.regel}</span>}<p>{f.tipp}</p></li>)}
+    </ul>
+  ))}
+  <p><a href={t.pfadRegeln}>{t.regelnLink.replace('{n}', String(t.regelAnzahl))}</a></p>
+
+  <h2>Drei Beispiele</h2>
+  <p>Die Beispiele sind erfunden. Die Fakten im Nachher kann dir keine Prüfung und keine KI liefern, die kommen von dir.</p>
+  {a.beispiele.map((b) => (
+    <h3>{b.name}</h3>
+    <div class="vergleich">
+      <figure class="blatt">
+        <figcaption class="rot">{t.vorher}</figcaption>
+        <p>{stuecke(b.vorher).map((s, i) => (i % 2 === 1 ? <mark>{s}</mark> : s))}</p>
+      </figure>
+      <figure class="blatt">
+        <figcaption class="blau">{t.nachher}</figcaption>
+        <p>{b.nachher}</p>
+      </figure>
+    </div>
+  ))}
+
+  <h2>{t.fragenTitel}</h2>
+  <div class="fragen">{a.fragen.map(([frage, antwort]) => <details><summary>{frage}</summary><p>{antwort}</p></details>)}</div>
+
+  <h2>Jetzt mit deinem Text</h2>
+  <p>Einfügen, prüfen, jede Stelle mit Begründung ansehen. Kostenlos und ohne Konto.</p>
+  <p class="cta"><a class="knopf" href={pruefen}>{a.cta}</a></p>
+  <p>Auch für {andere.map((x, i) => <>{i > 0 && ' und '}<a href={x.pfad}>{x.kurz}</a></>)}.</p>
+</SubPage>
+
+<style>
+  .lead { font-size: 21px; line-height: 1.5; color: var(--ink); max-width: 680px; }
+  p { max-width: 720px; text-wrap: pretty; }
+  h3 { margin: 24px 0 10px; font-size: 19px; color: var(--ink); }
+  .cta { margin: 24px 0; }
+  .floskeln { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .floskeln li, .blatt { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+  .floskeln strong { display: block; color: var(--ink); line-height: 1.4; }
+  .floskeln .regel { display: block; margin-top: 4px; font-size: 15px; color: var(--red); }
+  .floskeln p { margin: 8px 0 0; font-size: 17px; line-height: 1.5; }
+  .vergleich { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+  .blatt { margin: 0; }
+  .blatt figcaption { font-size: 15px; font-weight: 600; }
+  .blatt p { margin: 8px 0 0; line-height: 1.7; color: var(--ink); }
+  .rot { color: var(--red); }
+  .blau { color: var(--blue); }
+  .fragen { max-width: 760px; display: grid; gap: 10px; margin-top: 16px; }
+  .fragen details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 0 18px; }
+  .fragen summary { cursor: pointer; font-weight: 600; padding: 14px 0; min-height: 24px; color: var(--ink); }
+  .fragen details p { margin: 0 0 16px; }
+</style>

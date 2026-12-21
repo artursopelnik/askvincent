@@ -1,0 +1,13 @@
+id: F2
+lang: de
+tier: floor
+name: Stehengebliebene Platzhalter
+patterns:
+  - '\[(?:firmenname|name|ihr name|datum|ort|unternehmen|produktname|link|platzhalter|kunde|telefon|e-mail)[^\]]*\]'
+  - '\{\{[^}]+\}\}'
+  - '\bxx\.xx\.(?:\d{2,4}|xxxx)\b'
+  - '\blorem ipsum\b'
+examples:
+  hit: 'Willkommen bei [Firmenname], Ihrem Partner seit XX.XX.2026.'
+  miss: 'Willkommen bei SoTec, Ihrem Partner seit 2012.'
+hint: 'Platzhalter durch echte Angaben ersetzen.'

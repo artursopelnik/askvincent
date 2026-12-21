@@ -1,0 +1,14 @@
+id: R12
+lang: en
+tier: reflex
+weight: 2
+name: Emojis as bullet points
+flags: gmu
+patterns:
+  - '^\s*(?:[-*]\s*)?(?:\p{Extended_Pictographic}|•)'
+fix:
+  art: liste
+examples:
+  hit: "🚀 Fast start\n✅ Fixed price"
+  miss: "- Fast start\n- Fixed price"
+hint: 'Use plain bullet points.'

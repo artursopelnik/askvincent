@@ -1,0 +1,42 @@
+---
+// Kopfzeile für alle Seiten. Auf der Startseite sind die Ziele reine Anker, auf Unterseiten führen sie dorthin zurück.
+import Logo from './Logo.astro';
+import { TEXTE, GITHUB, type Sprache } from '../i18n/texte';
+
+interface Props { lang: Sprache; startseite?: boolean }
+const { lang, startseite = false } = Astro.props;
+const t = TEXTE[lang];
+const start = startseite ? '' : t.pfadStart;
+---
+<header class="kopf-leiste">
+  <div class="kopf">
+      <a href={t.pfadStart} aria-label={t.ariaStart} class="marke"><Logo size={36} /><span><span class="marke-vorn">{t.marke.vorn}</span>Vincent</span></a>
+      <nav aria-label={t.ariaNav} class="nav">
+        <a href={`${start}#so`}>{t.navSo}</a>
+        <a href={t.pfadWarum}>{t.navWarum}</a>
+        <a href={`${start}#preise`}>{t.navPreise}</a>
+        <a href={GITHUB} rel="noopener" class="gh" aria-label={t.navCode}>GitHub</a>
+        <a href={t.andereSpracheLink} hreflang={t.andereSpracheCode} lang={t.andereSpracheCode} aria-label={t.andereSpracheLabel}>{t.andereSpracheKurz}</a>
+      </nav>
+      <a href={`${start}#pruefen`} class="kopf-knopf" id="kopf-pruefen">{t.kopfPruefen}</a>
+  </div>
+</header>
+
+<style>
+  /* Die Kopfzeile bleibt beim Scrollen sichtbar, mit Sprung zurück zum Eingabefeld */
+  .kopf-leiste { position: sticky; top: 0; z-index: 20; background: #0E162C; box-shadow: 0 1px 0 rgba(255, 255, 255, .06); }
+  .kopf { max-width: 1040px; margin: 0 auto; padding: 10px 24px; box-sizing: border-box; display: flex; gap: 12px 24px; align-items: center; justify-content: space-between; }
+  .kopf-knopf { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 6px; background: var(--yellow); color: var(--night); font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  :global(html) { scroll-padding-top: 80px; }
+  .marke { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-size: 26px; color: var(--paper); }
+  .marke-vorn { color: #A9C1E6; }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-left: auto; font-size: 16px; }
+  .nav a { color: var(--paper); text-decoration: none; padding: 10px 2px; }
+  .nav a:hover, .nav a:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
+  @media (max-width: 720px) { .nav a:not([hreflang]):not(.gh) { display: none; } .marke { font-size: 22px; } .kopf-knopf { padding: 0 14px; font-size: 15px; } }
+  @media (max-width: 560px) { .nav { gap: 6px 16px; font-size: 15px; } }
+  /* Schmale Handys: enger, unter 360 px ohne Zeichen, damit der Knopf ganz sichtbar bleibt */
+  @media (max-width: 400px) { .kopf { gap: 10px; } .kopf-knopf { padding: 0 12px; } .nav { gap: 6px 12px; } }
+  @media (max-width: 560px) { .nav .gh { display: none; } }
+  @media (max-width: 359px) { .marke :global(svg) { display: none; } }
+</style>

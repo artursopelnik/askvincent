@@ -1,0 +1,19 @@
+id: R6
+lang: en
+tier: reflex
+weight: 2
+name: Typical AI vocabulary
+patterns:
+  - '\bdelv(?:e|es|ed|ing)\b'
+  - '\btapestry\b'
+  - '\b(?:is |stands as )?a testament to\b'
+  - '\bnavigat(?:e|es|ing) the (?:complexities|intricacies|landscape)\b'
+  - '\bembark(?:s|ed|ing)? on (?:a|this|our|your) journey\b'
+  - '\bin the realm of\b'
+  - '\bunlock(?:s|ing)? the (?:full )?potential\b'
+  - '\b(?:ever-evolving|ever-changing) landscape\b'
+  - '\bjourney of self-discovery\b'
+examples:
+  hit: 'Let''s delve into the rich tapestry of design systems.'
+  miss: 'This guide explains how design tokens work.'
+hint: 'Say what it is about, without the borrowed imagery.'

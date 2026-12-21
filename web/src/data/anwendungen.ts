@@ -1,0 +1,87 @@
+// Texte der Seiten je Anwendungsfall, bisher nur auf Deutsch.
+// Ob Vincent eine Floskel markiert, steht nicht hier: Das ermittelt components/Anwendung.astro beim Build mit den echten Regeln.
+export const ANWENDUNGEN = {
+  bewerbung: {
+    pfad: '/bewerbung-schreiben-ohne-floskeln',
+    kurz: 'Bewerbungen',
+    titel: 'Bewerbung schreiben ohne Floskeln: drei Beispiele',
+    beschreibung: 'Typische Floskeln im Anschreiben, drei Beispiele vorher und nachher und eine kostenlose Prüfung. Ohne Konto, dein Text bleibt im Browser.',
+    h1: 'Bewerbung schreiben ohne Floskeln',
+    lead: 'Sätze aus der Vorlage passen auf jede Stelle und zu jedem Menschen. Hier siehst du, woran du sie erkennst und was stattdessen im Anschreiben stehen kann.',
+    cta: 'Anschreiben prüfen',
+    floskeln: [
+      ['In der heutigen schnelllebigen Zeit', 'Handelt von der Welt, nicht von dir. Fang mit der Stelle oder mit deiner Arbeit an.'],
+      ['Teamarbeit spielt eine zentrale Rolle', 'Behauptet, statt zu zeigen. Schreib, mit wem du woran gearbeitet hast.'],
+      ['mein ganzheitlicher Ansatz', 'Klingt groß und sagt nichts. Beschreib einen Handgriff aus deinem Arbeitstag.'],
+      ['Letztendlich bin ich die richtige Wahl', 'Das entscheidet der Betrieb. Nenn lieber, womit du anfangen könntest.'],
+      ['Hiermit bewerbe ich mich um die Stelle', 'Steht schon in der Betreffzeile. Der erste Satz ist frei für etwas Eigenes.'],
+      ['Ich bin teamfähig, belastbar und flexibel', 'Drei Eigenschaften ohne Beleg. Eine einzige Situation sagt mehr.'],
+      ['Mit großem Interesse habe ich Ihre Anzeige gelesen', 'Schreib, welcher Punkt der Anzeige dich angesprochen hat und warum.'],
+    ],
+    beispiele: [
+      { name: 'Der Einstieg', vorher: 'In der heutigen schnelllebigen Zeit ist guter Kundenservice wichtiger denn je. Mit großem Interesse habe ich daher Ihre Anzeige gelesen.', nachher: 'Sie suchen jemanden, der Reklamationen in der Filiale übernimmt. Genau das mache ich im Baumarkt jeden Tag.' },
+      { name: 'Die Stärken', vorher: 'Teamarbeit spielt eine zentrale Rolle in meinem Berufsleben. Dabei verfolge ich stets einen ganzheitlichen Ansatz.', nachher: 'Im Lager plane ich die Schichten zusammen mit meiner Kollegin. Fällt jemand aus, klären wir die Vertretung noch am selben Vormittag.' },
+      { name: 'Der Schluss', vorher: 'Letztendlich bin ich überzeugt, dass ich Ihr Team bereichern werde. Vielen Dank für Ihre Aufmerksamkeit.', nachher: 'Gern zeige ich Ihnen im Gespräch, wie wir den Schichtplan aufgebaut haben. Ab März kann ich bei Ihnen anfangen.' },
+    ],
+    fragen: [
+      ['Merkt Vincent, ob ich die Bewerbung mit KI geschrieben habe?', 'Nein. Vincent sagt nur, ob Sätze nach Schema klingen, nicht, wer sie geschrieben hat. Wie ein KI-Detektor über deinen Text urteilt, lässt sich daraus nicht ablesen.'],
+      ['Kann ich das Anschreiben als Datei prüfen?', 'Ja, als PDF, DOCX oder TXT. Die Datei liest dein Browser selbst, sie wird nicht hochgeladen. Gescannte Seiten kann Vincent nicht lesen.'],
+      ['Prüft Vincent auch die Rechtschreibung?', 'Nein. Vincent sucht Floskeln und KI-Muster. Lass die Bewerbung vor dem Abschicken zusätzlich auf Fehler lesen.'],
+    ],
+  },
+  newsletter: {
+    pfad: '/newsletter-texte-pruefen',
+    kurz: 'Newsletter',
+    titel: 'Newsletter-Texte prüfen: Floskeln vor dem Versand finden',
+    beschreibung: 'Welche Floskeln in Newslettern oft vorkommen, drei Beispiele vorher und nachher und eine kostenlose Prüfung vor dem Versand. Ohne Konto.',
+    h1: 'Newsletter-Texte prüfen',
+    lead: 'Wer deinen Newsletter öffnet, will wissen, was es Neues gibt. Hier siehst du, welche Sätze davor im Weg stehen und wie es ohne sie klingt.',
+    cta: 'Newsletter prüfen',
+    floskeln: [
+      ['Ich hoffe, diese Nachricht erreicht Sie bei bester Gesundheit', 'So beginnen viele Entwürfe aus der KI. Streich den Satz und fang mit der Neuigkeit an.'],
+      ['Lass uns gemeinsam die Trends des Herbstes erkunden', 'Kündigt an, statt zu erzählen. Nenn gleich den ersten Trend.'],
+      ['Das Ergebnis? Begeisternd.', 'Eine Frage, die sich selbst beantwortet. Beschreib das Ergebnis in einem normalen Satz.'],
+      ['Studien zeigen', 'Welche Studien? Nenn die Quelle oder lass die Behauptung weg.'],
+      ['Wir freuen uns, Ihnen mitteilen zu dürfen', 'Teil es einfach mit. Die Freude merkt man an der Nachricht.'],
+      ['Es gibt aufregende Neuigkeiten', 'Ob sie aufregend sind, entscheiden die Leser. Schreib, was neu ist.'],
+    ],
+    beispiele: [
+      { name: 'Die Begrüßung', vorher: 'Ich hoffe, diese Nachricht erreicht Sie bei bester Gesundheit. In der heutigen digitalen Welt bleibt kaum noch Zeit für echtes Handwerk.', nachher: 'Am Samstag öffnen wir unsere Werkstatt für Besucher. Sie können zusehen, wie ein alter Stuhl neu bespannt wird.' },
+      { name: 'Die Einladung', vorher: 'Lass uns gemeinsam die Welt der Kräuter erkunden! Das Ergebnis? Unvergesslich.', nachher: 'Im Kräuterkurs am Freitag pflanzt du Salbei und Thymian in einen Topf. Den nimmst du danach mit nach Hause.' },
+      { name: 'Das neue Angebot', vorher: 'Studien zeigen, dass Pausen guttun. Unser neuer Tee ist mehr als nur ein Getränk.', nachher: 'Unser neuer Tee ist da: Pfefferminze aus dem eigenen Garten, im Juni geerntet und von Hand verpackt.' },
+    ],
+    fragen: [
+      ['Soll ich den Betreff mit einfügen?', 'Ja, aber ohne das Wort „Betreff:“ davor. Am Anfang einer Zeile hält Vincent es für einen Rest aus dem Chat mit einer KI und meldet einen groben Fehler.'],
+      ['Was passiert, wenn ich Sie und du mische?', 'Das meldet Vincent als groben Fehler. Es passiert leicht, wenn Textbausteine aus alten Ausgaben dazukommen. Entscheide dich für eine Anrede im ganzen Newsletter.'],
+      ['Kann ich eine schon verschickte Ausgabe prüfen?', 'Ja. Gibt es eine öffentliche Webansicht, reicht ihre Adresse im Reiter „Website“. Sonst kopierst du den Text aus der E-Mail und fügst ihn ein.'],
+    ],
+  },
+  produkttexte: {
+    pfad: '/produkttexte-pruefen',
+    kurz: 'Produkttexte',
+    titel: 'Produkttexte prüfen: Floskeln im Shop finden',
+    beschreibung: 'Typische Floskeln in Produktbeschreibungen, drei Beispiele vorher und nachher und eine kostenlose Prüfung für Text oder Shop-Seite. Ohne Konto.',
+    h1: 'Produkttexte prüfen',
+    lead: 'Ein Produkttext soll Fragen beantworten: Woraus ist es, wie groß, wofür? Hier siehst du, welche Sätze das nicht tun und was an ihre Stelle passt.',
+    cta: 'Produkttext prüfen',
+    floskeln: [
+      ['mehr als nur ein Rucksack', 'Und was genau? Nenn die Eigenschaft, die andere Rucksäcke nicht haben.'],
+      ['nahtloser Komfort', 'Bei Kleidung sogar missverständlich. Schreib, was bequem ist: der Bund, die Polsterung, das Gewicht.'],
+      ['Tauchen Sie in eine Welt voller Möglichkeiten ein', 'Aus dem Englischen übersetzt. Sag, wofür man das Produkt benutzt.'],
+      ['ein atemberaubendes Design', 'Beschreib Farbe, Form und Material. Das Urteil kommt dann von selbst.'],
+      ['✅ Schnelle Lieferung', 'Emojis als Listenpunkte wirken wie aus der KI kopiert. Einfache Punkte reichen.'],
+      ['höchste Qualität', 'Behauptet jeder Shop. Nenn Material, Herkunft oder Garantie.'],
+      ['für jeden Anlass geeignet', 'Hilft niemandem beim Aussuchen. Nenn einen Anlass, für den es besonders passt.'],
+    ],
+    beispiele: [
+      { name: 'Eine Tasse', vorher: 'Tauchen Sie in die Welt des Kaffees ein! Diese Tasse ist mehr als nur eine Tasse.', nachher: 'Die Tasse ist aus Steinzeug und darf in die Spülmaschine. Durch den Henkel passen drei Finger.' },
+      { name: 'Eine Decke', vorher: 'Unsere Decke bietet nahtlosen Komfort und ein atemberaubendes Design.', nachher: 'Die Decke ist aus Baumwolle gewebt, auf der einen Seite blau, auf der anderen grau. Sie darf in den Trockner.' },
+      { name: 'Eine Lampe', vorher: 'In einer Welt, in der alles schneller wird, sorgt diese Lampe für Ruhe. Letztendlich ist sie ein unverzichtbarer Begleiter.', nachher: 'Die Lampe leuchtet warmweiß und lässt sich am Kabel dimmen. Der Schirm aus Leinen blendet nicht, wenn man daneben liest.' },
+    ],
+    fragen: [
+      ['Kann ich die Produktseite direkt prüfen?', 'Ja, mit ihrer Adresse im Reiter „Website“. Vincent lädt die öffentliche Seite einmal und speichert nichts. Die Zahl der Seiten pro Tag ist begrenzt, eingefügte Texte kannst du unbegrenzt prüfen.'],
+      ['Mein Produkttext ist sehr kurz. Geht das?', 'Ab 25 Wörtern. Füg Beschreibung und Stichpunkte zusammen ein, dann ist das Ergebnis aussagekräftiger. Bei sehr kurzen Texten wiegt jede Floskel schwer.'],
+      ['Kann ich viele Produkttexte auf einmal prüfen?', 'Auf der Website prüfst du einen Text nach dem anderen. Hast du Vincent mit deiner KI verbunden, kann sie die Texte nacheinander prüfen lassen. Für große Mengen gibt es Enterprise auf Anfrage.'],
+    ],
+  },
+};

@@ -1,0 +1,439 @@
+---
+import Base from '../layouts/Base.astro';
+import Scale from './Scale.astro';
+import Kopf from './Kopf.astro';
+import regelnDe from '../lib/rules-de.json';
+import regelnEn from '../lib/rules-en.json';
+import { regelnMitBeispiel } from '../lib/regeln.js';
+import { TEXTE, type Sprache } from '../i18n/texte';
+
+interface Props { lang: Sprache }
+const { lang } = Astro.props;
+const t = TEXTE[lang];
+// Drei kurze Beispiele unter dem Eingabefeld, der Rest steht auf der Regelseite
+const vorschau = regelnMitBeispiel(lang === 'en' ? regelnEn : regelnDe, lang).filter((r) => ['R7', 'R14', 'R15'].includes(r.id));
+const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeURIComponent(betreff)}`;
+---
+<Base title={t.metaTitel} description={t.metaBeschreibung} lang={lang}>
+<div class="seite">
+<Kopf lang={lang} startseite />
+
+<main data-lang={lang}>
+<section id="pruefen" class="hero" aria-labelledby="inhalt">
+  <img class="hero-bg" src="/night.webp" alt="" width="1440" height="640" decoding="async">
+  <div class="hero-schleier"></div>
+  <div class="innen hero-innen">
+    <h1 id="inhalt" tabindex="-1">{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    <ul class="vorteile">{t.vorteile.map((v) => <li>{v}</li>)}</ul>
+
+    <div class="karte">
+      <div role="tablist" aria-label={t.tabsLabel} class="tabs" data-aktiv="0">
+        <span class="schieber" aria-hidden="true"></span>
+        <button type="button" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="true">{t.tabText}</button>
+        <button type="button" role="tab" id="tab-url" aria-controls="panel-url" aria-selected="false" tabindex="-1">{t.tabWebsite}</button>
+      </div>
+      <div class="panels" id="panels">
+      <div id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+      <form id="form-text" novalidate>
+        <label for="eingabe" class="visually-hidden">{t.labelText}</label>
+        <textarea id="eingabe" name="text" rows="4" placeholder={t.platzhalterText} aria-describedby="hinweis-text"></textarea>
+        <div class="zeile">
+          <button type="submit" class="knopf-gelb">{t.pruefen}</button>
+          <button type="button" id="beispiel-laden" class="knopf-link">{t.beispielLaden}</button>
+          <label class="knopf-link datei-wahl">{t.dateiWaehlen}<input type="file" id="datei" accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" class="visually-hidden" aria-describedby="hinweis-text"></label>
+        </div>
+        <p id="hinweis-text" class="hinweis">{t.hinweisText}</p>
+      </form>
+      </div>
+      <div id="panel-url" role="tabpanel" aria-labelledby="tab-url" hidden>
+      <form id="form-url" novalidate>
+        <label for="url" class="visually-hidden">{t.labelUrl}</label>
+        <div class="url-zeile">
+          <input id="url" name="url" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder={t.platzhalterUrl} aria-describedby="hinweis-url">
+          <button type="submit" class="knopf-gelb">{t.pruefen}</button>
+        </div>
+        <p id="hinweis-url" class="hinweis">{t.hinweisUrl}</p>
+      </form>
+      </div>
+      </div>
+      <p id="meldung" class="meldung" role="status" aria-live="polite"></p>
+    </div>
+    <div class="vorschau">
+      <h2>{t.vorschauTitel}</h2>
+      <ul>
+        {vorschau.map((r) => (
+          <li>
+            <a class="regel-name" href={`${t.pfadRegeln}#${r.anker}`}>{r.name}</a>
+            <p class="alt"><span class="etikett">{t.vorher}</span>{r.stuecke.map((s, i) => (i % 2 === 1 ? <mark>{s}</mark> : s))}</p>
+            <p class="neu"><span class="etikett">{t.nachher}</span>{r.nachher}</p>
+          </li>
+        ))}
+      </ul>
+      <p><a href={t.pfadRegeln}>{t.vorschauLink.replace('{n}', String(t.regelAnzahl))}</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="ergebnis" class="innen ergebnis" aria-labelledby="ergebnis-titel" hidden>
+  <div class="ergebnis-karte">
+    <div class="ergebnis-kopf">
+      <div>
+        <p class="klein gedimmt" id="ergebnis-quelle"></p>
+        <h2 id="ergebnis-titel" tabindex="-1">{t.ergebnisTitel}</h2>
+        <p id="ergebnis-summe" class="gedimmt"></p>
+      </div>
+      <div class="score">
+        <div class="klein gedimmt">{t.score} <span id="ergebnis-wert" class="score-zahl">0</span> {t.von100}</div>
+        <Scale value={0} width={260} id="ergebnis-skala" lang={lang} />
+        <p class="klein gedimmt score-erklaerung">{t.scoreErklaerung}</p>
+      </div>
+    </div>
+    <div id="ergebnis-teile" class="teile" role="group" aria-label={lang === 'de' ? 'Teile der Seite' : 'Parts of the page'} hidden></div>
+    <div id="textbox" class="textbox">
+      <div class="textbox-kopf"><span id="textbox-name"></span><span id="textbox-woerter" class="gedimmt"></span></div>
+      <p id="ergebnis-text" class="ergebnis-text"></p>
+      <button type="button" id="text-mehr" class="text-mehr" aria-expanded="false" aria-controls="ergebnis-text" hidden></button>
+    </div>
+    <div class="mit-ki" id="mit-ki">
+      <div id="vergleich" class="sprung-box" role="status" aria-live="polite"></div>
+      <p id="komplett-text" class="klein gedimmt">{t.komplettText}</p>
+      <div class="aktionen">
+        <button type="button" id="komplett" class="knopf-dunkel" aria-expanded="false" aria-controls="anleitung">{t.komplett}</button>
+        <button type="button" id="umschreiben" class="knopf-link dunkel">{t.sicher}</button>
+        <button type="button" id="zurueck" class="knopf-link dunkel" hidden>{t.zurueck}</button>
+      </div>
+      <ol id="anleitung" class="anleitung" hidden>
+        <li>
+          <p>{t.schritt1}</p>
+          <div class="aktionen">
+            <a id="ki-chatgpt" class="knopf-rand" target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/">ChatGPT</a>
+            <a id="ki-claude" class="knopf-rand" target="_blank" rel="noopener noreferrer" href="https://claude.ai/new">Claude</a>
+            <button type="button" id="auftrag" class="knopf-rand">{t.auftrag}</button>
+          </div>
+          <p class="klein gedimmt">{t.kiHinweis}</p>
+        </li>
+        <li><p>{t.schritt2}</p></li>
+        <li>
+          <label for="ki-ergebnis"><p>{t.schritt3}</p></label>
+          <textarea id="ki-ergebnis" rows="4"></textarea>
+          <button type="button" id="ki-pruefen" class="knopf-dunkel">{t.kiErgebnisPruefen}</button>
+        </li>
+      </ol>
+      <p id="aktion-status" class="klein" role="status" aria-live="polite"></p>
+      <ul id="aenderungen" class="aenderungen" hidden></ul>
+    </div>
+    <h3 id="funde-titel">{t.funde}</h3>
+    <ol id="ergebnis-liste" class="funde"></ol>
+  </div>
+</section>
+
+<section id="so" class="innen abschnitt">
+  <h2>{t.soTitel}</h2>
+  <ol class="schritte">
+    {t.schritte.map(([titel, text], i) => <li><span class="nummer" aria-hidden="true">{i + 1}</span><h3>{titel}</h3><p>{text}</p></li>)}
+  </ol>
+  <p><a href={t.pfadRegeln}>{t.regelnLink.replace('{n}', String(t.regelAnzahl))}</a></p>
+  <p><a href={t.pfadGrenzen}>{t.grenzenLink}</a></p>
+</section>
+
+<section id="vertrauen" class="innen abschnitt" aria-labelledby="vertrauen-titel">
+  <h2 id="vertrauen-titel">{t.vertrauenTitel}</h2>
+  <p class="unter">{t.vertrauenUnter}</p>
+  <ul class="vertrauen">
+    {t.vertrauen.map(([titel, text]) => <li><h3>{titel}</h3><p>{text}</p></li>)}
+  </ul>
+</section>
+
+<section id="beispiel" class="innen abschnitt">
+  <h2>{t.beispielTitel}</h2>
+  <div class="vergleich">
+    <figure class="blatt">
+      <figcaption><span class="rot">{t.vorher}</span> <span>{t.vieleFloskeln}</span></figcaption>
+      <p>{t.vorherText.map((s, i) => (i % 2 === 1 ? <mark>{s}</mark> : s))}</p>
+      <p class="notiz">{t.vorherNotiz}</p>
+    </figure>
+    <figure class="blatt">
+      <figcaption><span class="blau">{t.nachher}</span> <span>{t.einzigartig}</span></figcaption>
+      <p>{t.nachherText}</p>
+      <p class="notiz">{t.nachherNotiz}</p>
+    </figure>
+  </div>
+</section>
+
+<section id="einsatz" class="innen abschnitt" aria-labelledby="einsatz-titel">
+  <h2 id="einsatz-titel">{t.einsatzTitel}</h2>
+  <ul class="einsatz">{t.einsatz.map(([titel, text, ziel]) => <li><h3>{ziel ? <a href={ziel}>{titel}</a> : titel}</h3><p>{text}</p></li>)}</ul>
+</section>
+
+<section id="preise" class="innen abschnitt">
+  <h2>{t.preiseTitel}</h2>
+  <ul class="pakete">
+    {t.pakete.map((p, i) => (
+      <li class={i === 1 ? 'paket hervor' : 'paket'}>
+        <h3>{p.name}</h3>
+        <p class="preis"><span>{p.preis}</span> {p.zusatz && <span class="gedimmt">{p.zusatz}</span>}</p>
+        <ul>{p.punkte.map((x) => <li>{x}</li>)}</ul>
+        <a href={p.ziel || mail(p.betreff)} class={i === 1 ? 'knopf-gelb' : 'knopf-rand'} set:text={p.knopf}></a>
+      </li>
+    ))}
+  </ul>
+  <p class="klein gedimmt">{t.preiseMwst}</p>
+</section>
+
+<section id="lesezeichen" class="innen abschnitt lesezeichen" aria-labelledby="lesezeichen-titel">
+  <div>
+    <h2 id="lesezeichen-titel">{t.lesezeichenTitel}</h2>
+    <p>{t.lesezeichenText}</p>
+    <p class="klein gedimmt">{t.lesezeichenTipp}</p>
+  </div>
+  <a class="knopf-gelb lesezeichen-knopf" href={t.lesezeichen} draggable="true">{t.lesezeichenKnopf}</a>
+</section>
+
+<section id="fragen" class="innen abschnitt" aria-labelledby="fragen-titel">
+  <h2 id="fragen-titel">{t.fragenTitel}</h2>
+  <div class="fragen">{t.fragen.map(([frage, antwort], i) => <details><summary>{frage}</summary><p>{antwort}{i === 0 && <> <a href={t.pfadGrenzen}>{t.grenzenLink}</a></>}</p></details>)}</div>
+</section>
+
+<section id="entwickler" class="innen abschnitt entwickler" aria-labelledby="entwickler-titel">
+  <h2 id="entwickler-titel">{t.entwicklerTitel}</h2>
+  <p class="entwickler-intro">{t.entwicklerText}</p>
+  <ol class="verbinden">
+    <li>
+      <span class="nummer" aria-hidden="true">1</span>
+      <h3>{t.verbindenSchritt1}</h3>
+      <p>{t.verbindenSchritt1Text}</p>
+      <div class="code-zeile">
+        <code id="verbinden-adresse">{t.verbindenAdresse}</code>
+        <button type="button" class="knopf-gelb kopier-knopf" data-kopieren="verbinden-adresse" data-kopiert={t.kopiertKurz} aria-label={`${t.kopieren}: ${t.verbindenSchritt1}`}>{t.kopieren}</button>
+      </div>
+      <dl class="apps">
+        {t.verbindenApps.map((v) => (
+          <div>
+            <dt>{v.app}</dt>
+            <dd>
+              {v.text}
+              {v.code && <code class="klein-code">{v.code}</code>}
+              {v.link && <a class="knopf-gelb app-knopf" href={v.link}>{v.linkText}</a>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </li>
+    <li>
+      <span class="nummer" aria-hidden="true">2</span>
+      <h3>{t.verbindenSchritt2}</h3>
+      <p>{t.verbindenSchritt2Text}</p>
+      <div class="code-zeile">
+        <code id="verbinden-regel">{t.verbindenRegel}</code>
+        <button type="button" class="knopf-gelb kopier-knopf" data-kopieren="verbinden-regel" data-kopiert={t.kopiertKurz} aria-label={`${t.kopieren}: ${t.verbindenSchritt2}`}>{t.kopieren}</button>
+      </div>
+      <p class="klein"><a href="/askvincent/SKILL.md">{t.skillAnsehen}</a></p>
+    </li>
+  </ol>
+  <p class="verbinden-danach">{t.verbindenDanach}</p>
+  <p class="klein gedimmt">{t.werkzeugeText}</p>
+  <div class="lokal">
+    <h3>{t.lokalTitel}</h3>
+    <p>{t.lokalText}</p>
+    <ul class="lokal-zeilen">
+      {t.lokalZeilen.map((z, i) => (
+        <li>
+          <span class="klein">{z.text}</span>
+          <div class="code-zeile">
+            <code id={`lokal-${i}`}>{z.code}</code>
+            <button type="button" class="knopf-gelb kopier-knopf" data-kopieren={`lokal-${i}`} data-kopiert={t.kopiertKurz} aria-label={`${t.kopieren}: ${z.text}`}>{t.kopieren}</button>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="klein"><a href="https://www.npmjs.com/package/askvincent" rel="noopener">{t.lokalLink}</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="innen fuss">
+  <span><a href={t.pfadWarum}>{t.navWarum}</a> <a href={t.pfadGrenzen}>{t.navGrenzen}</a> <a href={t.github} rel="noopener">{t.navCode}</a> <a href={t.pfadImpressum}>{t.impressum}</a> <a href={t.pfadDatenschutz}>{t.datenschutz}</a></span>
+</footer>
+</div>
+</Base>
+
+<script type="application/json" id="i18n" set:html={JSON.stringify(t.skript)}></script>
+<script src="../lib/home.js"></script>
+
+<style>
+  .seite { font-size: 18px; color: var(--ink); }
+  .innen { max-width: 1040px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; }
+  .hero { position: relative; background: var(--night); color: var(--paper); overflow: hidden; }
+  /* Das Bild bleibt als Stimmung, der Schleier sorgt für genug Kontrast unter dem Text */
+  .hero-schleier { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 22, 44, .97) 0%, rgba(14, 22, 44, .95) 55%, rgba(14, 22, 44, .82) 100%); }
+  .hero-innen { position: relative; padding-top: 8px; padding-bottom: 48px; }
+  @media (prefers-reduced-motion: no-preference) { :global(html) { scroll-behavior: smooth; } }
+  .vertrauen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .vertrauen li { border-top: 3px solid var(--yellow); padding-top: 14px; }
+  .vertrauen h3 { margin: 0 0 6px; }
+  .vertrauen p { margin: 0; }
+  .unter { margin: -8px 0 24px; }
+  h1 { margin: clamp(24px, 5vw, 64px) 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 7vw, 64px); line-height: 1.14; letter-spacing: 0; max-width: 760px; }
+  .lead { margin: 14px 0 0; font-size: clamp(18px, 2.4vw, 21px); line-height: 1.5; color: #E4E9F3; max-width: 620px; }
+  .karte { margin-top: 24px; max-width: 720px; background: var(--paper); color: var(--ink); border-radius: 8px; padding: 8px 20px 18px; box-shadow: 0 12px 40px rgba(0, 0, 0, .25); }
+  .vorschau { margin-top: 32px; }
+  .vorschau h2 { margin: 0; font-size: 18px; font-weight: 600; }
+  .vorschau ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+  /* Jede Karte: Regel oben, darunter die Floskel durchgestrichen und die bessere Fassung */
+  .vorschau li { display: grid; grid-template-rows: auto auto 1fr; align-items: start; gap: 10px; padding: 16px 18px 18px; border-radius: 10px; background: rgba(14, 22, 44, .82); border: 1px solid rgba(255, 255, 255, .14); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .vorschau a { color: var(--yellow); font-weight: 600; text-underline-offset: 4px; }
+  .vorschau .regel-name { justify-self: start; padding: 4px 0; font-size: 15px; }
+  .vorschau p { margin: 0; font-size: 16px; line-height: 1.55; text-wrap: pretty; }
+  .vorschau .etikett { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .vorschau .alt { color: #B8C2D6; }
+  .vorschau .alt .etikett { color: #F2A795; }
+  .vorschau .alt mark { background: none; color: #F7F8FB; text-decoration: line-through; text-decoration-color: #F2A795; text-decoration-thickness: 2px; }
+  .vorschau .neu { position: relative; padding: 10px 12px 12px; border-radius: 8px; background: var(--paper); color: var(--ink); font-weight: 500; }
+  .vorschau .neu::before { content: ""; position: absolute; left: 18px; top: -7px; border: 7px solid transparent; border-top: 0; border-bottom-color: var(--paper); }
+  .vorschau .neu .etikett { color: var(--blue); }
+  .vorschau > p { margin-top: 14px; }
+  /* Umschalter: ein gelber Schieber gleitet unter die gewählte Seite */
+  .tabs { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; margin: 10px 0 16px; padding: 4px; border-radius: 999px; background: #E3E7EF; }
+  .tabs button { position: relative; z-index: 1; font: inherit; font-size: 16px; font-weight: 600; padding: 0 22px; min-height: 44px; min-width: 112px; border: 0; border-radius: 999px; background: none; color: var(--body); cursor: pointer; transition: color .25s ease; }
+  .tabs button[aria-selected="true"] { color: var(--night); }
+  .tabs button:focus-visible { outline-offset: -2px; }
+  .schieber { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--yellow); box-shadow: 0 1px 3px rgba(23, 39, 72, .25); transition: transform .35s cubic-bezier(.3, .7, .2, 1); }
+  .tabs[data-aktiv="1"] .schieber { transform: translateX(100%); }
+  .panels { position: relative; }
+  @media (prefers-reduced-motion: reduce) { .schieber, .tabs button { transition: none; } }
+  textarea, input[type="url"] { font: inherit; font-size: 17px; line-height: 1.5; width: 100%; box-sizing: border-box; border: 1.5px solid var(--line); border-radius: 6px; padding: 12px 14px; background: #fff; color: var(--ink); }
+  textarea { min-height: 112px; resize: vertical; }
+  input[type="url"] { min-height: 52px; }
+  textarea:focus-visible, input:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+  .zeile { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 12px; }
+  .url-zeile { display: flex; flex-wrap: wrap; gap: 10px; }
+  .url-zeile input { flex: 1 1 280px; }
+  .datei-wahl { display: inline-flex; align-items: center; }
+  .datei-wahl:focus-within { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+  .klein-ab { margin-top: 2px !important; }
+  textarea.ziehen { border-color: var(--blue); background: #EEF3FC; }
+  .hinweis { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .meldung { margin: 8px 0 0; font-size: 16px; color: var(--red); font-weight: 600; }
+  .meldung:empty { display: none; }
+  .knopf-gelb, .knopf-dunkel, .knopf-rand { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 6px; font: inherit; font-size: 17px; font-weight: 600; text-decoration: none; cursor: pointer; box-sizing: border-box; }
+  .knopf-gelb { border: 0; background: var(--yellow); color: var(--night); }
+  .knopf-dunkel { border: 0; background: var(--night); color: var(--paper); }
+  .knopf-rand { border: 1.5px solid var(--night); background: transparent; color: var(--night); }
+  .knopf-link { font: inherit; font-size: 16px; font-weight: 600; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--blue); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .klein { font-size: 15px; }
+  .gedimmt { color: var(--muted); }
+  .ergebnis { margin-top: 0; position: relative; padding-top: 32px; padding-bottom: 24px; }
+  .ergebnis-karte { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 24px clamp(18px, 4vw, 36px) 28px; box-shadow: 0 1px 0 var(--line); }
+  .ergebnis-kopf { display: flex; flex-wrap: wrap; gap: 16px 40px; justify-content: space-between; align-items: flex-end; }
+  .ergebnis-kopf h2 { margin: 2px 0 0; font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.1; }
+  .ergebnis-kopf p { margin: 4px 0 0; }
+  .score-zahl { font-family: var(--serif); font-size: 24px; color: var(--ink); }
+  .teile { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .teile :global(button) { border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; min-height: 44px; font: inherit; font-size: 15px; background: #fff; color: var(--ink); cursor: pointer; }
+  .teile :global(button[aria-pressed="true"]) { border-color: var(--night); box-shadow: inset 0 0 0 1px var(--night); background: var(--paper); }
+  .teile :global(button:focus-visible), .text-mehr:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .textbox { margin: 24px 0 0; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .textbox-kopf { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 18px; border-bottom: 1px solid var(--line); font-size: 15px; font-weight: 600; }
+  .textbox-kopf .gedimmt { font-weight: 400; }
+  .ergebnis-text { margin: 0; padding: 16px 18px 18px; font-size: 18px; line-height: 1.75; white-space: pre-wrap; }
+  .textbox.zu .ergebnis-text { max-height: 22em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
+  .text-mehr { display: block; width: 100%; min-height: 44px; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 8px 8px; background: var(--paper); color: var(--blue); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .lokal { margin: 28px 0 0; padding: 24px; border-radius: 10px; background: var(--night); color: var(--paper); }
+  .lokal h3 { margin: 0 0 6px; font-family: var(--serif); font-weight: 400; font-size: 24px; }
+  .entwickler .lokal p { margin: 0; color: #C9D2E3; }
+  .entwickler .lokal a { color: var(--yellow); }
+  .lokal-zeilen { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 14px; }
+  .lokal-zeilen li { display: grid; gap: 6px; }
+  .entwickler .lokal-zeilen .klein { color: #C9D2E3; }
+  h3 { font-size: 18px; margin: 28px 0 10px; }
+  .funde { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .funde li, .aenderungen li, .ergebnis-text, .hinweis, .lead, .abschnitt p, .paket li { text-wrap: pretty; }
+  .score-erklaerung { margin: 6px 0 0; max-width: 300px; }
+  .vorteile { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+  .vorteile li { font-size: 14px; font-weight: 600; color: #E4E9F3; border: 1px solid rgba(228, 233, 243, .35); border-radius: 999px; padding: 3px 10px; }
+  .vorteile li::before { content: "\2713"; color: var(--yellow); margin-right: 6px; }
+  .mit-ki { margin-top: 24px; padding: 20px 22px 22px; border-radius: 8px; background: #EEF1F7; }
+  .mit-ki h3 { margin: 0 0 4px; }
+  .mit-ki > p { margin: 0; }
+  .mit-ki { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .mit-ki > :empty { display: none; }
+  .mit-ki > .klein { margin: 0; }
+  .mit-ki .aktionen { margin-top: 0; gap: 12px 20px; }
+  .mit-ki > .anleitung { margin-top: 4px; }
+  #aktion-status { padding: 10px 14px; border-radius: 6px; background: #fff; border-left: 3px solid var(--blue); }
+  .sprung-box:empty { display: none; }
+  .sprung-box { margin: 0 0 20px; padding: 16px 18px; border-radius: 8px; background: #fff; border-left: 4px solid #1E6B3A; }
+  .anleitung { margin: 20px 0 0; padding-left: 22px; display: grid; gap: 22px; }
+  .anleitung > li { padding-left: 4px; }
+  .anleitung p { margin: 0 0 10px; }
+  .anleitung .aktionen { margin: 4px 0 12px; gap: 10px 12px; }
+  .anleitung .knopf-rand { min-height: 46px; padding: 0 18px; }
+  .anleitung label p { font-weight: 600; }
+  .anleitung textarea { min-height: 110px; margin-bottom: 10px; }
+  .einsatz { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 860px) { .einsatz { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .einsatz { grid-template-columns: 1fr; } }
+  .einsatz li { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+  .einsatz h3 { margin: 0 0 6px; font-size: 17px; }
+  .einsatz p { margin: 0; font-size: 16px; }
+  .lesezeichen { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; }
+  .lesezeichen > div { flex: 1 1 420px; }
+  .lesezeichen-knopf { cursor: grab; }
+  .fragen { max-width: 760px; display: grid; gap: 10px; }
+  .fragen details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 0 18px; }
+  .fragen summary { cursor: pointer; font-weight: 600; padding: 14px 0; min-height: 24px; }
+  .fragen details p { margin: 0 0 16px; }
+  .aktionen { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 20px; }
+  #funde-titel { padding-top: 20px; border-top: 1px solid var(--line); }
+  .knopf-link.dunkel { color: var(--blue); }
+  .aenderungen { margin: 8px 0 0; padding-left: 20px; font-size: 16px; color: var(--body); display: grid; gap: 4px; }
+  .abschnitt { padding-top: 64px; padding-bottom: 8px; }
+  .abschnitt h2 { margin: 0 0 20px; font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 4.5vw, 38px); line-height: 1.15; }
+  .abschnitt p { line-height: 1.6; color: var(--body); max-width: 640px; }
+  .schritte { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .schritte li { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+  .schritte h3 { margin: 10px 0 6px; }
+  .schritte p { margin: 0; }
+  .nummer { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--night); color: var(--yellow); font-weight: 600; }
+  .vergleich { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .blatt { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px; }
+  .blatt figcaption { display: flex; gap: 12px; font-size: 15px; color: var(--muted); font-weight: 600; }
+  .blatt p { margin: 12px 0 0; font-size: 18px; line-height: 1.7; color: var(--ink); }
+  .blatt .notiz { font-family: var(--hand); font-size: 24px; line-height: 1.3; color: var(--blue); }
+  .rot { color: var(--red); }
+  .blau { color: var(--blue); }
+  .pakete { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .paket { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; }
+  .paket.hervor { border: 2px solid var(--night); }
+  .paket h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 24px; }
+  .preis { margin: 6px 0 0; }
+  .preis span:first-child { font-family: var(--serif); font-size: 32px; color: var(--ink); }
+  .paket ul { margin: 14px 0 20px; padding-left: 20px; display: grid; align-content: start; gap: 6px; line-height: 1.45; flex: 1; }
+  .paket a { align-self: flex-start; }
+  .entwickler-intro { max-width: 680px; }
+  .verbinden { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px; }
+  .verbinden > li { background: var(--night); color: var(--paper); border-radius: 10px; padding: 24px; display: grid; gap: 12px; align-content: start; }
+  .verbinden h3 { margin: 4px 0 0; font-family: var(--serif); font-weight: 400; font-size: 24px; }
+  .verbinden p { margin: 0; color: #C9D2E3; }
+  .verbinden .nummer { background: var(--yellow); color: var(--night); }
+  .verbinden a { color: var(--yellow); }
+  .code-zeile { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; min-width: 0; }
+  .code-zeile code { flex: 1 1 240px; min-width: 0; padding: 12px 14px; border-radius: 6px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .14); color: #F7F8FB; font-family: var(--mono); font-size: 13.5px; line-height: 1.55; overflow-wrap: anywhere; }
+  /* Die Adresse bleibt eine Zeile, notfalls rutscht der Knopf darunter */
+  #verbinden-adresse { flex: 1 0 auto; white-space: nowrap; overflow-wrap: normal; }
+  .kopier-knopf { flex: none; min-height: 44px; min-width: 8.5em; justify-content: center; text-align: center; border: 0; }
+  .apps { margin: 4px 0 0; display: grid; gap: 8px; }
+  .apps div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 15px; }
+  .apps dt { font-weight: 600; }
+  .apps dd { margin: 0; color: #C9D2E3; overflow-wrap: anywhere; }
+  .klein-code { display: block; margin-top: 6px; font-family: var(--mono); font-size: 12.5px; color: #F7F8FB; overflow-wrap: anywhere; }
+  .verbinden a.app-knopf { display: inline-flex; margin-top: 8px; min-height: 40px; padding: 0 14px; font-size: 15px; color: var(--night); text-decoration: none; }
+  @media (max-width: 560px) { .verbinden > li { padding: 20px 18px; } .code-zeile code { font-size: 12.5px; } .apps div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+  .verbinden-danach { margin: 20px 0 6px; font-family: var(--serif); font-size: 22px; }
+  .fuss { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; padding-top: 56px; padding-bottom: 32px; font-size: 15px; color: var(--muted); }
+  .fuss span:last-child { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .fuss a { display: inline-block; padding: 6px 0; }
+  @media (max-width: 560px) { .karte { padding: 6px 14px 16px; } .url-zeile .knopf-gelb, .zeile .knopf-gelb { width: 100%; } }
+</style>

@@ -1,0 +1,14 @@
+id: R21
+lang: de
+tier: reflex
+weight: 3
+name: Unsichtbare Zeichen
+keep_quotes: true
+patterns:
+  - '[\u200B\u200C\u2060\u180E]|(?<!^)\uFEFF|(?<!\p{Extended_Pictographic}\uFE0F?)\u200D|[\u{E0000}-\u{E007F}]'
+examples:
+  hit: "Wir liefern in ganz Deutschland\u200B innerhalb von zwei Tagen."
+  miss: "Wir liefern in ganz Deutschland innerhalb von zwei Tagen. 👨‍👩‍👧"
+fix:
+  art: streichen
+hint: 'Löschen. Diese Zeichen sieht niemand, sie kommen meist beim Kopieren aus Chat-Werkzeugen mit.'

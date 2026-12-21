@@ -1,0 +1,13 @@
+id: R8
+lang: de
+tier: reflex
+weight: 2
+name: Kontrastformel gehäuft
+min_count: 2
+patterns:
+  - '\bes geht nicht (?:nur )?(?:um|darum)\b[^.!?]{0,80}\b(?:sondern|es geht)\b'
+  - '\bnicht nur\b[^.!?]{0,80}\bsondern auch\b'
+examples:
+  hit: 'Es geht nicht um Technik, sondern um Menschen. Wir sind nicht nur schnell, sondern auch sicher.'
+  miss: 'Wir sind nicht nur schnell, sondern auch sicher.'
+hint: 'Die Aussage direkt formulieren statt über einen Gegensatz.'

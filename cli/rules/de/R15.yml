@@ -1,0 +1,19 @@
+id: R15
+lang: de
+tier: reflex
+weight: 2
+name: Aufgeblähte Bedeutung
+patterns:
+  - '\b(?:ist|steht als|dient als) (?:ein )?(?:eindrucksvolles |lebendiges )?zeugnis\b'
+  - '\bspielt (?:eine|weiterhin eine) (?:wichtige|bedeutende|zentrale|entscheidende|wesentliche) rolle\b'
+  - '\bunterstreicht (?:seine|ihre|die) bedeutung\b'
+  - '\bhinterlässt (?:einen )?bleibenden eindruck\b'
+  - '\bschlüsselmoment\b'
+  - '\btief verwurzelt(?:e[mnrs]?)?\b'
+  - '\bunerschütterliche[mnrs]? hingabe\b'
+  - '\bbleibende[mnrs]? vermächtnis\b'
+  - '\bfasziniert (?:bis heute|weiterhin)\b'
+examples:
+  hit: 'Das Rathaus dient als Zeugnis der Stadtgeschichte und spielt eine zentrale Rolle im Ortsbild.'
+  miss: 'Das Rathaus wurde 1612 gebaut und beherbergt heute das Standesamt.'
+hint: 'Sagen, was belegt ist, statt Bedeutung zu behaupten.'

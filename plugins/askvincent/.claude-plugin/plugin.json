@@ -1,0 +1,11 @@
+{
+  "name": "askvincent",
+  "version": "1.0.0",
+  "description": "Checks German and English texts for filler and AI patterns with AskVincent and rewrites only the passages found. Includes the remote MCP server.",
+  "author": {
+    "name": "Artur Sopelnik",
+    "url": "https://artursopelnik.de/"
+  },
+  "homepage": "https://askvincent.sotec.app/",
+  "license": "MIT"
+}

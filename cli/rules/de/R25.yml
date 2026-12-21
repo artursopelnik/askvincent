@@ -1,0 +1,10 @@
+id: R25
+lang: de
+tier: reflex
+weight: 1
+name: Überschriften nach Doppelpunkt-Schema
+detector: doppelpunkt_titel
+examples:
+  hit: "## Unser Service: Mehr als nur Beratung\n\nText.\n\n## Unser Team: Erfahrung, die zählt\n\nText."
+  miss: "## Beratung vor Ort\n\nText.\n\n## Wer wir sind\n\nText."
+hint: 'Überschriften sagen, was im Abschnitt steht. Ohne Thema, Doppelpunkt und Versprechen.'

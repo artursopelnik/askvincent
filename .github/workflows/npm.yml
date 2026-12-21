@@ -1,0 +1,39 @@
+name: npm veröffentlichen
+
+# Steht in cli/package.json eine Version, die es auf npm noch nicht gibt, veröffentlicht dieser Workflow sie.
+# Per Trusted Publishing (OIDC), ohne gespeicherten Token. Auf npmjs.com eingetragen: artursopelnik/askvincent, npm.yml.
+on:
+  push:
+    branches: [main]
+    paths: ['cli/**', '.github/workflows/npm.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  veroeffentlichen:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cli
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+          cache-dependency-path: cli/package-lock.json
+      - name: Neue Version?
+        id: version
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if npm view "askvincent@$V" version >/dev/null 2>&1; then echo "neu=nein" >> "$GITHUB_OUTPUT"; echo "$V gibt es schon"; else echo "neu=ja" >> "$GITHUB_OUTPUT"; echo "$V wird veröffentlicht"; fi
+      - if: steps.version.outputs.neu == 'ja'
+        run: npm ci && npm test
+      - if: steps.version.outputs.neu == 'ja'
+        run: npm install -g npm@latest
+      - if: steps.version.outputs.neu == 'ja'
+        run: npm publish --access public

@@ -1,0 +1,43 @@
+# Testbericht AskVincent Website
+
+Stand: 21.12.2026, lokaler Produktions-Build (`npm run build`, `astro preview`).
+
+## Lighthouse 13.9
+
+| Seite | Gerät | Performance | Barrierefreiheit | Best Practices | SEO | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| / | Handy | 100 | 100 | 100 | 100 | 1.4 s | 0 |
+| / | Desktop | 100 | 100 | 100 | 100 | 0.3 s | 0 |
+| /regeln | Handy | 100 | 100 | 100 | 100 | 0.6 s | 0 |
+| /regeln | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 |
+| /impressum | Handy | 100 | 100 | 100 | 100 | 0.6 s | 0 |
+| /impressum | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 |
+| /datenschutz | Handy | 100 | 100 | 100 | 100 | 0.7 s | 0 |
+| /datenschutz | Desktop | 100 | 100 | 100 | 100 | 0.2 s | 0 |
+
+Die Werte stammen ohne gzip vom lokalen Vorschau-Server. Mit der nginx-Konfiguration (gzip, Cache-Header) sind sie im Betrieb eher besser.
+
+## Barrierefreiheit (axe-core, WCAG 2.2 AA und Best Practices)
+
+| Seite | 1440 px | 390 px |
+| --- | --- | --- |
+| / | 0 Verstöße | 0 Verstöße |
+| / nach einer Prüfung | 0 Verstöße | 0 Verstöße |
+| /regeln | 0 Verstöße | 0 Verstöße |
+| /impressum | 0 Verstöße | 0 Verstöße |
+| /datenschutz | 0 Verstöße | 0 Verstöße |
+
+Weitere Prüfungen:
+
+- **Tastatur:** Alle Bedienelemente per Tab erreichbar, in sinnvoller Reihenfolge, überall mit sichtbarem Fokusrahmen. „Zum Inhalt springen“ führt zur Hauptüberschrift. Nach einer Prüfung springt der Fokus auf das Ergebnis.
+- **Reflow:** Bei 320 px Breite (entspricht 400 % Zoom) kein waagrechtes Scrollen. Breite Tabellen scrollen in einem eigenen, per Tastatur erreichbaren Bereich. Die Regelseite besteht aus Blöcken, vorher und nachher stehen am Handy untereinander.
+- **Kontrast über dem Pinselhintergrund:** axe kann Text auf Bildern nicht messen, deshalb geprüft per Screenshot auf 360 bis 1440 px. Der Hintergrund liegt auf dem Handy auf dem ruhigen, dunklen Teil.
+- **Einzelwörter:** Kein einzelnes Wort allein in der letzten Zeile auf 390, 768 und 1440 px (Ausnahme: die bewusst getrennten Platzhalterzeilen im Impressum).
+- **Content Security Policy:** Seite und Prüfung laufen unter der Richtlinie aus `security-headers.inc` ohne Blockaden.
+
+## Nicht getestet
+
+- Lighthouse und axe für `/regeln`, `/rules` und die Beispiele auf der Startseite seit dem Umbau vom 21.12.2026 (Ticket 232). Die Tabellen oben zeigen den Stand davor.
+
+- Der Docker-Container selbst (hier kein Docker-Daemon). Bitte nach dem ersten Deployment kurz die Header mit `curl -I https://askvincent.ai/` prüfen.
+- Screenreader im Praxistest (VoiceOver, NVDA). Die Struktur ist dafür vorbereitet, ein kurzer manueller Durchgang vor dem Start ist trotzdem sinnvoll.

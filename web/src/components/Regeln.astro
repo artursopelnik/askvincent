@@ -1,0 +1,104 @@
+---
+import SubPage from './SubPage.astro';
+import regelnDe from '../lib/rules-de.json';
+import regelnEn from '../lib/rules-en.json';
+import { GRUPPEN, regelnMitBeispiel } from '../lib/regeln.js';
+import { PFADE, TEXTE, type Sprache } from '../i18n/texte';
+
+interface Props { lang: Sprache }
+const { lang } = Astro.props;
+const rules = regelnMitBeispiel(lang === 'en' ? regelnEn : regelnDe, lang);
+const { vorher, nachher } = TEXTE[lang];
+const t = {
+  de: {
+    titel: `Alle ${regelnDe.length} Regeln mit Beispielen: Frag Vincent`, beschreibung: `Nach diesen ${regelnDe.length} Regeln prüft Frag Vincent deutsche Texte, ganz ohne Sprachmodell: jede mit Beispiel vorher und nachher, Begründung und Tipp zum Verbessern.`, h1: 'Alle Regeln',
+    intro: 'Frag Vincent prüft ohne Sprachmodell. Jede Regel zeigt an einem Beispiel, was sie findet, warum es stört und wie es besser klingt. Grobe Fehler verhindern das Urteil Einzigartig, alle anderen Funde senken den Vincent-Score, je nach Gewicht.',
+    hinweis: 'Die Beispielsätze sind für diese Seite erfunden.',
+    filter: 'Regeln nach Gruppe zeigen', alle: 'Alle', link: 'Link zur Regel', gewicht: 'Gewicht', tipp: 'Tipp',
+    gruppen: { fehler: 'Grobe Fehler', phrasen: 'Leere Phrasen', satzbau: 'Satzbau', behauptung: 'Behauptung und Werbung', form: 'Zeichen und Format' },
+    anzahl: `${regelnDe.length} Regeln für Deutsch. Englisch hat ${regelnEn.length} eigene Regeln, Russisch ist in Arbeit.`,
+    ctaTitel: 'Prüf deinen Text auf diese Regeln', cta: 'Text jetzt prüfen',
+  },
+  en: {
+    titel: `All ${regelnEn.length} rules with examples: AskVincent`, beschreibung: 'Every rule AskVincent uses to check English texts: an example before and after, the reason, the weight and a tip.', h1: 'All rules',
+    intro: 'AskVincent checks without a language model. Each rule comes with an example: what it finds, why it gets in the way and what reads better. Serious errors rule out Unique, all other findings lower the Vincent score, depending on their weight.',
+    hinweis: 'The example sentences were made up for this page.',
+    filter: 'Show rules by group', alle: 'All', link: 'Link to rule', gewicht: 'Weight', tipp: 'Tip',
+    gruppen: { fehler: 'Serious errors', phrasen: 'Empty phrases', satzbau: 'Sentence patterns', behauptung: 'Claims and promotion', form: 'Characters and format' },
+    anzahl: `${regelnEn.length} rules for English. They are not translations: English has its own AI patterns, and title case is fine in English headings. German has ${regelnDe.length} rules.`,
+    ctaTitel: 'Check your text against these rules', cta: 'Check your text',
+  },
+}[lang];
+const gruppen = (Object.keys(GRUPPEN) as (keyof typeof GRUPPEN)[]).map((id) => ({ id, name: t.gruppen[id], regeln: rules.filter((r) => r.gruppe === id) }));
+---
+<SubPage title={t.titel} description={t.beschreibung} heading={t.h1} lang={lang}>
+  <p class="text">{t.intro}</p>
+  <p class="text">{t.anzahl} {t.hinweis}</p>
+  <div class="regeln">
+    <fieldset class="filter">
+      <legend>{t.filter}</legend>
+      <div class="wahl">
+        {[{ id: 'alle', name: t.alle, regeln: rules }, ...gruppen].map((g, i) => (
+          <label><input type="radio" name="gruppe" value={g.id} checked={i === 0} autocomplete="off"><span>{g.name} ({g.regeln.length})</span></label>
+        ))}
+      </div>
+    </fieldset>
+    {gruppen.map((g) => (
+      <section data-gruppe={g.id} aria-labelledby={`gruppe-${g.id}`}>
+        <h2 id={`gruppe-${g.id}`}>{g.name}</h2>
+        {g.regeln.map((r) => (
+          <article id={r.anker} class="regel" aria-labelledby={`${r.anker}-titel`}>
+            <div class="regel-kopf">
+              <h3 id={`${r.anker}-titel`}>{r.name}</h3>
+              <a href={`#${r.anker}`} class="anker" aria-label={`${t.link}: ${r.name}`}>#</a>
+              <p class="kennung">{r.id}{r.weight && `, ${t.gewicht} ${r.weight}`}</p>
+            </div>
+            <p class="text">{r.warum}</p>
+            <dl class="paar">
+              <div><dt class="rot">{vorher}</dt><dd>{r.stuecke.map((s, i) => (i % 2 === 1 ? <mark>{s === '\u200B' ? 'U+200B' : s}</mark> : s))}</dd></div>
+              <div><dt class="blau">{nachher}</dt><dd>{r.nachher}</dd></div>
+            </dl>
+            <p class="tipp"><strong>{t.tipp}:</strong> {r.hint}</p>
+          </article>
+        ))}
+      </section>
+    ))}
+  </div>
+  <h2>{t.ctaTitel}</h2>
+  <p><a class="knopf" href={`${PFADE.start[lang]}#pruefen`}>{t.cta}</a></p>
+</SubPage>
+
+<style>
+  .text { max-width: 720px; text-wrap: pretty; }
+  .filter { margin: 28px 0 0; padding: 0; border: 0; min-width: 0; }
+  .filter legend { padding: 0; margin-bottom: 8px; font-weight: 600; color: var(--ink); }
+  .wahl { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wahl label { position: relative; cursor: pointer; }
+  .wahl input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .wahl span { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; padding: 0 16px; border: 1.5px solid var(--muted); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 16px; font-weight: 600; }
+  .wahl input:checked + span { background: var(--night); border-color: var(--night); color: var(--paper); }
+  .wahl input:focus-visible + span { outline: 3px solid var(--red); outline-offset: 2px; }
+  @media (forced-colors: active) { .wahl input:checked + span { background: Highlight; color: HighlightText; forced-color-adjust: none; } }
+  /* Der Filter braucht kein Skript: Die gewählte Gruppe bleibt stehen, die anderen fallen weg */
+  .regeln:has([value="fehler"]:checked) section:not([data-gruppe="fehler"]),
+  .regeln:has([value="phrasen"]:checked) section:not([data-gruppe="phrasen"]),
+  .regeln:has([value="satzbau"]:checked) section:not([data-gruppe="satzbau"]),
+  .regeln:has([value="behauptung"]:checked) section:not([data-gruppe="behauptung"]),
+  .regeln:has([value="form"]:checked) section:not([data-gruppe="form"]) { display: none; }
+  .regel { margin-top: 16px; padding: 20px 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+  .regel:target { border-color: var(--night); box-shadow: 0 0 0 2px var(--yellow); }
+  .regel-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
+  /* Platz für den Anker daneben, sonst rutscht er am Handy in eine eigene Zeile */
+  h3 { margin: 0; max-width: calc(100% - 36px); font-size: 20px; line-height: 1.3; color: var(--ink); }
+  .anker { display: inline-grid; place-items: center; min-width: 32px; min-height: 32px; color: var(--blue); font-family: var(--mono); text-decoration: none; }
+  .kennung { margin: 0 0 0 auto; font-family: var(--mono); font-size: 14px; color: var(--muted); }
+  .regel .text { margin: 6px 0 0; }
+  .paar { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin: 16px 0 0; }
+  .paar div { padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+  .paar dt { font-size: 15px; font-weight: 600; }
+  .paar dd { margin: 4px 0 0; color: var(--ink); line-height: 1.7; white-space: pre-line; overflow-wrap: break-word; text-wrap: pretty; }
+  .rot { color: var(--red); }
+  .blau { color: var(--blue); }
+  .tipp { margin: 14px 0 0; font-size: 16px; text-wrap: pretty; }
+  @media (max-width: 560px) { .regel { padding: 18px 16px; } .kennung { margin-left: 0; width: 100%; } }
+</style>

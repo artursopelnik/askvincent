@@ -1,0 +1,26 @@
+id: R6
+lang: de
+tier: reflex
+weight: 2
+name: Lehnübersetzungen aus dem Englischen
+patterns:
+  - '\beintauchen\b'
+  - '\b(?:tauchen|taucht|tauche) (?:wir|sie|ihr|er|du|man)? ?[^.!?]{0,60}\bein\b'
+  - '\breise zu sich selbst\b'
+  - '\bam ende des tages\b'
+  - '\blass(?:t)? uns [^.!?]{0,40}erkunden\b'
+  - '\b(?:spannende|aufregende|gemeinsame) reise\b'
+  - '\b(?:digitale|technologische|regulatorische)n? landschaft\b'
+  - '\bmacht (?:das |es )?(?:total |absolut )?sinn\b'
+examples:
+  hit: 'Lass uns gemeinsam in die Welt der Design Systems eintauchen.'
+  miss: 'Im Workshop lernen Sie, wie ein Design System aufgebaut ist.'
+fix:
+  - art: ersetzen
+    mit: am Ende
+    nur: [3]
+  - art: ersetzen
+    von: '^macht'
+    mit: ergibt
+    nur: [7]
+hint: 'Direkt sagen, worum es geht, ohne englische Bilder.'

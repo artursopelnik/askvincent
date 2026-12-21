@@ -1,0 +1,23 @@
+id: R7
+lang: en
+tier: reflex
+weight: 2
+name: Empty intensifiers
+patterns:
+  - '\bseamless(?:ly)?\b'
+  - '\btailored\b'
+  - '\bholistic\b'
+  - '\bcutting-edge\b'
+  - '\bgame.?changer\b'
+  - '\bgroundbreaking\b'
+  - '\bstate-of-the-art\b'
+  - '\bbest-in-class\b'
+fix:
+  art: streichen
+  vorWort: true
+  nichtNach: ['a', 'an']
+  nur: [0, 1, 2, 3, 5, 6, 7]
+examples:
+  hit: 'We offer tailored solutions for seamless integration.'
+  miss: 'We build your site in Astro and connect your CRM.'
+hint: 'Drop the adjective or replace it with something checkable.'

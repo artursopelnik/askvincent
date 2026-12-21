@@ -1,0 +1,14 @@
+id: R5
+lang: en
+tier: reflex
+weight: 2
+name: Stock closers
+patterns:
+  - '\bin conclusion\b'
+  - '\bat the end of the day\b'
+  - '\ball in all\b'
+  - '\bultimately,'
+examples:
+  hit: 'In conclusion, the project was a success.'
+  miss: 'The project shipped two weeks early.'
+hint: 'Drop the wrap-up or end with a concrete statement.'

@@ -1,0 +1,12 @@
+id: R17
+lang: en
+tier: reflex
+weight: 1
+name: Stacked transitions
+min_count: 3
+patterns:
+  - '\b(?:additionally|furthermore|moreover|in addition)\b,?'
+examples:
+  hit: 'Additionally, the location is good. Furthermore, there is parking. Moreover, the staff are friendly.'
+  miss: 'The location is good and there is parking. The staff are friendly.'
+hint: 'Drop the transition words. The link is usually clear without them.'

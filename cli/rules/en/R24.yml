@@ -1,0 +1,14 @@
+id: R24
+lang: en
+tier: reflex
+weight: 1
+name: Avoiding "is"
+min_count: 2
+patterns:
+  - '\b(?:serves|serve|functions|function|stands) as\b'
+  - '\bboasts\b'
+  - '\b(?:plays|play) a (?:vital|crucial|pivotal|key|significant) role\b'
+examples:
+  hit: 'The town hall serves as a landmark of the city. The square in front of it stands as a meeting point for everyone.'
+  miss: 'The town hall is the landmark of the city. People meet on the square in front of it.'
+hint: 'Just say "is", or use a verb for what happens: "is a landmark" instead of "serves as a landmark".'

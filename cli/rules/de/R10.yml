@@ -1,0 +1,12 @@
+id: R10
+lang: de
+tier: reflex
+weight: 1
+name: Dreierreihen gehäuft
+min_count: 3
+patterns:
+  - '(?<![\p{L}-])[\p{L}-]+, [\p{L}-]+ und [\p{L}-]+'
+examples:
+  hit: 'Wir arbeiten schnell, sicher und zuverlässig. Unser Team ist kreativ, erfahren und engagiert. Das Ergebnis ist modern, klar und durchdacht.'
+  miss: 'Wir arbeiten schnell, sicher und zuverlässig. Seit 2012 bauen wir Websites für Kunden in Frankfurt.'
+hint: 'Nicht jede Aufzählung braucht drei Glieder. Eine starke Angabe reicht oft.'

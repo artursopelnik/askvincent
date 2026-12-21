@@ -1,0 +1,17 @@
+id: R13
+lang: de
+tier: reflex
+weight: 2
+name: Unbelegte Autorität
+patterns:
+  - '\bbranchenberichte(?:n)? (?:zufolge|zeigen)\b'
+  - '\bbeobachter (?:haben|sagen|meinen|sehen)\b'
+  - '\beinige kritiker (?:argumentieren|meinen|sagen)\b'
+  - '\bstudien (?:zeigen|belegen|beweisen)\b'
+  - '\bexperten (?:sind sich einig|sagen|empfehlen)\b'
+  - '\bforschungen? (?:zeigt|zeigen|belegt|belegen)\b'
+  - '\bwissenschaftlich (?:erwiesen|bewiesen)\b'
+examples:
+  hit: 'Studien zeigen, dass gutes Design den Umsatz steigert.'
+  miss: 'Laut Baymard Institute (2024) brechen 70 % der Nutzer den Checkout ab.'
+hint: 'Quelle nennen oder die Behauptung streichen.'

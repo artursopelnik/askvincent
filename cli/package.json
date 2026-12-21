@@ -1,0 +1,54 @@
+{
+  "name": "askvincent",
+  "version": "1.0.1",
+  "description": "Frag Vincent / AskVincent: findet Floskeln und KI-Muster in deutschen und englischen Texten und auf Websites, erklärt jeden Fund. Deterministisch, ohne Sprachmodell. CLI und MCP-Server.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "ai-writing",
+    "ki-text",
+    "floskeln",
+    "writing",
+    "linter",
+    "humanizer",
+    "slop",
+    "claude",
+    "cursor"
+  ],
+  "homepage": "https://askvincent.sotec.app/",
+  "author": "Artur Sopelnik (SoTec)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/artursopelnik/askvincent.git",
+    "directory": "cli"
+  },
+  "bugs": {
+    "url": "https://github.com/artursopelnik/askvincent/issues"
+  },
+  "type": "module",
+  "bin": {
+    "askvincent": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "rules",
+    "scripts/build-rules.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@mozilla/readability": "^0.6.0",
+    "jsdom": "^31.3.0",
+    "unslop-anything": "^4.0.0",
+    "yaml": "^2.0.0",
+    "zod": "^4.6.7"
+  }
+}

@@ -1,0 +1,27 @@
+---
+import SubPage from '../../components/SubPage.astro';
+import liste from '../../data/unterstuetzer.json';
+import { STRIPE } from '../../i18n/texte';
+// Names only with consent: they come from the optional field in Stripe Checkout.
+const namen: { name: string; link?: string }[] = liste;
+// "These people" only appears once there are names to show.
+const beschreibung = namen.length > 0
+  ? 'These people keep AskVincent free for everyone.'
+  : 'AskVincent is free for everyone. A one-time 19 € helps keep it that way.';
+---
+<SubPage title="Supporters: AskVincent" description={beschreibung} heading="Supporters" lang="en">
+  {namen.length > 0 ? (<>
+    <p>These people keep Vincent free for everyone. Thank you!</p>
+    <ul class="unterstuetzer">
+      {namen.map((u) => <li>{u.link ? <a href={u.link} rel="nofollow noopener">{u.name}</a> : u.name}</li>)}
+    </ul>
+  </>) : (
+    <p>Vincent is free for everyone. Your contribution helps keep it that way.</p>
+  )}
+  <p><a class="knopf" href={STRIPE}>Support</a></p>
+  <p>You pay 19 € once and can give a name for this page if you like.</p>
+</SubPage>
+<style>
+  .unterstuetzer { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 14px; }
+  .unterstuetzer li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; }
+</style>

@@ -1,0 +1,20 @@
+id: R5
+flags: gimu
+lang: de
+tier: reflex
+weight: 2
+name: Schlussfloskeln
+patterns:
+  - '^\s*(?:#{1,6}\s*)?(?:\*\*)?fazit(?:\*\*)?:?\s*$'
+  - 'zusammenfassend (?:lässt sich|kann man) (?:sagen|festhalten|feststellen)'
+  - '\bletztendlich\b'
+  - 'abschließend (?:lässt sich|kann man|bleibt)'
+  - '\balles in allem\b'
+examples:
+  hit: 'Zusammenfassend lässt sich sagen, dass das Projekt gelungen ist.'
+  miss: 'Das Projekt ist gelungen, weil alle Termine gehalten wurden.'
+fix:
+  art: ersetzen
+  mit: schließlich
+  nur: [2]
+hint: 'Schluss weglassen oder mit einer konkreten Aussage enden.'

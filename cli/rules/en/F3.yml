@@ -1,0 +1,17 @@
+id: F3
+lang: en
+tier: floor
+name: Markdown left in plain text
+flags: gmu
+skip_formats: [markdown]
+patterns:
+  - '^#{1,6}\s+\S'
+  - '\*\*[^*\n]+\*\*'
+  - '^\s*[-*]\s+\[[ x]\]'
+fix:
+  art: markdown
+  nur: [0, 1]
+examples:
+  hit: "## Our offer\nThis is **important**."
+  miss: 'Our offer: this matters.'
+hint: 'Remove the Markdown syntax or set the format to Markdown.'

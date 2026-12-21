@@ -1,0 +1,12 @@
+id: R3
+lang: de
+tier: reflex
+weight: 3
+name: Großschreibung nach englischem Muster
+detector: title_case
+examples:
+  hit: '# Die Besten Tipps Für Ihr Projekt Und Mehr'
+  miss: '# Die besten Tipps für Ihr Projekt'
+fix:
+  art: titel
+hint: 'Überschriften wie normale Sätze schreiben: nur Nomen und Satzanfang groß.'

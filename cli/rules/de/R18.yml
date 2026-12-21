@@ -1,0 +1,13 @@
+id: R18
+lang: de
+tier: reflex
+weight: 2
+name: Formel Herausforderungen und Zukunft
+patterns:
+  - '\btrotz (?:seiner|ihrer|dieser|der|aller) (?:erfolge|stärken|fortschritte)\b'
+  - '\bsteht vor (?:mehreren|einigen|zahlreichen|großen|erheblichen) herausforderungen\b'
+  - '\bzukunftsaussichten\b'
+examples:
+  hit: 'Trotz seiner Erfolge steht der Verein vor mehreren Herausforderungen.'
+  miss: 'Dem Verein fehlen seit 2024 zwei Trainer für die Jugend.'
+hint: 'Die konkrete Herausforderung nennen, ohne Formel davor.'

@@ -1,0 +1,153 @@
+---
+// Seite „Was der Vincent-Score aussagt und was nicht“: Stil statt Autorenbeweis, Berechnung, Fehlalarme, Umgang mit Texten.
+// Keine Zahlen zur Trefferquote. Die Beispiele für Fehlalarme folgen aus den Regeln in cli/rules, bei Änderungen dort mitprüfen.
+import SubPage from './SubPage.astro';
+import { PFADE, type Sprache } from '../i18n/texte';
+
+interface Props { lang: Sprache }
+const { lang } = Astro.props;
+
+const T = {
+  de: {
+    titel: 'Was der Vincent-Score aussagt und was nicht',
+    beschreibung: 'Der Vincent-Score bewertet den Stil eines Textes, nicht seinen Autor. Wie er entsteht, welche Fehlalarme möglich sind und wofür er nicht gedacht ist.',
+    lead: 'Vincent bewertet, wie ein Text klingt. Wer ihn geschrieben hat, kann er nicht wissen.',
+    stilTitel: 'Stil, kein Beweis',
+    stil: [
+      'Auch Menschen schreiben Floskeln, und eine KI kann einen Text ohne eine einzige liefern. Ein niedriger Score beweist deshalb keine KI. Ein hoher Score beweist keinen Menschen.',
+      'Ob ein Text stimmt, prüft Vincent ebenfalls nicht. Falsche Angaben ohne Floskeln bekommen einen hohen Score.',
+    ],
+    quelleVor: 'Auch t3n schreibt über typische KI-Formulierungen, sie seien allein kein Garant für einen KI-Text: ',
+    quelleText: 'So erkennst du KI-Texte auf den ersten Blick',
+    quelleUrl: 'https://t3n.de/news/ki-texte-erkennen-floskeln-buzzwords-gedankenstriche-chatgpt-1745388/',
+    nichtTitel: 'Nicht für Entscheidungen über Menschen',
+    nichtVor: 'Der Score ist nicht dafür gedacht,',
+    nicht: [
+      'Prüfungen, Hausarbeiten oder Abschlussarbeiten zu bewerten,',
+      'jemandem Täuschung oder die Nutzung einer KI vorzuwerfen,',
+      'Bewerbungen auszusortieren.',
+    ],
+    dafuer: 'Gedacht ist er für den eigenen Text, vor dem Veröffentlichen: Stellen ansehen, Gründe lesen, selbst entscheiden.',
+    warumLink: 'Warum Vincent keine Prozentzahl „KI oder Mensch“ nennt',
+    scoreTitel: 'So entsteht der Score',
+    score: [
+      'Vincent vergleicht den Text mit festen Regeln, ohne Sprachmodell. Gleicher Text, gleiches Ergebnis.',
+      'Jede gefundene Floskel zählt Punkte, je nach Regel mehr oder weniger.',
+      'Die Punkte werden auf die Länge des Textes umgerechnet. Je weniger Floskeln pro Wort, desto höher der Score.',
+      'Ab 90 steht dort „Einzigartig“, ab 70 „Ein paar Floskeln“, darunter „Viele Floskeln“.',
+    ],
+    scoreDanach: 'Grobe Fehler wie vergessene Platzhalter meldet Vincent zusätzlich. In die Zahl fließen sie nicht ein.',
+    regelnLink: 'Alle Regeln mit Gewicht ansehen',
+    alarmTitel: 'Wo Vincent danebenliegen kann',
+    alarmVor: 'Feste Regeln kennen den Zusammenhang nicht. Diese Fälle kommen vor:',
+    alarm: [
+      ['Fachbegriffe', 'In „essenzielle Aminosäuren“ ist das Adjektiv ein Fachwort. Vincent markiert es trotzdem als leeren Verstärker.'],
+      ['Eigener Stil', 'Wer gern Gedankenstriche setzt, bekommt jeden davon markiert, auch wenn er Absicht ist.'],
+      ['Zitate', 'Text in deutschen Anführungszeichen („…“) lässt Vincent bei fast allen Regeln aus. Ist ein Zitat anders gekennzeichnet, zählt es mit.'],
+      ['Kurze Texte', 'In wenigen Sätzen drückt schon eine Floskel den Score stark. Aussagekräftig wird er ab etwa 75 Wörtern.'],
+      ['Übersehenes', 'Vincent findet nur, wofür es eine Regel gibt. Ein Text kann austauschbar klingen und trotzdem gut abschneiden.'],
+    ],
+    alarmDanach: 'Darum steht an jeder Stelle der Grund. Passt er bei dir nicht, lass die Stelle, wie sie ist.',
+    datenTitel: 'Was mit deinem Text passiert',
+    daten: [
+      ['Text und Datei', 'Die Prüfung läuft in deinem Browser. Der Text geht nicht an unseren Server.'],
+      ['Website', 'Vincent lädt die öffentliche Seite einmal und speichert nichts.'],
+      ['Über MCP', 'Unser Server in Nürnberg prüft den Text im Arbeitsspeicher und verwirft ihn sofort, ohne Protokoll.'],
+      ['Umschreiben mit ChatGPT oder Claude', 'Nur wenn du das wählst, geht dein Text an diesen Dienst.'],
+    ],
+    datenLink: 'Zum Datenschutz',
+    cta: 'Text jetzt prüfen',
+  },
+  en: {
+    titel: 'What the Vincent score tells you and what it does not',
+    beschreibung: 'The Vincent score rates the style of a text, not its author. How it is calculated, which false alarms can happen and what it is not meant for.',
+    lead: 'Vincent rates how a text sounds. He cannot know who wrote it.',
+    stilTitel: 'Style, not proof',
+    stil: [
+      'People write filler too, and an AI can deliver a text without any. So a low score does not prove AI. A high score does not prove a human.',
+      'Vincent does not check whether a text is true either. False claims without filler get a high score.',
+    ],
+    quelleVor: 'The German tech magazine t3n also writes that typical AI phrases alone do not guarantee an AI text: ',
+    quelleText: 'So erkennst du KI-Texte auf den ersten Blick (in German)',
+    quelleUrl: 'https://t3n.de/news/ki-texte-erkennen-floskeln-buzzwords-gedankenstriche-chatgpt-1745388/',
+    nichtTitel: 'Not for decisions about people',
+    nichtVor: 'The score is not meant for',
+    nicht: [
+      'grading exams, essays or theses,',
+      'accusing someone of cheating or of using an AI,',
+      'screening out job applications.',
+    ],
+    dafuer: 'It is meant for your own text, before you publish: look at the passages, read the reasons, decide for yourself.',
+    warumLink: 'Why Vincent gives no “AI or human” percentage',
+    scoreTitel: 'How the score is calculated',
+    score: [
+      'Vincent compares the text with fixed rules, without a language model. Same text, same result.',
+      'Every phrase he finds adds points, more or fewer depending on the rule.',
+      'The points are set against the length of the text. The less filler per word, the higher the score.',
+      'From 90 it says “Unique”, from 70 “A little filler”, below that “Lots of filler”.',
+    ],
+    scoreDanach: 'Vincent also reports serious errors such as forgotten placeholders. They do not change the number.',
+    regelnLink: 'See all rules and their weights',
+    alarmTitel: 'Where Vincent can be wrong',
+    alarmVor: 'Fixed rules do not understand context. These cases happen:',
+    alarm: [
+      ['Literal meaning', 'In “a tailored jacket” the adjective is simply correct. Vincent still marks it as an empty intensifier.'],
+      ['Personal style', 'If you like em dashes, every one of them gets marked, even when it is intentional.'],
+      ['Quotations', 'If you quote someone else’s filler in English quotation marks, it counts towards your score.'],
+      ['Short texts', 'In a few sentences, a single phrase pulls the score down a lot. It gets meaningful from about 75 words.'],
+      ['Missed passages', 'Vincent only finds what he has a rule for. A text can sound generic and still score well.'],
+    ],
+    alarmDanach: 'That is why every passage comes with a reason. If it does not fit your text, leave the passage as it is.',
+    datenTitel: 'What happens to your text',
+    daten: [
+      ['Text and file', 'The check runs in your browser. The text does not go to our server.'],
+      ['Website', 'Vincent loads the public page once and stores nothing.'],
+      ['Over MCP', 'Our server in Nuremberg checks the text in memory and discards it right away, without logs.'],
+      ['Rewriting with ChatGPT or Claude', 'Only if you choose this does your text go to that service.'],
+    ],
+    datenLink: 'Privacy',
+    cta: 'Check your text',
+  },
+}[lang];
+---
+<SubPage title={T.titel} description={T.beschreibung} heading={T.titel} lang={lang}>
+  <p class="lead">{T.lead}</p>
+
+  <h2>{T.stilTitel}</h2>
+  {T.stil.map((p) => <p>{p}</p>)}
+  <p>{T.quelleVor}<a href={T.quelleUrl} rel="noopener">{T.quelleText}</a>.</p>
+
+  <h2>{T.nichtTitel}</h2>
+  <p>{T.nichtVor}</p>
+  <ul>{T.nicht.map((p) => <li>{p}</li>)}</ul>
+  <p>{T.dafuer}</p>
+  <p><a href={PFADE.warum[lang]}>{T.warumLink}</a></p>
+
+  <h2>{T.scoreTitel}</h2>
+  <ol>{T.score.map((p) => <li>{p}</li>)}</ol>
+  <p>{T.scoreDanach}</p>
+  <p><a href={PFADE.regeln[lang]}>{T.regelnLink}</a></p>
+
+  <h2>{T.alarmTitel}</h2>
+  <p>{T.alarmVor}</p>
+  <dl>{T.alarm.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+  <p>{T.alarmDanach}</p>
+
+  <h2>{T.datenTitel}</h2>
+  <dl>{T.daten.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+  <p><a href={PFADE.datenschutz[lang]}>{T.datenLink}</a></p>
+
+  <p class="cta"><a class="knopf" href={`${PFADE.start[lang]}#pruefen`}>{T.cta}</a></p>
+</SubPage>
+
+<style>
+  .lead { font-size: 21px; line-height: 1.5; color: var(--ink); max-width: 680px; text-wrap: pretty; }
+  p, ul, ol, dl { max-width: 720px; text-wrap: pretty; }
+  ul, ol { padding-left: 22px; display: grid; gap: 6px; }
+  dl { margin: 16px 0; border-top: 1px solid var(--line); }
+  dl div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 2px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  dt { font-weight: 600; color: var(--ink); }
+  dd { margin: 0; }
+  .cta { margin: 32px 0 0; }
+  @media (max-width: 600px) { dl div { grid-template-columns: minmax(0, 1fr); } }
+</style>

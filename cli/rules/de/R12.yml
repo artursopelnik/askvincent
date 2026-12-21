@@ -1,0 +1,14 @@
+id: R12
+lang: de
+tier: reflex
+weight: 2
+name: Emojis als Aufzählungszeichen
+flags: gmu
+patterns:
+  - '^\s*(?:[-*]\s*)?(?:\p{Extended_Pictographic}|•)'
+examples:
+  hit: "✅ Schnelle Umsetzung\n🚀 Moderne Technik"
+  miss: "- Schnelle Umsetzung\n- Moderne Technik"
+fix:
+  art: liste
+hint: 'Einfache Listenpunkte nutzen.'

@@ -1,0 +1,25 @@
+id: R7
+lang: de
+tier: reflex
+weight: 2
+name: Leere Verstärker
+patterns:
+  - '\bnahtlos(?:e[mnrs]?)?\b'
+  - '\bmaßgeschneidert(?:e[mnrs]?)?\b'
+  - '\bganzheitlich(?:e[mnrs]?)?\b'
+  - '\bessenziell(?:e[mnrs]?)?\b'
+  - '\bmehr als nur\b'
+  - '\bbahnbrechend(?:e[mnrs]?)?\b'
+  - '\bunverzichtbar(?:e[mnrs]?)?\b'
+  - '\bgame.?changer\b'
+examples:
+  hit: 'Wir bieten maßgeschneiderte Lösungen für eine nahtlose Integration.'
+  miss: 'Wir bauen Ihre Website in Astro und binden Ihr CRM an.'
+fix:
+  - art: streichen
+    vorNomen: true
+    nur: [0, 1, 2, 3, 5, 6]
+  - art: ersetzen
+    mit: mehr als
+    nur: [4]
+hint: 'Das Adjektiv streichen oder durch eine überprüfbare Angabe ersetzen.'

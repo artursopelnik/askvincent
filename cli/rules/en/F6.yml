@@ -1,0 +1,15 @@
+id: F6
+lang: en
+tier: floor
+name: Chat tool artefacts
+flags: gimu
+patterns:
+  - 'turn\d+(?:search|news|view)\d+'
+  - '\boaicite\b'
+  - 'contentreference\['
+  - 'utm_source=chatgpt\.com'
+  - '^\s*subject:'
+examples:
+  hit: 'The castle was built in 1210 citeturn0search3 and later extended.'
+  miss: 'The castle was built in 1210 and extended in the 16th century.'
+hint: 'Remove the chat leftovers and cite the source properly.'

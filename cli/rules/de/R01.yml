@@ -1,0 +1,16 @@
+id: R1
+lang: de
+tier: reflex
+weight: 3
+name: Gedankenstriche im Fließtext
+patterns:
+  - '(?<!\d\s?)[–—](?!\s?\d)'
+examples:
+  hit: 'Das Ergebnis – beeindruckend.'
+  miss: 'Wir sind von 9–18 Uhr für Sie da, auch im E-Mail-Postfach.'
+fix:
+  art: ersetzen
+  mit: ', '
+  nachWort: true
+  vorUnd: ' '
+hint: 'Komma, Doppelpunkt, Klammer oder zwei Sätze verwenden.'

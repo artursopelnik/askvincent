@@ -1,0 +1,13 @@
+id: R4
+lang: de
+tier: reflex
+weight: 3
+name: Einstiegsfloskeln
+patterns:
+  - 'in der heutigen (?:schnelllebigen |digitalen |modernen |vernetzten )?(?:welt|zeit)'
+  - 'in einer zeit,? in der'
+  - 'in einer welt,? in der'
+examples:
+  hit: 'In der heutigen schnelllebigen Welt ist Qualität wichtiger denn je.'
+  miss: 'Heute arbeiten wir mit drei Teams an dem Projekt.'
+hint: 'Mit der eigentlichen Aussage beginnen.'

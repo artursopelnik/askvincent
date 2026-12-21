@@ -1,0 +1,14 @@
+id: R2
+lang: de
+tier: reflex
+weight: 3
+name: Englische Anführungszeichen
+keep_quotes: true
+patterns:
+  - '"[^"\n]{1,120}"'
+examples:
+  hit: 'Wir setzen auf "Qualität" im Alltag.'
+  miss: 'Wir setzen auf „Qualität“ im Alltag.'
+fix:
+  art: anfuehrung
+hint: 'Deutsche Anführungszeichen „…“ verwenden.'

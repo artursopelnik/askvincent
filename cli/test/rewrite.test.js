@@ -1,0 +1,87 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { check, loadRules, rewrite } from '../src/engine.js';
+import { rewritePrompt } from '../src/core.js';
+
+const fixe = (text) => rewrite(text).text;
+
+test('Gedankenstrich wird Komma, vor und verschwindet er, in Zahlen und Listen bleibt er', () => {
+  assert.equal(fixe('Wir liefern – pünktlich.'), 'Wir liefern, pünktlich.');
+  assert.equal(fixe('Er kam – und ging.'), 'Er kam und ging.');
+  assert.equal(fixe('Seite 3 – 5'), 'Seite 3 – 5');
+});
+
+test('Englische Anführungszeichen werden deutsch', () => {
+  assert.equal(fixe('Er sagte "danke" und ging.'), 'Er sagte „danke“ und ging.');
+});
+
+test('Leere Beiwörter fallen nur vor einem Nomen weg, am Satzanfang wird groß geschrieben', () => {
+  assert.equal(fixe('Wir bieten maßgeschneiderte Lösungen.'), 'Wir bieten Lösungen.');
+  assert.equal(fixe('Ganzheitliche Beratung ab Montag.'), 'Beratung ab Montag.');
+  assert.equal(fixe('Die Lösung ist nahtlos.'), 'Die Lösung ist nahtlos.');
+});
+
+test('Am Satzanfang wird nichts gestrichen, das die Wortstellung kippt', () => {
+  assert.equal(fixe('In gewisser Weise ist das gut.'), 'In gewisser Weise ist das gut.');
+  assert.equal(fixe('Das ist in gewisser Weise gut.'), 'Das ist gut.');
+});
+
+test('Antwort-Floskeln des Modells fallen als ganze Sätze weg', () => {
+  assert.equal(fixe('Gerne helfe ich Ihnen! Hier ist die überarbeitete Version:\n\nWir bauen Websites.\nIch hoffe, das hilft!'), 'Wir bauen Websites.');
+});
+
+test('Markdown-Reste, Emoji-Listen und englische Bilder', () => {
+  assert.equal(fixe('## Unser Angebot\nDas ist **wichtig**.'), 'Unser Angebot\nDas ist wichtig.');
+  assert.equal(fixe('🚀 Schneller Start\n✅ Fester Preis'), '- Schneller Start\n- Fester Preis');
+  assert.equal(fixe('Am Ende des Tages zählt das. Das macht total Sinn.'), 'Am Ende zählt das. Das ergibt total Sinn.');
+  assert.equal(fixe('Letztendlich zählt das Ergebnis.'), 'Schließlich zählt das Ergebnis.');
+});
+
+test('Was nicht sicher geht, bleibt offen und landet im Auftrag für die eigene KI', () => {
+  const text = 'In der heutigen digitalen Welt zählt jede Sekunde. Studien zeigen, dass Kunden schnelle Seiten mögen.';
+  const w = rewrite(text);
+  assert.equal(w.text, text);
+  assert.deepEqual(w.left.map((f) => f.rule), ['R4', 'R13']);
+  const p = rewritePrompt(text, w.left);
+  assert.match(p, /^Überarbeite den Text unten/);
+  assert.match(p, /Zeile 1, „.*heutigen digitalen Welt.*“: Einstiegsfloskeln/);
+  assert.ok(p.endsWith(text));
+});
+
+test('Der umgeschriebene KI-Text hat weniger Funde und keine neuen', () => {
+  const text = readFileSync(new URL('./fixtures/ki-text.txt', import.meta.url), 'utf8');
+  const vorher = check(text).findings;
+  const w = rewrite(text);
+  const nachher = check(w.text).findings;
+  assert.ok(w.applied.length > 0);
+  assert.ok(nachher.length < vorher.length, `${nachher.length} statt weniger als ${vorher.length}`);
+  for (const f of nachher) assert.ok(vorher.some((v) => v.rule === f.rule), `neuer Fund ${f.rule}: ${f.excerpt}`);
+});
+
+// Trifft das hit-Beispiel ein Muster mit Korrektur, muss die Korrektur es auch wirklich beheben.
+for (const rule of loadRules('de').filter((r) => r.fix)) {
+  const greift = rewrite(rule.examples.hit).applied.some((a) => a.rule === rule.id);
+  test(`${rule.id}: Korrektur verbessert das hit-Beispiel`, { skip: !greift && 'Beispiel trifft ein Muster ohne Korrektur' }, () => {
+    const vor = check(rule.examples.hit).findings.filter((f) => f.rule === rule.id).length;
+    const nach = check(fixe(rule.examples.hit)).findings.filter((f) => f.rule === rule.id).length;
+    assert.ok(nach < vor, `${rule.id}: ${vor} vorher, ${nach} nachher`);
+  });
+}
+
+test('Englisch: sichere Stellen, Artikel bleiben stimmig', () => {
+  const en = (t) => rewrite(t, { lang: 'en' }).text;
+  assert.equal(en('We offer tailored solutions for seamless integration.'), 'We offer solutions for integration.');
+  assert.equal(en('It is a seamless process.'), 'It is a seamless process.');
+  assert.equal(en("It's worth noting that the costs vary."), 'The costs vary.');
+  assert.equal(en('The result—impressive.'), 'The result, impressive.');
+  assert.equal(en('Certainly! Here is the revised version: We build websites.'), 'We build websites.');
+});
+
+test('Englisch: typischer KI-Text fällt durch, Auftrag ist englisch', () => {
+  const text = "In today's fast-paced world, small businesses need a website that works. Let's delve into the rich tapestry of options. It's not just a website, it's a promise. Studies show that customers prefer fast sites. Our cutting-edge, holistic approach is a game-changer. The result? Unforgettable. In conclusion, choose wisely.";
+  const r = check(text, { lang: 'en' });
+  assert.equal(r.verdict, 'Viele Floskeln');
+  const w = rewrite(text, { lang: 'en' });
+  assert.match(rewritePrompt(w.text, check(w.text, { lang: 'en' }).findings, 'en'), /^Revise the text below[\s\S]*Line 1, "/);
+});

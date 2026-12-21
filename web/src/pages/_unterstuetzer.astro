@@ -1,0 +1,27 @@
+---
+import SubPage from '../components/SubPage.astro';
+import liste from '../data/unterstuetzer.json';
+import { STRIPE } from '../i18n/texte';
+// Namen nur mit Einwilligung: Sie kommen aus dem freiwilligen Feld im Stripe-Checkout.
+const namen: { name: string; link?: string }[] = liste;
+// Der Dank an „diese Menschen“ steht nur da, wenn es auch Namen gibt.
+const beschreibung = namen.length > 0
+  ? 'Diese Menschen halten Frag Vincent für alle kostenlos. Mit einmalig 19 € hilfst du mit. Auf Wunsch steht dann auch dein Name auf dieser Seite.'
+  : 'Frag Vincent ist für alle kostenlos, ohne Konto. Mit einmalig 19 € hilfst du, dass das so bleibt. Auf Wunsch steht dein Name auf dieser Seite.';
+---
+<SubPage title="Unterstützer: Frag Vincent" description={beschreibung} heading="Unterstützer">
+  {namen.length > 0 ? (<>
+    <p>Diese Menschen halten Vincent für alle kostenlos. Danke!</p>
+    <ul class="unterstuetzer">
+      {namen.map((u) => <li>{u.link ? <a href={u.link} rel="nofollow noopener">{u.name}</a> : u.name}</li>)}
+    </ul>
+  </>) : (
+    <p>Vincent ist für alle kostenlos. Mit deinem Beitrag hilfst du, dass das so bleibt.</p>
+  )}
+  <p><a class="knopf" href={STRIPE}>Unterstützen</a></p>
+  <p>Du zahlst einmalig 19 € und kannst dabei einen Namen für diese Seite angeben, wenn du magst.</p>
+</SubPage>
+<style>
+  .unterstuetzer { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 14px; }
+  .unterstuetzer li { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; }
+</style>

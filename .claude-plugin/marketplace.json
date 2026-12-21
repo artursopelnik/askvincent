@@ -1,0 +1,15 @@
+{
+  "name": "askvincent",
+  "description": "AskVincent / Frag Vincent: checks texts for filler and AI patterns with fixed rules, no language model.",
+  "owner": {
+    "name": "Artur Sopelnik",
+    "url": "https://artursopelnik.de/"
+  },
+  "plugins": [
+    {
+      "name": "askvincent",
+      "source": "./plugins/askvincent",
+      "description": "Skill and MCP server: check a text, rewrite only the passages found, check again."
+    }
+  ]
+}

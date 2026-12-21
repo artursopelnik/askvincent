@@ -1,0 +1,14 @@
+id: R11
+lang: de
+tier: reflex
+weight: 1
+name: Fett-Label-Listen
+min_count: 3
+patterns:
+  - '\*\*[^*\n]{2,40}:\*\*'
+examples:
+  hit: "**Effizienz:** schneller.\n**Qualität:** besser.\n**Skalierbarkeit:** größer."
+  miss: "**Hinweis:** Die Seite ist ab Montag erreichbar."
+fix:
+  art: markdown
+hint: 'Als Fließtext oder als einfache Liste ohne Fett-Label schreiben.'

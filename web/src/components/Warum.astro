@@ -1,0 +1,231 @@
+---
+// Seite „Warum Vincent?“: der Name, ein Beispiel im Vergleich, die Unterschiede mit Quellen.
+// Vergleichende Werbung muss sachlich und nachprüfbar sein: Zahlen nur mit Quelle, Werkzeuge nach Art statt nach Marke.
+import SubPage from './SubPage.astro';
+import { PFADE, type Sprache } from '../i18n/texte';
+
+interface Props { lang: Sprache }
+const { lang } = Astro.props;
+const ja = { de: 'ja', en: 'yes' }[lang];
+const nein = { de: 'nein', en: 'no' }[lang];
+
+const T = {
+  de: {
+    titel: 'Warum Vincent? Kein KI-Detektor, sondern Stellen mit Grund',
+    beschreibung: 'Vincent sagt nicht, wer einen Text geschrieben hat, sondern zeigt, was daran nach Schema klingt. Der Vergleich mit KI-Detektoren und Humanizern.',
+    h1: 'Warum Vincent?',
+    lead: 'Andere Tools fragen: Hat das eine KI geschrieben? Vincent fragt: Klingt das nach dir oder nach allen anderen?',
+    nameTitel: 'Der Name',
+    name: [
+      'Vincent van Gogh hat nie gemalt wie die anderen. Seine Sterne, sein Weizen, seine Striche erkennt man auf einen Blick. Genau das sucht Vincent in deinem Text: das Eigene.',
+      'Floskeln sind das Gegenteil davon. „In der heutigen schnelllebigen Welt“ passt in jeden Text und sagt in keinem etwas. Ob ein Mensch oder eine KI so schreibt, ist für Leser egal. Es klingt austauschbar.',
+      'Darum heißt das Urteil am Ende „Einzigartig“ und nicht „menschlich“.',
+    ],
+    widmung: 'Für Vincent van Gogh, der die Welt anders sah als alle um ihn herum, und dafür zu Lebzeiten kaum gesehen wurde.',
+    beispielTitel: 'Ein Klappentext, drei Werkzeuge',
+    beispielUnter: 'Vereinfachtes Beispiel. So antworten die drei Arten von Werkzeugen typischerweise.',
+    text: 'In einer Welt, in der nichts mehr sicher scheint, muss Lena eine Entscheidung treffen. Letztendlich ist es eine Reise zu sich selbst.',
+    detektor: 'KI-Detektor',
+    detektorAntwort: '87 % KI',
+    detektorNotiz: 'Eine Zahl. Was genau stört, sagt sie nicht. Und hat Lenas Autorin das selbst geschrieben, steht sie trotzdem unter Verdacht.',
+    humanizer: 'Humanizer',
+    humanizerAntwort: 'Lena steht vor einer Wahl, die ihr Leben verändert. Am Ende findet sie zu sich selbst.',
+    humanizerNotiz: 'Klingt glatter, ist aber neu geschrieben, jedes Mal etwas anders. Welche Stellen das Problem waren, erfährst du nicht. Und die Reise zu sich selbst ist geblieben.',
+    vincent: 'Vincent',
+    vincentNotiz: 'Drei markierte Stellen, jede mit Grund und Tipp. Gleicher Text, gleiches Ergebnis. Du entscheidest, was du änderst, oder lässt deine KI genau diese Stellen umschreiben.',
+    vincentFunde: [['1', 'Einstiegsfloskel', 'Mit Lena anfangen, nicht mit der Welt.'], ['2', 'Schlussfloskel', 'Mit einer konkreten Aussage enden.'], ['3', 'Lehnübersetzung', 'Sagen, was Lena wirklich findet.']],
+    vergleichTitel: 'Der Vergleich',
+    spalten: ['KI-Detektor', 'Humanizer', 'Chat-KI fragen', 'Vincent'],
+    zeilen: [
+      ['Zeigt, welche Stellen stören, mit Grund', ['nein', 'nein', 'teils', 'ja']],
+      ['Gleicher Text, gleiches Ergebnis', ['ja', 'nein', 'nein', 'ja']],
+      ['Urteilt über Menschen („KI oder Mensch“)', ['ja', 'nein', 'teils', 'nein']],
+      ['Schreibt den Text um', ['nein', 'ja', 'ja', 'ja, mit deiner KI']],
+      ['Eigene Regeln für Deutsch', ['teils', 'selten', 'nein', 'ja, 27']],
+      ['Prüft ganze Websites', ['teils', 'nein', 'nein', 'ja']],
+      ['Ohne Konto, Text bleibt im Browser', ['selten', 'nein', 'nein', 'ja']],
+    ],
+    tabelleLabel: 'Vergleich von KI-Detektor, Humanizer, Chat-KI und Vincent',
+    warumTitel: 'Warum keine Prozentzahl „KI oder Mensch“?',
+    warum: [
+      'Weil sie zu oft falsch liegt, und dann trifft sie Menschen. In einer Stanford-Studie stuften sieben Detektoren im Schnitt 61 Prozent der Englisch-Aufsätze von Nichtmuttersprachlern als KI-Text ein.',
+      'OpenAI hat den eigenen Detektor 2023 nach einem halben Jahr abgeschaltet: Er erkannte nur 26 Prozent der KI-Texte und hielt 9 Prozent der menschlichen Texte für KI.',
+      'Vincent zeigt stattdessen Stellen mit Begründung. Die kannst du nachprüfen, und niemand muss sich gegen eine Zahl verteidigen.',
+    ],
+    humanizerTitel: 'Und Humanizer-Skills?',
+    humanizerText: [
+      'Humanizer wie der bekannte Skill für Claude Code stützen sich auf dieselbe Wikipedia-Liste der Anzeichen für KI-Texte wie Vincent. Sie lassen ein Sprachmodell umschreiben, das ist praktisch.',
+      'Vincent ist dafür der Messpunkt: Er zeigt vorher, was stört, und prüft danach, ob es wirklich besser geworden ist. Beides zusammen ist stärker als jedes allein.',
+    ],
+    quellenTitel: 'Quellen',
+    quellen: [
+      ['Liang u. a. (2023): GPT detectors are biased against non-native English writers. Patterns.', 'https://doi.org/10.1016/j.patter.2023.100779'],
+      ['OpenAI (2023): New AI classifier for indicating AI-written text, Hinweis zur Abschaltung.', 'https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/'],
+      ['Wikipedia: Anzeichen für KI-generierte Inhalte.', 'https://de.wikipedia.org/wiki/Wikipedia:Anzeichen_f%C3%BCr_KI-generierte_Inhalte'],
+      ['blader/humanizer: Claude Code Skill, MIT-Lizenz.', 'https://github.com/blader/humanizer'],
+    ],
+    cta: 'Text jetzt prüfen',
+  },
+  en: {
+    titel: 'Why Vincent? How he differs from AI detectors and humanizers',
+    beschreibung: 'Vincent does not say who wrote a text, but what makes it sound generic. Compared with AI detectors, humanizers and chat AI, with an example and sources.',
+    h1: 'Why Vincent?',
+    lead: 'Other tools ask: did an AI write this? Vincent asks: does it sound like you, or like everyone else?',
+    nameTitel: 'The name',
+    name: [
+      'Vincent van Gogh never painted like anyone else. You recognise his stars, his wheat fields and his brushstrokes at a glance. That is what Vincent looks for in your text: what is yours.',
+      'Filler is the opposite. \u201cIn today\u2019s fast-paced world\u201d fits any text and says nothing in any of them. Whether a person or an AI wrote it does not matter to readers. It sounds interchangeable.',
+      'That is why the verdict is \u201cUnique\u201d, not \u201chuman\u201d.',
+    ],
+    widmung: 'For Vincent van Gogh, who saw the world differently from everyone around him and was barely seen for it in his lifetime.',
+    beispielTitel: 'One blurb, three tools',
+    beispielUnter: 'Simplified example. This is how each kind of tool typically responds.',
+    text: 'In a world where nothing feels certain, Lena must make a decision. Ultimately, it is a journey of self-discovery.',
+    detektor: 'AI detector',
+    detektorAntwort: '87 % AI',
+    detektorNotiz: 'A number. It does not say what is wrong. And if Lena\u2019s author wrote this herself, she is under suspicion anyway.',
+    humanizer: 'Humanizer',
+    humanizerAntwort: 'Lena faces a choice that will change her life. In the end, she finds herself.',
+    humanizerNotiz: 'Smoother, but rewritten, a little differently each time. You never learn which passages were the problem. And the journey to herself is still there.',
+    vincent: 'Vincent',
+    vincentNotiz: 'Three marked passages, each with a reason and a tip. Same text, same result. You decide what to change, or let your AI rewrite exactly those passages.',
+    vincentFunde: [['1', 'Stock opener', 'Start with Lena, not the world.'], ['2', 'Stock closer', 'End with something concrete.'], ['3', 'AI vocabulary', 'Say what Lena actually finds.']],
+    vergleichTitel: 'The comparison',
+    spalten: ['AI detector', 'Humanizer', 'Asking a chat AI', 'Vincent'],
+    zeilen: [
+      ['Shows which passages are the problem, with reasons', ['no', 'no', 'partly', 'yes']],
+      ['Same text, same result', ['yes', 'no', 'no', 'yes']],
+      ['Judges people (\u201cAI or human\u201d)', ['yes', 'no', 'partly', 'no']],
+      ['Rewrites the text', ['no', 'yes', 'yes', 'yes, with your AI']],
+      ['Own rules for German', ['partly', 'rarely', 'no', 'yes, 27']],
+      ['Checks whole websites', ['partly', 'no', 'no', 'yes']],
+      ['No account, text stays in the browser', ['rarely', 'no', 'no', 'yes']],
+    ],
+    tabelleLabel: 'Comparison of AI detector, humanizer, chat AI and Vincent',
+    warumTitel: 'Why no \u201cAI or human\u201d percentage?',
+    warum: [
+      'Because it is wrong too often, and then it hits people. In a Stanford study, seven detectors flagged on average 61 percent of essays by non-native English speakers as AI text.',
+      'OpenAI switched off its own detector in 2023 after half a year: it caught only 26 percent of AI texts and labelled 9 percent of human texts as AI.',
+      'Vincent shows passages with reasons instead. You can check them, and nobody has to defend themselves against a number.',
+    ],
+    humanizerTitel: 'And humanizer skills?',
+    humanizerText: [
+      'Humanizers such as the well-known Claude Code skill draw on the same Wikipedia list of signs of AI writing as Vincent. They let a language model rewrite, which is handy.',
+      'Vincent is the yardstick: he shows what is wrong before, and checks afterwards whether it really got better. Together they are stronger than either alone.',
+    ],
+    quellenTitel: 'Sources',
+    quellen: [
+      ['Liang et al. (2023): GPT detectors are biased against non-native English writers. Patterns.', 'https://doi.org/10.1016/j.patter.2023.100779'],
+      ['OpenAI (2023): New AI classifier for indicating AI-written text, note on its withdrawal.', 'https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/'],
+      ['Wikipedia: Signs of AI writing.', 'https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing'],
+      ['blader/humanizer: Claude Code skill, MIT licence.', 'https://github.com/blader/humanizer'],
+    ],
+    cta: 'Check your text',
+  },
+}[lang];
+
+// Farbe je Zelle aus Sicht der Leser. Bei „Urteilt über Menschen“ (Zeile 3) ist nein das Gute.
+const gut = new Set(['ja', 'yes', 'ja, 27', 'yes, 27', 'ja, mit deiner KI', 'yes, with your AI']);
+const schlecht = new Set(['nein', 'no', 'selten', 'rarely']);
+const klasse = (wert: string, zeile: number) => {
+  if (zeile === 2) return wert === ja ? 'schlecht' : wert === nein ? 'gut' : 'mittel';
+  return gut.has(wert) ? 'gut' : schlecht.has(wert) ? 'schlecht' : 'mittel';
+};
+// Vincent als erste Spalte: Auf dem Handy ist sie so ohne Scrollen sichtbar
+const vorn = <X,>(a: X[]) => [a[3], ...a.slice(0, 3)];
+const vorher = T.text;
+---
+<SubPage title={T.titel} description={T.beschreibung} heading={T.h1} lang={lang}>
+  <p class="lead">{T.lead}</p>
+
+  <h2>{T.nameTitel}</h2>
+  {T.name.map((p) => <p>{p}</p>)}
+  <p class="widmung">{T.widmung}</p>
+
+  <h2>{T.beispielTitel}</h2>
+  <p class="gedimmt">{T.beispielUnter}</p>
+  <blockquote class="zitat">{vorher}</blockquote>
+  <div class="drei">
+    <section class="spalte" aria-labelledby="sp-detektor">
+      <h3 id="sp-detektor">{T.detektor}</h3>
+      <p class="antwort zahl">{T.detektorAntwort}</p>
+      <p class="notiz">{T.detektorNotiz}</p>
+    </section>
+    <section class="spalte" aria-labelledby="sp-humanizer">
+      <h3 id="sp-humanizer">{T.humanizer}</h3>
+      <p class="antwort">{T.humanizerAntwort}</p>
+      <p class="notiz">{T.humanizerNotiz}</p>
+    </section>
+    <section class="spalte vincent" aria-labelledby="sp-vincent">
+      <h3 id="sp-vincent">{T.vincent}</h3>
+      <ol class="funde-mini">
+        {T.vincentFunde.map(([nr, name, tipp]) => <li><span class="nr" aria-hidden="true">{nr}</span><span><strong>{name}</strong><br>{tipp}</span></li>)}
+      </ol>
+      <p class="notiz">{T.vincentNotiz}</p>
+    </section>
+  </div>
+
+  <h2>{T.vergleichTitel}</h2>
+  <div class="tabelle" role="region" aria-label={T.tabelleLabel} tabindex="0">
+    <table>
+      <thead><tr><th scope="col"><span class="visually-hidden">{T.vergleichTitel}</span></th>{vorn(T.spalten).map((s, i) => <th scope="col" class={i === 0 ? 'wir' : ''}>{s}</th>)}</tr></thead>
+      <tbody>
+        {T.zeilen.map(([frage, werte], z) => (
+          <tr><th scope="row">{frage}</th>{vorn(werte as string[]).map((w, i) => {
+            const k = klasse(w, z);
+            return <td class={`${k}${i === 0 ? ' wir' : ''}`}><span class="zeichen" aria-hidden="true">{k === 'gut' ? '✓' : k === 'schlecht' ? '✕' : '~'}</span><span>{w}</span></td>;
+          })}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>{T.warumTitel}</h2>
+  {T.warum.map((p) => <p>{p}</p>)}
+
+  <h2>{T.humanizerTitel}</h2>
+  {T.humanizerText.map((p) => <p>{p}</p>)}
+
+  <p class="cta"><a class="knopf" href={`${PFADE.start[lang]}#pruefen`}>{T.cta}</a></p>
+
+  <h2>{T.quellenTitel}</h2>
+  <ol class="quellen">{T.quellen.map(([text, url]) => <li><a href={url} rel="noopener">{text}</a></li>)}</ol>
+</SubPage>
+
+<style>
+  .lead { font-size: 21px; line-height: 1.5; color: var(--ink); max-width: 680px; text-wrap: pretty; }
+  p { max-width: 720px; text-wrap: pretty; }
+  .gedimmt { color: var(--muted); font-size: 16px; }
+  .zitat { margin: 16px 0 24px; padding: 16px 20px; border-left: 4px solid var(--yellow); background: var(--paper); font-size: 19px; line-height: 1.6; max-width: 720px; }
+  .drei { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .spalte { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+  .spalte.vincent { border: 2px solid var(--night); }
+  .spalte h3 { margin: 0 0 10px; font-family: var(--serif); font-weight: 400; font-size: 24px; color: var(--ink); }
+  .antwort { margin: 0; font-size: 18px; color: var(--ink); }
+  .antwort.zahl { font-family: var(--serif); font-size: 40px; line-height: 1; color: var(--red); }
+  .notiz { margin: 14px 0 0; font-size: 16px; color: var(--body); }
+  .funde-mini { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .funde-mini li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; line-height: 1.4; color: var(--ink); }
+  .funde-mini .nr { align-self: start; justify-self: start; }
+  .widmung { font-family: var(--hand); font-size: 26px; line-height: 1.3; color: var(--blue); margin-top: 18px; }
+  .tabelle { overflow-x: auto; margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+  table { min-width: 680px; font-size: 16px; border-collapse: separate; border-spacing: 0; }
+  th, td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  thead th { font-size: 15px; font-weight: 600; color: var(--muted); background: #EEF1F7; }
+  th[scope="row"] { font-weight: 600; color: var(--ink); width: 30%; }
+  td { white-space: nowrap; }
+  td span + span { margin-left: 8px; }
+  .zeichen { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 13px; font-weight: 700; vertical-align: -3px; }
+  td.gut { color: #1E6B3A; font-weight: 600; }
+  td.gut .zeichen { background: #DDF1E4; }
+  td.schlecht { color: #8A2B1B; }
+  td.schlecht .zeichen { background: #F6DFDA; }
+  td.mittel { color: var(--muted); }
+  td.mittel .zeichen { background: #E6E9F0; }
+  .wir { background: #FFF6D6; }
+  thead th.wir { background: var(--night); color: var(--yellow); font-size: 16px; }
+  .cta { margin: 32px 0; }
+  .quellen { font-size: 15px; color: var(--muted); padding-left: 22px; display: grid; gap: 6px; }
+  .quellen a { overflow-wrap: anywhere; }
+</style>

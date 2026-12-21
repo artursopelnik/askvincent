@@ -1,0 +1,14 @@
+id: R11
+lang: en
+tier: reflex
+weight: 1
+name: Bold label lists
+min_count: 3
+patterns:
+  - '\*\*[^*\n]{2,40}:\*\*'
+fix:
+  art: markdown
+examples:
+  hit: "**Speed:** fast\n**Price:** fair\n**Support:** personal"
+  miss: 'Speed, price and support all matter to us.'
+hint: 'Write it as prose or as a plain list without bold labels.'

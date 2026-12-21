@@ -1,0 +1,13 @@
+id: F2
+lang: en
+tier: floor
+name: Leftover placeholders
+patterns:
+  - '\[(?:company|company name|your name|name|date|city|product|product name|link|placeholder|client|phone|email)[^\]]*\]'
+  - '\{\{[^}]+\}\}'
+  - '\bxx/xx/(?:\d{2,4}|xxxx)\b'
+  - '\blorem ipsum\b'
+examples:
+  hit: 'Welcome to [Company Name], your partner since XX/XX/2026.'
+  miss: 'Welcome to SoTec, your partner since 2012.'
+hint: 'Replace placeholders with real details.'

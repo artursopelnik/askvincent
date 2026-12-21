@@ -1,0 +1,13 @@
+id: R18
+lang: en
+tier: reflex
+weight: 2
+name: Challenges and future formula
+patterns:
+  - '\bdespite (?:its|their|these) (?:successes|strengths|achievements)\b'
+  - '\bfaces? (?:several|many|numerous|significant) challenges\b'
+  - '\bfuture (?:outlook|prospects)\b'
+examples:
+  hit: 'Despite its successes, the club faces several challenges.'
+  miss: 'Since 2024 the club has lacked two youth coaches.'
+hint: 'Name the actual challenge, without the formula.'

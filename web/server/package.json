@@ -1,0 +1,16 @@
+{
+  "name": "askvincent-seitendienst",
+  "private": true,
+  "type": "module",
+  "description": "Lädt fremde Seiten für die Prüfung im Browser. Läuft im selben Container hinter nginx.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@mozilla/readability": "^0.6.0",
+    "jsdom": "^26.1.0",
+    "zod": "^4.6.7"
+  }
+}

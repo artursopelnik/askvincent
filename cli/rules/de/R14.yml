@@ -1,0 +1,19 @@
+id: R14
+lang: de
+tier: reflex
+weight: 1
+name: Absicherungs-Floskeln
+patterns:
+  - '\bes ist bemerkenswert,? (?:dass|wie)\b'
+  - '\bkeine diskussion (?:über [^.!?]{1,40} )?wäre vollständig ohne\b'
+  - '\bes ist (?:wichtig|erwähnenswert) zu (?:beachten|betonen|erwähnen|bemerken|bedenken)\b'
+  - '\bin gewisser weise\b'
+  - '\bes sei (?:darauf hingewiesen|angemerkt)\b'
+examples:
+  hit: 'Es ist wichtig zu beachten, dass die Kosten variieren.'
+  miss: 'Die Kosten hängen von der Seitenzahl ab.'
+fix:
+  art: streichen
+  nichtAmSatzanfang: true
+  nur: [3]
+hint: 'Direkt sagen, was zu beachten ist.'

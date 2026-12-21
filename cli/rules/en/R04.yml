@@ -1,0 +1,13 @@
+id: R4
+lang: en
+tier: reflex
+weight: 3
+name: Stock openers
+patterns:
+  - '\bin today[''’]s (?:fast-paced |digital |modern |ever-changing |rapidly evolving )?(?:world|landscape|age|era)\b'
+  - '\bin an? (?:era|age|world) (?:where|of)\b'
+  - '\bin the ever-(?:evolving|changing) (?:world|landscape|realm) of\b'
+examples:
+  hit: 'In today''s fast-paced world, every second counts.'
+  miss: 'Our pages load in under one second.'
+hint: 'Start with the actual point.'

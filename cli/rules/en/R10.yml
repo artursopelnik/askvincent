@@ -1,0 +1,12 @@
+id: R10
+lang: en
+tier: reflex
+weight: 1
+name: Rule of three repeated
+min_count: 3
+patterns:
+  - '(?<![\p{L}-])[\p{L}-]+, [\p{L}-]+,? and [\p{L}-]+'
+examples:
+  hit: 'Fast, simple and secure. Clear, bold and modern. Friendly, helpful, and reliable.'
+  miss: 'Fast and secure. Built for small teams.'
+hint: 'Not every list needs three items. One strong point is often enough.'

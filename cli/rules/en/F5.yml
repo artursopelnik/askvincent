@@ -1,0 +1,9 @@
+id: F5
+lang: en
+tier: floor
+name: Text cut off
+detector: truncated
+examples:
+  hit: 'We build fast websites for small businesses and we make sure that every page'
+  miss: 'We build fast websites for small businesses.'
+hint: 'Finish the text and close open brackets.'

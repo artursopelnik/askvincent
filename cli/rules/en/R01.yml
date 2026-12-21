@@ -1,0 +1,15 @@
+id: R1
+lang: en
+tier: reflex
+weight: 2
+name: Em dashes in running text
+patterns:
+  - '(?<!\d\s?)—(?!\s?\d)'
+fix:
+  art: ersetzen
+  mit: ', '
+  nachWort: true
+examples:
+  hit: 'The result—impressive.'
+  miss: 'Pages 3–5 cover pricing.'
+hint: 'Use a comma, colon, parentheses or two sentences.'

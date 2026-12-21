@@ -1,0 +1,11 @@
+id: R19
+lang: en
+tier: reflex
+weight: 1
+name: Superficial -ing analysis
+patterns:
+  - ',\s*(?:highlighting|underscoring|emphasizing|emphasising|reflecting|showcasing|ensuring|solidifying) (?:its|their|the|a|his|her)\b'
+examples:
+  hit: 'The bridge opened in 1890, highlighting its importance for the region.'
+  miss: 'The bridge opened in 1890 and connects two districts.'
+hint: 'Drop the interpretation or back it with a source.'

@@ -1,0 +1,23 @@
+id: F1
+lang: de
+tier: floor
+name: KI-Meta-Text im Ergebnis
+flags: gimu
+patterns:
+  - 'ich hoffe,? (?:diese|meine) nachricht erreicht sie'
+  - '\bvielen dank für ihre (?:zeit|geduld|aufmerksamkeit)\b'
+  - '\bgibt es noch etwas,? (?:das|wobei|womit)\b'
+  - '\bdetailliertere aufschlüsselung\b'
+  - '^\s*(?:gerne|gern|natürlich|selbstverständlich)[!,.]?\s+(?:helfe|unterstütze) ich'
+  - 'hier ist (?:die|eine|der|das|ihre|ihr) (?:überarbeitete|verbesserte|optimierte|angepasste)'
+  - 'ich hoffe,? (?:das|dies) hilft'
+  - '\bals (?:ki|sprachmodell|ki-sprachmodell)\b'
+  - 'lass(?:en sie)? mich wissen,? (?:ob|wenn)'
+  - 'möchten sie,? dass ich'
+examples:
+  hit: 'Gerne helfe ich Ihnen dabei. Hier ist der Text für Ihre Website.'
+  miss: 'Wir helfen Ihnen gerne bei der Planung Ihrer Website.'
+fix:
+  art: satz
+  nur: [0, 1, 2, 3, 4, 5, 6, 8, 9]
+hint: 'Antwort-Floskeln des Modells entfernen, nur der eigentliche Text bleibt.'

@@ -1,0 +1,18 @@
+id: R26
+lang: en
+tier: reflex
+weight: 2
+name: Social media clichés
+patterns:
+  - '\b(?:excited|thrilled|delighted|proud|humbled) to (?:announce|share|join)\b'
+  - '\b(?:a|my) new chapter\b'
+  - '\b(?:incredible|amazing|wild|exciting) journey\b'
+  - '\bups and downs\b'
+  - '\bwhat the future holds\b'
+  - '\bcan.t wait to see what\b'
+  - '\bthe journey continues\b'
+  - '\bgrateful (?:to|for) everyone who\b'
+examples:
+  hit: 'I am thrilled to announce that I am starting a new chapter in January!'
+  miss: 'From January, I lead the digital team at the Hesse State Archives.'
+hint: 'Lead with the news: what, where, from when. Thank people or projects by name instead.'

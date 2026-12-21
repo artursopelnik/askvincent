@@ -1,0 +1,12 @@
+id: R19
+lang: de
+tier: reflex
+weight: 1
+name: Partizip-Anhängsel
+patterns:
+  - ',\s*(?:was|wodurch) (?:die|seine|ihre) (?:bedeutung|rolle)[^.!?]{0,40} (?:unterstreicht|hervorhebt|betont|verdeutlicht)\b'
+  - '\b(?:gewährleistend|hervorhebend|betonend|widerspiegelnd|unterstreichend|verdeutlichend)\b'
+examples:
+  hit: 'Die Brücke wurde 1890 eröffnet, was ihre Bedeutung für die Region unterstreicht.'
+  miss: 'Die Brücke wurde 1890 eröffnet und verbindet zwei Stadtteile.'
+hint: 'Die Deutung weglassen oder belegen.'

@@ -1,0 +1,10 @@
+id: R23
+lang: de
+tier: reflex
+weight: 1
+name: Nominalstil
+detector: nominalstil
+examples:
+  hit: 'Die Optimierung der Prozesse dient der Verbesserung der Zusammenarbeit und der Steigerung der Zufriedenheit.'
+  miss: 'Wir haben die Abläufe vereinfacht. Jetzt arbeiten die Teams besser zusammen, und die Kunden sind zufriedener.'
+hint: 'Aus Hauptwörtern Verben machen: „verbessern“ statt „die Verbesserung von“.'

@@ -1,0 +1,12 @@
+id: R17
+lang: de
+tier: reflex
+weight: 1
+name: Gehäufte Bindewörter
+min_count: 3
+patterns:
+  - '\b(?:darüber hinaus|zusätzlich|außerdem|ferner|überdies|des weiteren)\b'
+examples:
+  hit: 'Darüber hinaus ist die Lage gut. Zusätzlich gibt es Parkplätze. Außerdem ist das Personal freundlich.'
+  miss: 'Die Lage ist gut, und es gibt Parkplätze. Das Personal ist freundlich.'
+hint: 'Sätze ohne Überleitung aneinanderreihen. Der Zusammenhang ergibt sich meist von selbst.'

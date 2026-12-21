@@ -1,0 +1,14 @@
+id: R21
+lang: en
+tier: reflex
+weight: 3
+name: Invisible characters
+keep_quotes: true
+patterns:
+  - '[\u200B\u200C\u2060\u180E]|(?<!^)\uFEFF|(?<!\p{Extended_Pictographic}\uFE0F?)\u200D|[\u{E0000}-\u{E007F}]'
+examples:
+  hit: "We ship across Germany\u200B within two days."
+  miss: "We ship across Germany within two days. 👨‍👩‍👧"
+fix:
+  art: streichen
+hint: 'Delete them. Nobody can see these characters, they usually come along when copying from chat tools.'

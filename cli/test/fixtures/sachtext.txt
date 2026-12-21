@@ -1,0 +1,12 @@
+Sehr geehrte Damen und Herren,
+
+vielen Dank für Ihre Anfrage zur neuen Website. Nach unserem Gespräch habe ich die Anforderungen grundsätzlich im vorgesehenen Rahmen eingeordnet und ein erstes Angebot erstellt.
+
+Zur Einordnung der Position: Die bestehende Seite basiert auf Elementor und lässt sich nur mit hohem Aufwand anpassen. Ich empfehle deshalb einen Neuaufbau mit Astro, weil die Seite dann schneller lädt, leichter zu pflegen ist und sich das Design System Ihrer Marke sauber abbilden lässt.
+
+Für die Umsetzung rechne ich mit vier Wochen ab Freigabe. Die Inhalte übernehmen wir aus der bestehenden Seite, neue Texte können Sie bis zum Start der zweiten Woche liefern.
+
+Bei Rückfragen erreichen Sie mich gerne per E-Mail.
+
+Mit freundlichen Grüßen
+Artur Sopelnik

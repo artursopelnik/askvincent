@@ -1,0 +1,19 @@
+id: R26
+lang: de
+tier: reflex
+weight: 2
+name: Floskeln aus Social-Media-Posts
+patterns:
+  - '\bfreue mich (?:riesig|sehr|unglaublich|wahnsinnig)?,? (?:euch|Ihnen|dir) mitteilen zu (?:dürfen|können)\b'
+  - '\b(?:ein )?neues Kapitel (?:aufschlagen|aufschlage|beginnt|beginnen)\b'
+  - '\b(?:unglaubliche|spannende|aufregende|wundervolle) Reise\b'
+  - '\bvoller Höhen und Tiefen\b'
+  - '\bihr seid (?:die|einfach die) Besten\b'
+  - '\bgespannt,? was die Zukunft (?:bringt|bereithält)\b'
+  - '\b(?:auf diesem Weg|auf meinem Weg) begleitet\b'
+  - '\b(?:stolz|glücklich),? (?:euch|Ihnen) (?:verkünden|mitteilen) zu (?:dürfen|können)\b'
+  - '\bdie Reise geht weiter\b'
+examples:
+  hit: 'Ich freue mich riesig, euch mitteilen zu dürfen, dass ich ab Januar ein neues Kapitel aufschlage!'
+  miss: 'Ab Januar bin ich Teamleiterin Digitales beim Landesarchiv Hessen.'
+hint: 'Gleich die Nachricht nennen: was, wo, ab wann. Dank lieber konkret an Menschen oder Projekte.'

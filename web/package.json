@@ -1,0 +1,23 @@
+{
+  "name": "askvincent-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prebuild": "node scripts/sync-engine.mjs",
+    "dev": "node scripts/sync-engine.mjs && astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test test/*.test.mjs",
+    "postbuild": "node scripts/no-orphans.mjs dist"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/gloock": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/source-sans-3": "^5.3.2",
+    "astro": "^5.18.2",
+    "fflate": "^0.8.4",
+    "pdfjs-dist": "^5.7.284"
+  }
+}

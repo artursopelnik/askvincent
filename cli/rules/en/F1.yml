@@ -1,0 +1,22 @@
+id: F1
+lang: en
+tier: floor
+name: AI meta text left in the result
+flags: gimu
+patterns:
+  - '\bi hope this (?:message|email) finds you well\b'
+  - '\bthank you for your (?:time|patience|consideration)\b'
+  - '\bis there anything else\b'
+  - '^\s*(?:certainly|sure|of course|absolutely|great question)[!,.]?\s+'
+  - '\bhere(?:[''’]s| is) (?:the|a|an|your) (?:revised|updated|improved|rewritten|polished)'
+  - '\bi hope (?:this|that) helps\b'
+  - '\bas an ai(?: language model)?\b'
+  - '\blet me know if\b'
+  - '\bwould you like me to\b'
+fix:
+  art: satz
+  nur: [0, 1, 2, 3, 4, 5, 7, 8]
+examples:
+  hit: 'Certainly! Here is the revised version: We build websites.'
+  miss: 'We build websites for craftspeople in Frankfurt.'
+hint: 'Remove the assistant chatter, keep only the actual text.'

@@ -1,0 +1,34 @@
+---
+import { scalePos } from '../lib/scale.js';
+
+// Pinselstrich-Skala für den Vincent-Score (0 bis 100, höher ist besser).
+interface Props { value: number; width?: number; labels?: boolean; id?: string; lang?: 'de' | 'en' }
+const { value, width = 280, labels = true, id, lang = 'de' } = Astro.props;
+const T = {
+  de: { label: (v: number) => `Vincent-Score ${v} von 100`, stufen: ['Viele Floskeln', 'Ein paar', 'Einzigartig'] },
+  en: { label: (v: number) => `Vincent score ${v} of 100`, stufen: ['Lots of filler', 'A little', 'Unique'] },
+}[lang];
+---
+<div class="scale" style={`width: ${width}px`} id={id} role="img" aria-label={T.label(value)}>
+  <div class="bar">
+    <img src="/scale-track.svg" alt="" width="360" height="22">
+    <img class="fill" src="/scale-fill.svg" alt="" width="360" height="22" data-fill
+         style={`clip-path: inset(0 ${100 - scalePos(value)}% 0 0)`}>
+    <span class="tick" style="left: 50%"></span>
+    <span class="tick" style="left: 75%"></span>
+  </div>
+  {labels && (
+    <div class="labels" aria-hidden="true">
+      {T.stufen.map((s) => <span>{s}</span>)}
+    </div>
+  )}
+</div>
+
+<style>
+  .scale { display: inline-block; max-width: 100%; }
+  .bar { position: relative; height: 22px; }
+  .bar img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tick { position: absolute; top: 0; width: 1.5px; height: 22px; background: var(--muted); }
+  .labels { display: grid; grid-template-columns: 2fr 1fr 1fr; font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .labels span:nth-child(2), .labels span:nth-child(3) { text-align: center; }
+</style>
