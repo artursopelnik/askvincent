@@ -464,7 +464,7 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   /* Schritt 1 und 2 untereinander, die Apps als Kacheln nebeneinander: keine lange und keine kurze Spalte mehr */
   .apps { margin: 4px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
   .apps div { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, .14); border-radius: 8px; font-size: 15px; }
-  .apps dd { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+  .apps dd { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
   .apps dd .app-knopf { margin-top: auto !important; }
   .apps dt { font-weight: 600; }
   .apps dd { margin: 0; color: #C9D2E3; overflow-wrap: anywhere; }
