@@ -117,7 +117,7 @@ const basis = {
     ],
     kopfPruefen: 'Text prüfen',
     vertrauenTitel: 'Gebaut für Redaktionen, Verlage und Shops',
-    vertrauenUnter: 'Deutscher Anbieter, gehostet in der EU, ohne Tracking.',
+    vertrauenUnter: 'Deutscher Anbieter, gehostet in der EU, ohne Cookies und ohne Werbung.',
     vertrauen: [
       ['Texte bleiben bei dir', 'Die Textprüfung läuft in deinem Browser. Bei Websites lädt Vincent die öffentliche Seite einmal und speichert nichts.'],
       ['Keine KI, kein Training', 'Vincent prüft mit festen Regeln. Nichts geht an ein Sprachmodell, und niemand lernt mit deinen Texten.'],
@@ -270,7 +270,7 @@ const basis = {
     ],
     kopfPruefen: 'Check a text',
     vertrauenTitel: 'Built for editors, publishers and shops',
-    vertrauenUnter: 'German provider, hosted in the EU, no tracking.',
+    vertrauenUnter: 'German provider, hosted in the EU, no cookies and no ads.',
     vertrauen: [
       ['Your texts stay with you', 'The text check runs in your browser. For websites, Vincent loads the public page once and stores nothing.'],
       ['No AI, no training', 'Vincent checks with fixed rules. Nothing goes to a language model, and nobody learns from your texts.'],
