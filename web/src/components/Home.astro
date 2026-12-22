@@ -5,7 +5,7 @@ import Kopf from './Kopf.astro';
 import regelnDe from '../lib/rules-de.json';
 import regelnEn from '../lib/rules-en.json';
 import { regelnMitBeispiel } from '../lib/regeln.js';
-import { TEXTE, type Sprache } from '../i18n/texte';
+import { TEXTE, type Sprache, GITHUB } from '../i18n/texte';
 
 interface Props { lang: Sprache }
 const { lang } = Astro.props;
@@ -174,6 +174,23 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   </div>
 </section>
 
+<section id="wege" class="innen abschnitt" aria-labelledby="wege-titel">
+  <h2 id="wege-titel">{t.wegeTitel}</h2>
+  <p class="unter">{t.wegeUnter}</p>
+  <ul class="wege">
+    {t.wege.map((w) => (
+      <li>
+        <p class="ort">{w.ort}</p>
+        <h3>{w.titel}</h3>
+        <p>{w.text}</p>
+        {'code' in w && <p><code>{w.code}</code></p>}
+        {'ziel' in w && <p><a href={w.ziel}>{w.zielText}</a></p>}
+      </li>
+    ))}
+  </ul>
+  <p class="wege-hinweis">{t.wegeHinweis} <a href={GITHUB}>{t.wegeCode}</a></p>
+</section>
+
 <section id="einsatz" class="innen abschnitt" aria-labelledby="einsatz-titel">
   <h2 id="einsatz-titel">{t.einsatzTitel}</h2>
   <ul class="einsatz">{t.einsatz.map(([titel, text, ziel]) => <li><h3>{ziel ? <a href={ziel}>{titel}</a> : titel}</h3><p>{text}</p></li>)}</ul>
@@ -295,6 +312,13 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   .vertrauen h3 { margin: 0 0 6px; }
   .vertrauen p { margin: 0; }
   .unter { margin: -8px 0 24px; }
+  .wege { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .wege li { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .wege h3, .wege p { margin: 0; }
+  .wege .ort { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; color: var(--blue); }
+  .wege code { overflow-wrap: anywhere; }
+  .wege li p:last-child:has(a) { margin-top: auto; }
+  .wege-hinweis { margin: 20px 0 0; max-width: 70ch; text-wrap: pretty; }
   h1 { margin: clamp(24px, 5vw, 64px) 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 7vw, 64px); line-height: 1.14; letter-spacing: 0; max-width: 760px; }
   .lead { margin: 14px 0 0; font-size: clamp(18px, 2.4vw, 21px); line-height: 1.5; color: #E4E9F3; max-width: 620px; }
   .karte { margin-top: 24px; max-width: 720px; background: var(--paper); color: var(--ink); border-radius: 8px; padding: 8px 20px 18px; box-shadow: 0 12px 40px rgba(0, 0, 0, .25); }

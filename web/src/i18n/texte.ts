@@ -124,6 +124,16 @@ const basis = {
       ['Keine KI, kein Training', 'Vincent prüft mit festen Regeln. Nichts geht an ein Sprachmodell, und niemand lernt mit deinen Texten.'],
       ['Jeder Fund belegbar', 'Jede Markierung nennt Regel, Stelle und Begründung. Das ist nachvollziehbar für Lektorat, Redaktion und Kunden.'],
     ],
+    wegeTitel: 'Wo dein Text geprüft wird',
+    wegeUnter: 'Du entscheidest, ob ein Text deinen Rechner verlässt.',
+    wege: [
+      { titel: 'In deinem Browser', ort: 'Bleibt auf deinem Rechner', text: 'Was du auf dieser Seite einfügst, prüft dein Browser selbst. Nichts wird verschickt.' },
+      { titel: 'Über unseren Server', ort: 'Nürnberg, nur im Arbeitsspeicher', text: 'Verbindest du Vincent mit Claude oder ChatGPT, schickt dein Assistent den Text per MCP an unseren Server. Der prüft ihn im Arbeitsspeicher und verwirft ihn sofort. Wir speichern nichts und führen kein Protokoll.' },
+      { titel: 'Auf deinem Rechner', ort: 'Bleibt auf deinem Rechner', text: 'Das Programm für die Kommandozeile bringt denselben MCP-Server mit. Dein Assistent prüft dann lokal, ohne unseren Server.', code: 'npx askvincent mcp' },
+      { titel: 'Auf eurem Server', ort: 'Bleibt in eurem Netz', text: 'Unternehmen betreiben Vincent selbst, wenn Sicherheit oder Tempo es verlangen. Wir richten ihn ein.', ziel: PFADE.teams.de, zielText: 'Mehr für Teams' },
+    ],
+    wegeHinweis: 'Vincent arbeitet überall mit festen Regeln und ohne Sprachmodell, mit deinen Texten wird nichts trainiert. Was dein KI-Assistent selbst mit einem Text macht, regelt dein Vertrag mit dessen Anbieter.',
+    wegeCode: 'Im Code nachprüfen',
     soTitel: 'So arbeitet Vincent',
     schritte: [
       ['Einfügen', 'Einen Text oder die Adresse einer Seite. Ohne Anmeldung.'],
@@ -278,6 +288,16 @@ const basis = {
       ['No AI, no training', 'Vincent checks with fixed rules. Nothing goes to a language model, and nobody learns from your texts.'],
       ['Every finding traceable', 'Each mark names the rule, the passage and the reason. Clear for editors, proofreaders and clients.'],
     ],
+    wegeTitel: 'Where your text is checked',
+    wegeUnter: 'You decide whether a text leaves your computer.',
+    wege: [
+      { titel: 'In your browser', ort: 'Stays on your computer', text: 'What you paste on this page is checked by your browser itself. Nothing is sent.' },
+      { titel: 'On our server', ort: 'Nuremberg, in memory only', text: 'If you connect Vincent to Claude or ChatGPT, your assistant sends the text to our server over MCP. It checks the text in memory and discards it right away. We store nothing and keep no logs.' },
+      { titel: 'On your computer', ort: 'Stays on your computer', text: 'The command line program ships the same MCP server. Your assistant then checks locally, without our server.', code: 'npx askvincent mcp' },
+      { titel: 'On your own server', ort: 'Stays in your network', text: 'Companies run Vincent themselves when security or speed call for it. We set it up.', ziel: PFADE.teams.en, zielText: 'More for teams' },
+    ],
+    wegeHinweis: 'Vincent works with fixed rules and without a language model everywhere, and nothing is trained on your texts. What your AI assistant itself does with a text is governed by your contract with its provider.',
+    wegeCode: 'Verify it in the code',
     soTitel: 'How Vincent works',
     schritte: [
       ['Paste', 'A text or the address of a page. No sign-up.'],
