@@ -1,5 +1,5 @@
 ---
-// Seite für Teams und Unternehmen: Vincent läuft auf der eigenen Infrastruktur, wir richten ein und pflegen.
+// Seite für Teams und Unternehmen: Shared Service bei uns oder eigener Service auf der Infrastruktur des Kunden, wir richten ein und pflegen.
 // Das Tool bleibt für alle kostenlos und MIT. Verkauft wird die Arbeit, kein White Label (Artur, 22.12.2026).
 import SubPage from './SubPage.astro';
 import { GITHUB, PFADE, type Sprache } from '../i18n/texte';
@@ -14,19 +14,24 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
 
 const T = {
   de: {
-    titel: 'Frag Vincent für Teams: Einrichtung auf eurer Infrastruktur',
-    beschreibung: 'Für Teams, die viel veröffentlichen: Vincent läuft auf eurer eigenen Infrastruktur, mit euren Hausregeln. Ohne Sprachmodell, ohne fremde Schnittstelle. Wir richten ein und pflegen.',
+    titel: 'Frag Vincent für Teams: Shared Service oder auf eurer Infrastruktur',
+    beschreibung: 'Für Teams, die viel veröffentlichen: Vincent als Shared Service oder auf eurer eigenen Infrastruktur, mit euren Hausregeln. Ohne Sprachmodell. Wir richten ein und pflegen.',
     h1: 'Für Teams',
-    lead: 'Euer Team veröffentlicht viel, und immer mehr davon entsteht mit Hilfe von KI. Vincent prüft jeden Text, bevor er live geht. Er läuft auf eurer eigenen Infrastruktur, ohne Sprachmodell und ohne fremde Schnittstelle.',
-    warumTitel: 'Warum Teams Vincent im eigenen Haus betreiben',
+    lead: 'Euer Team veröffentlicht viel, und immer mehr davon entsteht mit Hilfe von KI. Vincent prüft jeden Text, bevor er live geht, ohne Sprachmodell. Ihr nutzt unseren Shared Service oder betreibt Vincent auf eurer eigenen Infrastruktur.',
+    wegeTitel: 'Zwei Wege',
+    wege: [
+      ['Shared Service', 'Ihr nutzt unsere Cloud-API. Der Server steht in Nürnberg. Texte werden im Speicher geprüft und sofort verworfen. Mit AVV.'],
+      ['Eigener Service', 'Vincent läuft in eurer Umgebung, ob Azure, AWS oder OpenShift. Wir richten ihn ein, und kein Text verlässt euer Netz.'],
+    ],
+    warumTitel: 'Warum Teams Vincent nehmen',
     warum: [
-      ['Texte bleiben im Haus', 'Vincent ist ein einzelner Container. Er läuft in eurer Umgebung, und kein Text verlässt sie.'],
+      ['Nichts wird gespeichert', 'Texte werden im Speicher geprüft und verworfen. Auf eurer eigenen Infrastruktur verlassen sie euer Netz gar nicht.'],
       ['Kein Modell, keine Rechnung pro Prüfung', 'Feste Regeln entscheiden, kein Sprachmodell. Gleicher Text, gleiches Ergebnis, und jede Fundstelle nennt ihre Regel. Es gibt keinen API-Schlüssel und keine Kosten pro Prüfung.'],
       ['Offener Code', 'Der Code steht unter MIT-Lizenz auf GitHub. Eure IT-Sicherheit kann jede Zeile lesen, bevor etwas läuft.'],
     ],
     tunTitel: 'Was wir für euch tun',
     tun: [
-      ['Einrichten', 'Wir installieren Vincent in eurer Umgebung, ob Azure, AWS oder OpenShift. Dann schließen wir ihn dort an, wo eure Texte vorbeikommen: CMS, CI oder die KI-Werkzeuge eures Teams über MCP.'],
+      ['Einrichten', 'Wir installieren Vincent in eurer Umgebung oder schalten den Shared Service für euch frei. Dann schließen wir ihn dort an, wo eure Texte vorbeikommen: CMS, CI oder die KI-Werkzeuge eures Teams über MCP.'],
       ['Hausregeln', `Verbotene Wörter, Tonfall, Anrede: Wir schreiben euren Styleguide als Regeln mit geprüften Beispielen, zusätzlich zu den ${anzahl}, die Vincent mitbringt.`],
       ['Pflegen', 'Neue Regeln, Updates und ein Ansprechpartner. Ihr wisst, wer antwortet.'],
     ],
@@ -37,23 +42,28 @@ const T = {
     grenzenLink: 'Was der Score aussagt',
     ctaTitel: 'Für euer Team einrichten',
     cta: 'Schreibt uns, wo eure Texte entstehen und wo sie live gehen. Ihr bekommt einen Plan und einen Preis.',
-    knopf: 'Gespräch vereinbaren',
+    knopf: 'Schreibt uns',
     betreff: 'Vincent für Teams',
   },
   en: {
-    titel: 'AskVincent for teams: set up on your own infrastructure',
-    beschreibung: 'For teams that publish a lot: AskVincent runs on your own infrastructure, with your house rules. No language model, no outside API. We set it up and keep it current.',
+    titel: 'AskVincent for teams: shared service or on your infrastructure',
+    beschreibung: 'For teams that publish a lot: AskVincent as a shared service or on your own infrastructure, with your house rules. No language model. We set it up and keep it current.',
     h1: 'For teams',
-    lead: 'Your team publishes a lot, and more of it is written with the help of AI. Vincent checks every text before it goes live. It runs on your own infrastructure, with no language model and no outside API.',
-    warumTitel: 'Why teams run Vincent in-house',
+    lead: 'Your team publishes a lot, and more of it is written with the help of AI. Vincent checks every text before it goes live, with no language model. Use our shared service or run Vincent on your own infrastructure.',
+    wegeTitel: 'Two ways to run it',
+    wege: [
+      ['Shared service', 'You use our cloud API. The server is in Nuremberg, Germany. Texts are checked in memory and discarded right away. With a data processing agreement.'],
+      ['Your own service', 'Vincent runs in your environment, whether that is Azure, AWS or OpenShift. We set it up, and no text leaves your network.'],
+    ],
+    warumTitel: 'Why teams pick Vincent',
     warum: [
-      ['Texts stay inside', 'Vincent is a single container. It runs in your environment, and no text leaves it.'],
+      ['Nothing is stored', 'Texts are checked in memory and discarded. On your own infrastructure they never leave your network.'],
       ['No model, no bill per check', 'Fixed rules decide, not a language model. Same text, same result, and every finding names its rule. There is no API key and no cost per check.'],
       ['Open code', 'The code is MIT licensed and on GitHub. Your security team can read every line before anything runs.'],
     ],
     tunTitel: 'What we do for you',
     tun: [
-      ['Set up', 'We install Vincent in your environment, whether that is Azure, AWS or OpenShift. Then we connect it where your texts pass: the CMS, the CI pipeline or your team’s AI tools via MCP.'],
+      ['Set up', 'We install Vincent in your environment or open the shared service for you. Then we connect it where your texts pass: the CMS, the CI pipeline or your team’s AI tools via MCP.'],
       ['House rules', `Banned words, tone, form of address: we write your style guide as rules with tested examples, on top of the ${anzahl} that ship with Vincent.`],
       ['Care', 'New rules, updates and one person to ask. You know who answers.'],
     ],
@@ -64,13 +74,18 @@ const T = {
     grenzenLink: 'What the score tells you',
     ctaTitel: 'Set it up for your team',
     cta: 'Tell us where your texts are written and where they go live. You get a plan and a price.',
-    knopf: 'Book a call',
+    knopf: 'Write to us',
     betreff: 'Vincent for teams',
   },
 }[lang];
 ---
 <SubPage title={T.titel} description={T.beschreibung} heading={T.h1} lang={lang}>
   <p class="lead">{T.lead}</p>
+
+  <h2>{T.wegeTitel}</h2>
+  <ul class="karten wege">
+    {T.wege.map(([titel, text]) => <li><h3>{titel}</h3><p>{text}</p></li>)}
+  </ul>
 
   <h2>{T.warumTitel}</h2>
   <ul class="karten">
@@ -100,6 +115,7 @@ const T = {
   .karten, .schritte { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
   .karten li, .schritte li { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
   .karten li { border-top: 4px solid var(--yellow); }
+  .wege li { border-top-color: var(--night); }
   .karten h3, .schritte h3 { margin: 0 0 6px; font-size: 19px; color: var(--ink); text-wrap: balance; }
   .karten p, .schritte p { margin: 0; }
   .schritte { counter-reset: s; }

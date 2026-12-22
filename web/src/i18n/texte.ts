@@ -149,9 +149,9 @@ const basis = {
     pakete: [
       { name: 'Community', preis: '0 €', zusatz: '', punkte: ['Texte, Dateien und Websites prüfen', 'Umschreiben mit deiner eigenen KI', 'Direkt in deiner KI über MCP'], knopf: 'Jetzt prüfen', ziel: '#pruefen', betreff: '' },
       { name: 'Unterstützer', preis: '19 €', zusatz: 'einmalig', punkte: ['Alles aus Community', 'Dein Name auf der Unterstützer-Seite'], knopf: 'Unterstützen', ziel: STRIPE, betreff: '' },
-      { name: 'Enterprise', preis: 'Auf Anfrage', zusatz: '', punkte: ['Cloud-API für Text, Datei und URL', 'Viele Texte auf einmal, eigene Regeln', 'Hosting in der EU, AVV, Einbindung'], knopf: 'Gespräch vereinbaren', ziel: '', betreff: 'Enterprise' },
+      { name: 'Enterprise', preis: 'Auf Anfrage', zusatz: '', punkte: ['Shared Service: unsere Cloud-API, Hosting in der EU, AVV', 'Eigener Service: Vincent auf eurer Infrastruktur, von uns eingerichtet', 'Eigene Regeln, viele Texte auf einmal'], knopf: 'Mehr für Teams', ziel: PFADE.teams.de, betreff: '' },
     ],
-    preiseMwst: 'Preise inklusive 19\u00a0% MwSt. Texte werden nie gespeichert oder zum Training genutzt.',
+    preiseMwst: 'Texte werden nie gespeichert oder zum Training genutzt.',
     entwicklerTitel: 'Verbinde Vincent mit deiner KI',
     entwicklerText: 'Zwei Schritte, dann prüft deine KI jeden Text selbst bei Vincent: prüfen, umschreiben, wieder prüfen. Die Website brauchst du danach nicht mehr. Texte werden nicht gespeichert.',
     verbindenSchritt1: 'Vincent verbinden',
@@ -303,9 +303,9 @@ const basis = {
     pakete: [
       { name: 'Community', preis: '0 €', zusatz: '', punkte: ['Check texts, files and websites', 'Rewrite with your own AI', 'Right inside your AI via MCP'], knopf: 'Check now', ziel: '#pruefen', betreff: '' },
       { name: 'Supporter', preis: '19 €', zusatz: 'once', punkte: ['Everything in Community', 'Your name on the supporters page'], knopf: 'Support', ziel: STRIPE, betreff: '' },
-      { name: 'Enterprise', preis: 'On request', zusatz: '', punkte: ['Cloud API for text, files and URLs', 'Many texts at once, your own rules', 'EU hosting, DPA, integration'], knopf: 'Talk to us', ziel: '', betreff: 'Enterprise' },
+      { name: 'Enterprise', preis: 'On request', zusatz: '', punkte: ['Shared service: our cloud API, EU hosting, DPA', 'Your own service: Vincent on your infrastructure, set up by us', 'Your own rules, many texts at once'], knopf: 'More for teams', ziel: PFADE.teams.en, betreff: '' },
     ],
-    preiseMwst: 'Prices include 19\u00a0% German VAT. Texts are never stored or used for training.',
+    preiseMwst: 'Texts are never stored or used for training.',
     entwicklerTitel: 'Connect Vincent to your AI',
     entwicklerText: 'Two steps, then your AI checks every text with Vincent on its own: check, rewrite, check again. You will not need this website after that. Texts are not stored.',
     verbindenSchritt1: 'Connect Vincent',
