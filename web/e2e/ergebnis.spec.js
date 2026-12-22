@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   fehler.length = 0;
   page.on('pageerror', (e) => fehler.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') fehler.push(m.text()); });
-  await page.route((url) => ['/', '/en'].includes(url.pathname), async (route) => {
+  await page.route((url) => ['/de', '/'].includes(url.pathname), async (route) => {
     const antwort = await route.fetch();
     await route.fulfill({ response: antwort, headers: { ...antwort.headers(), 'content-security-policy': csp } });
   });
@@ -22,14 +22,14 @@ const aufnahme = async (page, stelle, name) => {
   await page.locator(stelle).evaluate((e) => e.scrollIntoView({ block: 'center' }));
   await page.screenshot({ path: test.info().outputPath(`${name}.png`) });
 };
-async function beispiel(page, pfad = '/') {
+async function beispiel(page, pfad = '/de') {
   await page.goto(pfad);
   await page.locator('#beispiel-laden').click();
   await page.locator('#form-text button[type=submit]').click();
   await expect(page.locator('#ergebnis')).toBeVisible();
 }
 
-for (const pfad of ['/', '/en']) {
+for (const pfad of ['/de', '/']) {
   test(`Umschreiben zeigt die Änderungen, der neue Text lässt sich kopieren (${pfad})`, async ({ page, browserName }) => {
     await beispiel(page, pfad);
     await expect(page.locator('#unterschied')).toBeHidden();

@@ -21,7 +21,7 @@ claude mcp add askvincent -- npx -y askvincent mcp
 
 Cursor und andere: `{ "mcpServers": { "askvincent": { "command": "npx", "args": ["-y", "askvincent", "mcp"] } } }`
 
-Ohne Installation geht es auch über den öffentlichen Server `https://fragvincent.sotec.app/mcp`.
+Ohne Installation geht es auch über den öffentlichen Server `https://askvincent.app/mcp`.
 
 ## Schnellstart im Repo
 

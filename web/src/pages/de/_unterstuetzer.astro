@@ -1,7 +1,7 @@
 ---
-import SubPage from '../components/SubPage.astro';
-import liste from '../data/unterstuetzer.json';
-import { STRIPE } from '../i18n/texte';
+import SubPage from '../../components/SubPage.astro';
+import liste from '../../data/unterstuetzer.json';
+import { STRIPE } from '../../i18n/texte';
 // Namen nur mit Einwilligung: Sie kommen aus dem freiwilligen Feld im Stripe-Checkout.
 const namen: { name: string; link?: string }[] = liste;
 // Der Dank an „diese Menschen“ steht nur da, wenn es auch Namen gibt.

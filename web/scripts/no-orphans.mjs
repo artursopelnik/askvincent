@@ -21,7 +21,8 @@ function glue(html) {
 
 const dir = process.argv[2] || 'dist';
 let count = 0;
-for (const f of readdirSync(dir).filter((f) => f.endsWith('.html'))) {
+// Auch Unterordner: die deutschen Seiten liegen unter de/
+for (const f of readdirSync(dir, { recursive: true }).filter((f) => f.endsWith('.html'))) {
   const p = join(dir, f);
   const before = readFileSync(p, 'utf8');
   const after = glue(before);

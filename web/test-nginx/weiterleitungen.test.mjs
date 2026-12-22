@@ -81,6 +81,7 @@ test('askvincent.app zeigt Englisch mit 200 und Sicherheitsheadern', async () =>
   assert.equal(r.status, 200);
   assert.match(r.body, /<html lang="en"/);
   assert.match(r.body, /<link rel="canonical" href="https:\/\/askvincent\.app\/">/);
+  assert.match(r.body, /hreflang="de" href="https:\/\/askvincent\.app\/de"/);
   sicher(r);
 });
 
@@ -90,24 +91,108 @@ test('askvincent.app ohne Accept-Language (Suchmaschinen) bleibt Englisch', asyn
   assert.match(r.body, /<html lang="en"/);
 });
 
-test('askvincent.app/rules liefert die englische Regelseite', async () => {
+test('askvincent.app/rules liefert die englische Regelseite, auch für deutsche Browser', async () => {
   const r = await hole('https://askvincent.app/rules', { sprache: DE });
   assert.equal(r.status, 200);
   assert.match(r.body, /<link rel="canonical" href="https:\/\/askvincent\.app\/rules">/);
   sicher(r);
 });
 
-test('fragvincent.sotec.app zeigt Deutsch, auch mit englischem Browser', async () => {
-  const r = await hole('https://fragvincent.sotec.app/', { sprache: EN });
-  assert.equal(r.status, 200);
-  assert.match(r.body, /<html lang="de"/);
-  assert.match(r.body, /hreflang="en" href="https:\/\/askvincent\.app\/"/);
-  sicher(r);
+test('askvincent.app/de zeigt Deutsch, auch mit englischem Browser und ohne Accept-Language', async () => {
+  for (const sprache of [EN, DE, '']) {
+    const r = await hole('https://askvincent.app/de', { sprache });
+    assert.equal(r.status, 200);
+    assert.match(r.body, /<html lang="de"/);
+    assert.match(r.body, /<link rel="canonical" href="https:\/\/askvincent\.app\/de">/);
+    assert.match(r.body, /hreflang="en" href="https:\/\/askvincent\.app\/"/);
+    sicher(r);
+  }
+});
+
+test('Deutsche Unterseiten liegen unter /de und nennen sich selbst als canonical', async () => {
+  for (const seite of ['regeln', 'warum-vincent', 'grenzen', 'fuer-teams', 'fuer-buchhandel', 'impressum', 'datenschutz', 'danke', 'produkttexte-pruefen']) {
+    const r = await hole(`https://askvincent.app/de/${seite}`, { sprache: EN });
+    assert.equal(r.status, 200, seite);
+    assert.match(r.body, /<html lang="de"/, seite);
+    assert.ok(r.body.includes(`<link rel="canonical" href="https://askvincent.app/de/${seite}">`), seite);
+    sicher(r);
+  }
+});
+
+test('Keine Seite verlinkt noch auf fragvincent.sotec.app', async () => {
+  for (const pfad of ['/', '/de', '/rules', '/de/regeln', '/privacy', '/imprint', '/for-teams', '/de/fuer-teams']) {
+    const r = await hole(`https://askvincent.app${pfad}`, { sprache: EN });
+    assert.equal(r.status, 200, pfad);
+    assert.doesNotMatch(r.body, /fragvincent\.sotec\.app/, pfad);
+  }
+});
+
+const ALT = {
+  '/': '/de',
+  '/regeln': '/de/regeln',
+  '/regeln?x=1&y=2': '/de/regeln?x=1&y=2',
+  '/warum-vincent': '/de/warum-vincent',
+  '/grenzen': '/de/grenzen',
+  '/fuer-teams': '/de/fuer-teams',
+  '/fuer-buchhandel': '/de/fuer-buchhandel',
+  '/impressum': '/de/impressum',
+  '/datenschutz': '/de/datenschutz',
+  '/danke': '/de/danke',
+  '/bewerbung-schreiben-ohne-floskeln': '/de/bewerbung-schreiben-ohne-floskeln',
+  '/newsletter-texte-pruefen': '/de/newsletter-texte-pruefen',
+  '/produkttexte-pruefen': '/de/produkttexte-pruefen',
+  '/?url=https%3A%2F%2Fexample.com': '/de?url=https%3A%2F%2Fexample.com',
+  '/?lang=en': '/de?lang=en',
+  '/irgendwas': '/de/irgendwas',
+  '/rules': '/rules',
+  '/for-teams': '/for-teams',
+  '/en': '/',
+  '/en/limits': '/limits',
+  '/sitemap.xml': '/sitemap.xml',
+  '/robots.txt': '/robots.txt',
+  '/og-de.jpg': '/og-de.jpg',
+  '/favicon.svg': '/favicon.svg',
+  '/film/askvincent.mp4': '/film/askvincent.mp4',
+};
+test('fragvincent.sotec.app leitet jede alte Adresse dauerhaft auf ihr Gegenstück', async () => {
+  for (const [alt, neu] of Object.entries(ALT)) {
+    for (const sprache of [DE, EN, '']) {
+      const r = await hole(`https://fragvincent.sotec.app${alt}`, { sprache });
+      assert.equal(r.status, 301, alt);
+      assert.equal(r.headers.location, `https://askvincent.app${neu}`, alt);
+      sicher(r);
+    }
+  }
+});
+
+test('Jedes Ziel einer alten deutschen Adresse antwortet mit 200', async () => {
+  for (const [alt, neu] of Object.entries(ALT)) {
+    if (alt === '/irgendwas' || neu.includes('lang=')) continue;
+    const r = await hole(`https://askvincent.app${neu}`, { sprache: EN });
+    assert.equal(r.status, 200, `${alt} -> ${neu}`);
+  }
+});
+
+test('/mcp antwortet auf allen Adressen direkt, ohne Weiterleitung', async () => {
+  for (const host of ['fragvincent.sotec.app', 'askvincent.sotec.app', 'askvincent.app']) {
+    const r = await hole(`https://${host}/mcp`);
+    assert.ok(r.status < 300 || r.status >= 400, `${host}: ${r.status}`);
+    assert.equal(r.headers.location, undefined, host);
+  }
+});
+
+test('SKILL.md bleibt auf der alten deutschen Adresse direkt lesbar', async () => {
+  for (const host of ['fragvincent.sotec.app', 'askvincent.app']) {
+    const r = await hole(`https://${host}/askvincent/SKILL.md`);
+    assert.equal(r.status, 200, host);
+    assert.match(r.headers['content-type'], /text\/markdown/);
+    assert.match(r.body, /^---/);
+  }
 });
 
 for (const host of ['www.askvincent.app', 'askvincent.sotec.app']) {
   test(`${host} leitet dauerhaft auf askvincent.app, mit Pfad und Abfrage`, async () => {
-    for (const pfad of ['/', '/rules', '/rules?x=1&y=2', '/?lang=de', '/sitemap.xml']) {
+    for (const pfad of ['/', '/rules', '/rules?x=1&y=2', '/?lang=de', '/sitemap.xml', '/de', '/de/regeln']) {
       const r = await hole(`https://${host}${pfad}`, { sprache: DE });
       assert.equal(r.status, 301, `${host}${pfad}`);
       assert.equal(r.headers.location, `https://askvincent.app${pfad}`);
@@ -116,109 +201,128 @@ for (const host of ['www.askvincent.app', 'askvincent.sotec.app']) {
   });
 }
 
-test('askvincent.sotec.app/mcp antwortet weiter direkt, ohne Weiterleitung', async () => {
-  const r = await hole('https://askvincent.sotec.app/mcp');
-  assert.notEqual(r.status, 301);
-  assert.equal(r.headers.location, undefined);
+test('Alte Pfade auf askvincent.app leiten dauerhaft um, ohne Host in der Adresse', async () => {
+  const wege = { '/regeln': '/de/regeln', '/fuer-teams?x=1': '/de/fuer-teams?x=1', '/danke': '/de/danke', '/en': '/', '/en/limits': '/limits', '/de/': '/de' };
+  for (const [alt, neu] of Object.entries(wege)) {
+    const r = await hole(`https://askvincent.app${alt}`, { sprache: EN });
+    assert.equal(r.status, 301, alt);
+    assert.equal(r.headers.location, neu, alt);
+    sicher(r);
+  }
 });
 
-test('Seiten auf der falschen Domain leiten auf askvincent.app oder fragvincent', async () => {
-  const a = await hole('https://fragvincent.sotec.app/rules');
-  assert.equal(a.status, 301);
-  assert.equal(a.headers.location, 'https://askvincent.app/rules');
-  const b = await hole('https://fragvincent.sotec.app/en/limits');
-  assert.equal(b.headers.location, 'https://askvincent.app/limits');
-  const c = await hole('https://askvincent.app/regeln');
-  assert.equal(c.status, 301);
-  assert.equal(c.headers.location, 'https://fragvincent.sotec.app/regeln');
+test('Unbekannte Adresse: 404 mit der Startseite der Sprache', async () => {
+  const en = await hole('https://askvincent.app/gibt-es-nicht');
+  assert.equal(en.status, 404);
+  assert.match(en.body, /<html lang="en"/);
+  const de = await hole('https://askvincent.app/de/gibt-es-nicht');
+  assert.equal(de.status, 404);
+  assert.match(de.body, /<html lang="de"/);
 });
 
-test('Sitemap und robots nennen askvincent.app', async () => {
+test('Eine Sitemap und eine robots.txt für beide Sprachen', async () => {
   const s = await hole('https://askvincent.app/sitemap.xml');
   assert.equal(s.status, 200);
   assert.match(s.body, /<loc>https:\/\/askvincent\.app\/<\/loc>/);
-  assert.doesNotMatch(s.body, /askvincent\.sotec\.app/);
+  assert.match(s.body, /<loc>https:\/\/askvincent\.app\/de<\/loc>/);
+  assert.match(s.body, /<loc>https:\/\/askvincent\.app\/de\/regeln<\/loc>/);
+  assert.match(s.body, /hreflang="de" href="https:\/\/askvincent\.app\/de\/fuer-teams"/);
+  assert.doesNotMatch(s.body, /sotec\.app/);
   const r = await hole('https://askvincent.app/robots.txt');
+  assert.equal(r.status, 200);
   assert.match(r.body, /Sitemap: https:\/\/askvincent\.app\/sitemap\.xml/);
-  const d = await hole('https://fragvincent.sotec.app/sitemap.xml');
-  assert.match(d.body, /hreflang="en" href="https:\/\/askvincent\.app\/rules"/);
-  assert.doesNotMatch(d.body, /askvincent\.sotec\.app/);
 });
 
-test('Sprachlinks zeigen auf askvincent.app', async () => {
-  const de = await hole('https://fragvincent.sotec.app/', { sprache: DE });
-  assert.match(de.body, /href="https:\/\/askvincent\.app\/\?lang=en"/);
+test('Jede Adresse der Sitemap antwortet mit 200 und nennt sich selbst als canonical', async () => {
+  const s = await hole('https://askvincent.app/sitemap.xml');
+  const adressen = [...s.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(adressen.length >= 15, `${adressen.length} Adressen`);
+  for (const a of adressen) {
+    const r = await hole(a, { sprache: EN });
+    assert.equal(r.status, 200, a);
+    assert.ok(r.body.includes(`<link rel="canonical" href="${a}">`), a);
+  }
+});
+
+test('Sprachlinks bleiben auf der Domain', async () => {
+  const de = await hole('https://askvincent.app/de', { sprache: DE });
+  assert.match(de.body, /href="\/\?lang=en"/);
   const en = await hole('https://askvincent.app/', { sprache: EN });
-  assert.match(en.body, /href="https:\/\/askvincent\.app\/\?lang=de"/);
+  assert.match(en.body, /href="\/\?lang=de"/);
 });
 
-test('Sprachlink auf askvincent.app setzt das Cookie für den eigenen Host, mit Sicherheitsheadern', async () => {
+test('Sprachlink setzt das Cookie für den eigenen Host, mit Sicherheitsheadern', async () => {
   const en = await hole('https://askvincent.app/?lang=en');
   assert.equal(en.status, 302);
-  assert.equal(en.headers.location, 'https://askvincent.app/');
+  assert.equal(en.headers.location, '/');
   assert.equal(en.headers['set-cookie'][0], 'vincent_lang=en; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
   sicher(en);
   const de = await hole('https://askvincent.app/?lang=de');
   assert.equal(de.status, 302);
-  assert.equal(de.headers.location, 'https://fragvincent.sotec.app/');
+  assert.equal(de.headers.location, '/de');
   assert.equal(de.headers['set-cookie'][0], 'vincent_lang=de; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
   sicher(de);
 });
 
-test('fragvincent setzt kein Cookie und schickt ?lang=en zu askvincent.app', async () => {
-  const en = await hole('https://fragvincent.sotec.app/?lang=en');
-  assert.equal(en.status, 302);
-  assert.equal(en.headers.location, 'https://askvincent.app/?lang=en');
-  assert.equal(en.headers['set-cookie'], undefined);
-  sicher(en);
-  const de = await hole('https://fragvincent.sotec.app/?lang=de');
-  assert.equal(de.headers['set-cookie'], undefined);
-});
-
-test('Deutscher Browser: askvincent.app schickt zu fragvincent, Wahl Englisch hält, zurück auf Deutsch hält auch', async () => {
+test('Deutscher Browser: / schickt nach /de, Wahl Englisch hält, zurück auf Deutsch hält auch', async () => {
   const besuche = browser(DE);
   let r = await besuche('https://askvincent.app/');
-  assert.equal(r.url, 'https://fragvincent.sotec.app/');
+  assert.equal(r.url, 'https://askvincent.app/de');
   assert.equal(r.status, 200);
+  assert.match(r.body, /<html lang="de"/);
   r = await besuche('https://askvincent.app/?lang=en');
   assert.equal(r.url, 'https://askvincent.app/');
   assert.match(r.body, /<html lang="en"/);
   r = await besuche('https://askvincent.app/');
   assert.equal(r.url, 'https://askvincent.app/', 'Wahl Englisch gilt beim nächsten Besuch');
   r = await besuche('https://askvincent.app/?lang=de');
-  assert.equal(r.url, 'https://fragvincent.sotec.app/');
-  assert.match(r.body, /<html lang="de"/);
+  assert.equal(r.url, 'https://askvincent.app/de');
   r = await besuche('https://askvincent.app/');
-  assert.equal(r.url, 'https://fragvincent.sotec.app/', 'Wahl Deutsch gilt beim nächsten Besuch');
-  r = await besuche('https://fragvincent.sotec.app/?lang=en');
-  assert.equal(r.url, 'https://askvincent.app/');
-  assert.ok(r.wege.length <= 3, r.wege.join(' -> '));
+  assert.equal(r.url, 'https://askvincent.app/de', 'Wahl Deutsch gilt beim nächsten Besuch');
+  assert.ok(r.wege.length <= 2, r.wege.join(' -> '));
 });
 
-test('Englischer Browser auf fragvincent: bleibt Deutsch, Wahl in beide Richtungen ohne Schleife', async () => {
+test('Englischer Browser: /de bleibt Deutsch, Wahl in beide Richtungen ohne Schleife', async () => {
   const besuche = browser(EN);
-  let r = await besuche('https://fragvincent.sotec.app/');
-  assert.equal(r.url, 'https://fragvincent.sotec.app/');
+  let r = await besuche('https://askvincent.app/de');
+  assert.equal(r.url, 'https://askvincent.app/de');
   assert.equal(r.wege.length, 1);
-  r = await besuche('https://askvincent.app/?lang=en');
+  r = await besuche('https://askvincent.app/');
   assert.equal(r.url, 'https://askvincent.app/');
   r = await besuche('https://askvincent.app/?lang=de');
-  assert.equal(r.url, 'https://fragvincent.sotec.app/');
+  assert.equal(r.url, 'https://askvincent.app/de');
   r = await besuche('https://askvincent.app/');
-  assert.equal(r.url, 'https://fragvincent.sotec.app/', 'Wahl Deutsch gilt auch für den englischen Browser');
-  r = await besuche('https://fragvincent.sotec.app/');
-  assert.equal(r.wege.length, 1);
+  assert.equal(r.url, 'https://askvincent.app/de', 'Wahl Deutsch gilt auch für den englischen Browser');
+  r = await besuche('https://askvincent.app/?lang=en');
+  assert.equal(r.url, 'https://askvincent.app/');
 });
 
-test('Altes Cookie für sotec.app auf fragvincent führt zu keiner Weiterleitung', async () => {
-  const r = await hole('https://fragvincent.sotec.app/', { sprache: EN, cookie: 'vincent_lang=en' });
+test('Deutscher Browser von der alten Adresse: höchstens zwei Schritte bis zur Seite', async () => {
+  const besuche = browser(DE);
+  const r = await besuche('https://fragvincent.sotec.app/regeln');
+  assert.equal(r.url, 'https://askvincent.app/de/regeln');
   assert.equal(r.status, 200);
+  assert.equal(r.wege.length, 2, r.wege.join(' -> '));
 });
 
-test('Andere Hosts (Vorschau) zeigen den Build ohne Weiterleitung', async () => {
-  const r = await hole('http://localhost/', { sprache: DE });
-  assert.equal(r.status, 200);
-  const q = await hole('http://localhost/?lang=en', { sprache: DE });
-  assert.equal(q.status, 200);
-  assert.equal(q.headers['set-cookie'], undefined);
+test('Die Startseite sagt Caches, dass sie von Sprache und Cookie abhängt', async () => {
+  const r = await hole('https://askvincent.app/', { sprache: DE });
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.location, '/de');
+  assert.equal(r.headers['cache-control'], 'no-store');
+  assert.match(r.headers.vary, /Accept-Language/);
+  const mit = await hole('https://askvincent.app/?url=https%3A%2F%2Fexample.com', { sprache: DE });
+  assert.equal(mit.headers.location, '/de?url=https%3A%2F%2Fexample.com');
+});
+
+test('Andere Hosts (Vorschau, eigene Infrastruktur) verhalten sich wie askvincent.app', async () => {
+  const en = await hole('http://localhost/', { sprache: EN });
+  assert.equal(en.status, 200);
+  assert.match(en.body, /<html lang="en"/);
+  const de = await hole('http://localhost/de', { sprache: EN });
+  assert.equal(de.status, 200);
+  assert.match(de.body, /<html lang="de"/);
+  const um = await hole('http://vincent.intern.example/', { sprache: DE });
+  assert.equal(um.status, 302);
+  assert.equal(um.headers.location, '/de', 'ohne Host, damit es hinter jedem Proxy stimmt');
 });

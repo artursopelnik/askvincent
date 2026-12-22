@@ -2,7 +2,7 @@
   "mcpServers": {
     "askvincent": {
       "type": "http",
-      "url": "https://fragvincent.sotec.app/mcp"
+      "url": "https://askvincent.app/mcp"
     }
   }
 }

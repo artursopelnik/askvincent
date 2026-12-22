@@ -37,6 +37,8 @@ Weitere Prüfungen:
 
 ## Domains und Sprachwahl (nginx)
 
+**Note Umzug auf eine Domain (22.12.2026):** Deutsch liegt jetzt unter `askvincent.app/de`, `fragvincent.sotec.app` leitet dauerhaft um. `npm run test:nginx` (23 Tests) prüft jede alte deutsche Adresse gegen ihr Gegenstück, `/mcp` und `SKILL.md` auf der alten Adresse ohne Weiterleitung, die Sprachwahl in beide Richtungen, jede Adresse der Sitemap mit 200 und eigenem canonical. Die Note T261 darunter beschreibt den Stand davor mit zwei Domains.
+
 **Note T261 (22.12.2026):** Englisch zieht auf askvincent.app. `npm run test:nginx` startet nginx 1.30 in Docker mit `nginx.conf` und dem Build und prüft per Host-Kopfzeile: askvincent.app Englisch mit 200, www.askvincent.app und askvincent.sotec.app mit 301 auf askvincent.app (Pfad und Abfrage bleiben, `/mcp` der alten Adresse ohne Weiterleitung), Sicherheitsheader und HSTS auch auf allen Weiterleitungen, Sitemap und robots, Sprachwahl in beide Richtungen mit deutschem und englischem Browser ohne Schleife. 16 von 16 grün.
 
 ## Nicht getestet

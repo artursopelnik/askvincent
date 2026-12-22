@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://fragvincent.sotec.app/sitemap.xml

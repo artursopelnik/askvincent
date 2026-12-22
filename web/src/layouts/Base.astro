@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { DOMAINS, SPRACHEN, adresse, seiteVon, type Sprache } from '../i18n/texte';
+import { DOMAIN, SPRACHEN, adresse, seiteVon, type Sprache } from '../i18n/texte';
 import gloock from '@fontsource/gloock/files/gloock-latin-400-normal.woff2?url';
 import sans400 from '@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2?url';
 import sans600 from '@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2?url';
@@ -16,10 +16,10 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, lang = 'de', noindex = false } = Astro.props;
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
-// Jede Sprache hat ihre Domain. Dieselbe Seite in der anderen Sprache bekommt Suchmaschinen per hreflang.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1');
+// Eine Domain, Deutsch unter /de. Dieselbe Seite in der anderen Sprache bekommt Suchmaschinen per hreflang.
 const seite = seiteVon(path);
-const canonical = seite ? adresse(seite.seite, seite.lang) : `${DOMAINS[lang]}${path}`;
+const canonical = seite ? adresse(seite.seite, seite.lang) : `${DOMAIN}${path}`;
 const alternativen = seite ? SPRACHEN.map((s) => ({ s, href: adresse(seite.seite, s) })) : [];
 ---
 <!doctype html>
@@ -43,7 +43,7 @@ const alternativen = seite ? SPRACHEN.map((s) => ({ s, href: adresse(seite.seite
     <meta property="og:title" content={title}>
     <meta property="og:description" content={description}>
     <meta property="og:url" content={canonical}>
-    <meta property="og:image" content={`${DOMAINS[lang]}/og-${lang}.jpg`}>
+    <meta property="og:image" content={`${DOMAIN}/og-${lang}.jpg`}>
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content={lang === 'en' ? 'AskVincent: Does this sound like you, or like everyone else?' : 'Frag Vincent: Klingt das nach dir oder nach allen anderen?'}>

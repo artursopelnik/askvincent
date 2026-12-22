@@ -1,7 +1,7 @@
 ---
-import SubPage from '../../components/SubPage.astro';
-import liste from '../../data/unterstuetzer.json';
-import { STRIPE } from '../../i18n/texte';
+import SubPage from '../components/SubPage.astro';
+import liste from '../data/unterstuetzer.json';
+import { STRIPE } from '../i18n/texte';
 // Names only with consent: they come from the optional field in Stripe Checkout.
 const namen: { name: string; link?: string }[] = liste;
 // "These people" only appears once there are names to show.

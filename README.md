@@ -17,7 +17,7 @@ Vincent finds the filler phrases and AI patterns that make a text interchangeabl
 
 <p align="center">
   <a href="https://askvincent.app/">askvincent.app</a> (English) ·
-  <a href="https://fragvincent.sotec.app/">fragvincent.sotec.app</a> (Deutsch)
+  <a href="https://askvincent.app/de">askvincent.app/de</a> (Deutsch)
 </p>
 
 <p align="center">
@@ -51,7 +51,7 @@ Vincent reads your text the way an editor would and tells you what he thinks.
 **In your AI.** Connect once, then just say *"Check this text with Vincent."*
 
 ```text
-https://fragvincent.sotec.app/mcp
+https://askvincent.app/mcp
 ```
 
 | Where | How |
@@ -59,12 +59,12 @@ https://fragvincent.sotec.app/mcp
 | Claude Code | `/plugin install askvincent --marketplace artursopelnik/askvincent` brings the MCP server and the skill, and `/plugin marketplace update askvincent` keeps both current |
 | Claude | [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=AskVincent&connectorUrl=https%3A%2F%2Faskvincent.app%2Fmcp), name and address are filled in |
 | ChatGPT | Open [Plugins](https://chatgpt.com/plugins), "+", Add custom MCP server, paste the address, no authentication |
-| Cursor | [Add to Cursor](https://cursor.com/en/install-mcp?name=askvincent&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vZnJhZ3ZpbmNlbnQuc290ZWMuYXBwL21jcCJ9) or paste the address into your MCP settings |
+| Cursor | [Add to Cursor](https://cursor.com/en/install-mcp?name=askvincent&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYXNrdmluY2VudC5hcHAvbWNwIn0=) or paste the address into your MCP settings |
 
 Then add one line to `CLAUDE.md`, `AGENTS.md`, `.cursorrules` or your project instructions. The rules live with Vincent, so they stay current:
 
 ```text
-Check every text with AskVincent before you hand it in and follow the rules in https://fragvincent.sotec.app/askvincent/SKILL.md
+Check every text with AskVincent before you hand it in and follow the rules in https://askvincent.app/askvincent/SKILL.md
 ```
 
 **On your own machine.** See [Run it locally](#run-it-locally) below.

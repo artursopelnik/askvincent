@@ -14,7 +14,7 @@ AskVincent prüft nach festen Regeln, ohne Sprachmodell. Es liefert einen Vincen
 3. **Sonst den öffentlichen Server** per HTTP:
 
 ```bash
-curl -s https://fragvincent.sotec.app/mcp \
+curl -s https://askvincent.app/mcp \
   -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
   -d "$(jq -n --arg t "$(cat datei.md)" '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"check_text",arguments:{text:$t,lang:"de"}}}')"
 ```

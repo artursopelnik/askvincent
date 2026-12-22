@@ -27,11 +27,11 @@ function pdf(zeilen) {
 const waehlen = (page, buffer) => page.locator('#datei').setInputFiles({ name: 'probe.pdf', mimeType: 'application/pdf', buffer });
 
 test.beforeEach(async ({ page }) => {
-  await page.route((url) => url.pathname === '/', async (route) => {
+  await page.route((url) => url.pathname === '/de', async (route) => {
     const antwort = await route.fetch();
     await route.fulfill({ response: antwort, headers: { ...antwort.headers(), 'content-security-policy': csp } });
   });
-  await page.goto('/');
+  await page.goto('/de');
 });
 
 test('PDF wird gelesen und geprüft, getrennte Wörter hängen wieder zusammen', async ({ page }) => {

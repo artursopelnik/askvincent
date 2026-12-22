@@ -5,34 +5,33 @@ import regelnEn from '../lib/rules-en.json';
 export const SPRACHEN = ['de', 'en'] as const;
 export type Sprache = (typeof SPRACHEN)[number];
 
-/** Jede Sprache hat ihre Domain und ihren Namen: Frag Vincent auf Deutsch, AskVincent international. */
+/** Eine Domain für beide Sprachen: Englisch an der Wurzel, Deutsch unter /de. Jede Sprache hat ihren Namen. */
 // Zahlungslink für Unterstützer (Stripe). Vor dem Start gegen den Live-Link tauschen.
 export const GITHUB = 'https://github.com/artursopelnik/askvincent';
 export const STRIPE = 'https://buy.stripe.com/28E14o8L2fSVfT672C7ss00';
-export const DOMAINS = { de: 'https://fragvincent.sotec.app', en: 'https://askvincent.app' } as const;
+export const DOMAIN = 'https://askvincent.app';
 export const MARKE = { de: { vorn: 'Frag', name: 'Frag Vincent' }, en: { vorn: 'Ask', name: 'AskVincent' } } as const;
 
-/** Pfade, wie sie auf der Domain der Sprache erscheinen. Die englischen Dateien liegen im Build unter /en. */
+/** Pfade, wie sie im Build und auf der Domain stehen: Englisch an der Wurzel, Deutsch unter /de. */
 export const PFADE = {
-  start: { de: '/', en: '/' },
-  regeln: { de: '/regeln', en: '/rules' },
-  impressum: { de: '/impressum', en: '/imprint' },
-  datenschutz: { de: '/datenschutz', en: '/privacy' },
-  warum: { de: '/warum-vincent', en: '/why-vincent' },
-  grenzen: { de: '/grenzen', en: '/limits' },
-  unterstuetzer: { de: '/unterstuetzer', en: '/supporters' },
-  buchhandel: { de: '/fuer-buchhandel', en: '/for-booksellers' },
-  teams: { de: '/fuer-teams', en: '/for-teams' },
+  start: { de: '/de', en: '/' },
+  regeln: { de: '/de/regeln', en: '/rules' },
+  impressum: { de: '/de/impressum', en: '/imprint' },
+  datenschutz: { de: '/de/datenschutz', en: '/privacy' },
+  warum: { de: '/de/warum-vincent', en: '/why-vincent' },
+  grenzen: { de: '/de/grenzen', en: '/limits' },
+  unterstuetzer: { de: '/de/unterstuetzer', en: '/supporters' },
+  buchhandel: { de: '/de/fuer-buchhandel', en: '/for-booksellers' },
+  teams: { de: '/de/fuer-teams', en: '/for-teams' },
 } as const;
 export type Seite = keyof typeof PFADE;
 
-/** Vollständige Adresse einer Seite, für Links in die andere Sprache, canonical und hreflang. */
-export const adresse = (seite: Seite, lang: Sprache) => `${DOMAINS[lang]}${PFADE[seite][lang] === '/' ? '/' : PFADE[seite][lang]}`;
+/** Vollständige Adresse einer Seite, für canonical und hreflang. */
+export const adresse = (seite: Seite, lang: Sprache) => `${DOMAIN}${PFADE[seite][lang]}`;
 
-/** Aus dem Pfad im Build (/en/rules) wird der Pfad auf der Domain (/rules). */
-export function seiteVon(buildPfad: string): { seite: Seite; lang: Sprache } | null {
-  const lang: Sprache = /^\/en(\/|$)/.test(buildPfad) ? 'en' : 'de';
-  const pfad = lang === 'en' ? buildPfad.replace(/^\/en/, '') || '/' : buildPfad;
+/** Welche Seite in welcher Sprache hinter einem Pfad steht, für hreflang. */
+export function seiteVon(pfad: string): { seite: Seite; lang: Sprache } | null {
+  const lang: Sprache = /^\/de(\/|$)/.test(pfad) ? 'de' : 'en';
   const seite = (Object.keys(PFADE) as Seite[]).find((s) => PFADE[s][lang] === pfad);
   return seite ? { seite, lang } : null;
 }
@@ -94,13 +93,13 @@ const basis = {
     imText: 'Im Text zeigen',
     einsatzTitel: 'Für welche Texte?',
     einsatz: [
-      ['Klappentexte und Produkttexte', 'Damit ein Buch oder Produkt nicht klingt wie alle anderen. Prüfbar auch direkt über die Adresse der Seite.', '/produkttexte-pruefen'],
-      ['Buchhandel und Verlage', 'Jeden Klappentext beim Einstellen prüfen und Lesern zeigen: Vincent sagt „Einzigartig“.', '/fuer-buchhandel'],
-      ['Teams und Unternehmen', 'Vincent auf eurer eigenen Infrastruktur, mit euren Hausregeln. Wir richten ein und pflegen.', '/fuer-teams'],
+      ['Klappentexte und Produkttexte', 'Damit ein Buch oder Produkt nicht klingt wie alle anderen. Prüfbar auch direkt über die Adresse der Seite.', '/de/produkttexte-pruefen'],
+      ['Buchhandel und Verlage', 'Jeden Klappentext beim Einstellen prüfen und Lesern zeigen: Vincent sagt „Einzigartig“.', PFADE.buchhandel.de],
+      ['Teams und Unternehmen', 'Vincent auf eurer eigenen Infrastruktur, mit euren Hausregeln. Wir richten ein und pflegen.', PFADE.teams.de],
       ['Websites und Landingpages', 'Adresse eingeben: Vincent prüft Haupttext und Beschreibung der Seite und zeigt, wo sie nach Vorlage klingt.'],
-      ['Bewerbungen und Anschreiben', 'Personaler erkennen Schablonen schnell. Vincent zeigt, welche Sätze nach Vorlage klingen.', '/bewerbung-schreiben-ohne-floskeln'],
+      ['Bewerbungen und Anschreiben', 'Personaler erkennen Schablonen schnell. Vincent zeigt, welche Sätze nach Vorlage klingen.', '/de/bewerbung-schreiben-ohne-floskeln'],
       ['LinkedIn-Beiträge und Blogartikel', 'Ohne „In der heutigen schnelllebigen Welt“ und ohne Dreierreihen in jedem Absatz.'],
-      ['E-Mails und Newsletter', 'Persönlicher klingen, auch wenn eine KI beim ersten Entwurf geholfen hat.', '/newsletter-texte-pruefen'],
+      ['E-Mails und Newsletter', 'Persönlicher klingen, auch wenn eine KI beim ersten Entwurf geholfen hat.', '/de/newsletter-texte-pruefen'],
     ],
     lesezeichenTitel: 'Seiten hinter Login oder im Intranet',
     lesezeichenText: 'Zieh diesen Knopf in deine Lesezeichenleiste. Auf jeder Seite, die du gerade siehst, nimmt er den Text (oder deine Markierung) und öffnet Vincent damit. Der Text geht nicht über unseren Server, Zugangsdaten braucht es keine.',
@@ -156,17 +155,17 @@ const basis = {
     entwicklerText: 'Zwei Schritte, dann prüft deine KI jeden Text selbst bei Vincent: prüfen, umschreiben, wieder prüfen. Die Website brauchst du danach nicht mehr. Texte werden nicht gespeichert.',
     verbindenSchritt1: 'Vincent verbinden',
     verbindenSchritt1Text: 'Eine Adresse für jede KI mit MCP.',
-    verbindenAdresse: 'https://fragvincent.sotec.app/mcp',
+    verbindenAdresse: 'https://askvincent.app/mcp',
     verbindenApps: [
-      { app: 'Claude', text: 'Name und Adresse sind schon ausgefüllt, du bestätigst nur noch.', link: 'https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Frag%20Vincent&connectorUrl=https%3A%2F%2Ffragvincent.sotec.app%2Fmcp', linkText: 'Mit Claude verbinden' },
-      { app: 'Claude Code', text: 'Im Terminal ausführen:', code: 'claude mcp add --transport http askvincent https://fragvincent.sotec.app/mcp' },
+      { app: 'Claude', text: 'Name und Adresse sind schon ausgefüllt, du bestätigst nur noch.', link: 'https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Frag%20Vincent&connectorUrl=https%3A%2F%2Faskvincent.app%2Fmcp', linkText: 'Mit Claude verbinden' },
+      { app: 'Claude Code', text: 'Im Terminal ausführen:', code: 'claude mcp add --transport http askvincent https://askvincent.app/mcp' },
       { app: 'ChatGPT', text: 'Der Knopf kopiert die Adresse und öffnet ChatGPT. Dort „+“ und „Add custom MCP server“ wählen, Adresse einfügen, bei der Anmeldung „No authentication“ wählen. Nicht jedes Konto zeigt diese Option.', link: 'https://chatgpt.com/plugins', linkText: 'Mit ChatGPT verbinden', kopiert: true },
-      { app: 'Cursor', text: 'Mit einem Klick hinzufügen.', link: 'cursor://anysphere.cursor-deeplink/mcp/install?name=askvincent&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vZnJhZ3ZpbmNlbnQuc290ZWMuYXBwL21jcCJ9', linkText: 'In Cursor hinzufügen' },
-      { app: 'VS Code', text: 'Mit einem Klick hinzufügen.', link: 'vscode:mcp/install?%7B%22name%22%3A%22askvincent%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Ffragvincent.sotec.app%2Fmcp%22%7D', linkText: 'In VS Code hinzufügen' },
+      { app: 'Cursor', text: 'Mit einem Klick hinzufügen.', link: 'cursor://anysphere.cursor-deeplink/mcp/install?name=askvincent&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYXNrdmluY2VudC5hcHAvbWNwIn0=', linkText: 'In Cursor hinzufügen' },
+      { app: 'VS Code', text: 'Mit einem Klick hinzufügen.', link: 'vscode:mcp/install?%7B%22name%22%3A%22askvincent%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Faskvincent.app%2Fmcp%22%7D', linkText: 'In VS Code hinzufügen' },
     ],
     verbindenSchritt2: 'Eine Zeile in deine Anweisungen',
     verbindenSchritt2Text: 'In CLAUDE.md, AGENTS.md, .cursorrules, die Anweisungen deines Claude-Projekts oder bei ChatGPT unter Personalisierung. Die Regeln liegen bei Vincent und bleiben so immer aktuell.',
-    verbindenRegel: 'Prüfe jeden Text vor der Abgabe mit Frag Vincent und folge dabei den Regeln in https://fragvincent.sotec.app/askvincent/SKILL.md',
+    verbindenRegel: 'Prüfe jeden Text vor der Abgabe mit Frag Vincent und folge dabei den Regeln in https://askvincent.app/askvincent/SKILL.md',
     verbindenDanach: 'Danach reicht: „Prüf den Text mit Vincent.“',
     skillAnsehen: 'Skill ansehen',
     datenTitel: 'Deine Texte bleiben deine',
@@ -249,8 +248,8 @@ const basis = {
     einsatzTitel: 'Which texts?',
     einsatz: [
       ['Blurbs and product copy', 'So a book or product does not sound like all the others. You can also check the page by its address.'],
-      ['Bookstores and publishers', 'Check every blurb on upload and show readers: Vincent says “Unique”.', '/for-booksellers'],
-      ['Teams and companies', 'Vincent on your own infrastructure, with your house rules. We set it up and keep it current.', '/for-teams'],
+      ['Bookstores and publishers', 'Check every blurb on upload and show readers: Vincent says “Unique”.', PFADE.buchhandel.en],
+      ['Teams and companies', 'Vincent on your own infrastructure, with your house rules. We set it up and keep it current.', PFADE.teams.en],
       ['Websites and landing pages', 'Enter an address: Vincent checks the main text and description of the page and shows where it sounds like a template.'],
       ['Applications and cover letters', 'Recruiters spot templates fast. Vincent shows which sentences sound copied.'],
       ['LinkedIn posts and blog articles', 'Without \u201cIn today\u2019s fast-paced world\u201d and without a rule of three in every paragraph.'],
@@ -526,7 +525,7 @@ function texte(lang: Sprache) {
   const andere: Sprache = lang === 'de' ? 'en' : 'de';
   return {
     ...basis[lang],
-    skript: { ...skript[lang], lang, domain: DOMAINS[lang], vorn: MARKE[lang].vorn },
+    skript: { ...skript[lang], lang, domain: DOMAIN, vorn: MARKE[lang].vorn },
     pfadStart: PFADE.start[lang],
     pfadRegeln: PFADE.regeln[lang],
     pfadImpressum: PFADE.impressum[lang],
@@ -538,10 +537,9 @@ function texte(lang: Sprache) {
     marke: MARKE[lang],
     regelAnzahl: (lang === 'de' ? regelnDe : regelnEn).length,
     // Läuft auf der fremden Seite im Browser: Markierung oder Haupttext, ab in den Hash (geht nicht an den Server)
-    lesezeichen: `javascript:(()=>{const t=(getSelection().toString()||(document.querySelector('main,article')||document.body).innerText).trim().slice(0,20000);open('${DOMAINS[lang]}/#text='+encodeURIComponent(t),'_blank')})()`,
-    // Immer über askvincent.app: Nur dort wertet der Server die Sprache aus und merkt sich die Wahl
-    // im eigenen Cookie, sonst schickt ihn die Browsersprache zurück. ?lang=de leitet weiter zu fragvincent.
-    andereSpracheLink: `${DOMAINS.en}/?lang=${andere}`,
+    lesezeichen: `javascript:(()=>{const t=(getSelection().toString()||(document.querySelector('main,article')||document.body).innerText).trim().slice(0,20000);open('${DOMAIN}${PFADE.start[lang]}#text='+encodeURIComponent(t),'_blank')})()`,
+    // Die Startseite merkt sich die Wahl im Cookie und schickt zur Sprache: ?lang=de nach /de, ?lang=en nach /.
+    andereSpracheLink: `/?lang=${andere}`,
   };
 }
 

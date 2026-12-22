@@ -6,7 +6,7 @@ const csp = readFileSync(new URL('../security-headers.inc', import.meta.url), 'u
 const fehler = [];
 
 const SEITEN = {
-  '/': {
+  '/de': {
     urteil: 'Viele Floskeln', marke: 'zählt', hinweis: 'Der schwächste Teil zählt.',
     daten: {
       url: 'https://www.beispiel.de/', titel: 'Lena kehrt heim: Ein Roman von der Küste | Beispielverlag', sprache: 'de',
@@ -17,7 +17,7 @@ const SEITEN = {
       ],
     },
   },
-  '/en': {
+  '/': {
     urteil: 'Lots of filler', marke: 'counts', hinweis: 'The weakest part counts.',
     daten: {
       url: 'https://www.example.com/', titel: 'Lena Comes Home: A Novel from the Coast', sprache: 'en',
@@ -93,8 +93,8 @@ for (const [pfad, s] of Object.entries(SEITEN)) {
 }
 
 test('Text-Prüfung nach einer Website: keine Karten, kein Hinweis auf Teile', async ({ page }) => {
-  await page.route('**/api/seite?*', (route) => route.fulfill({ json: SEITEN['/'].daten }));
-  await page.goto('/');
+  await page.route('**/api/seite?*', (route) => route.fulfill({ json: SEITEN['/de'].daten }));
+  await page.goto('/de');
   await page.locator('#tab-url').click();
   await page.locator('#url').fill('https://www.beispiel.de/');
   await page.locator('#form-url button').click();

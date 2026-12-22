@@ -21,11 +21,11 @@ const INFO = {
     name: 'askvincent',
     title: 'Frag Vincent',
     version: '1.0.1',
-    websiteUrl: 'https://fragvincent.sotec.app/',
+    websiteUrl: 'https://askvincent.app/',
     icons: [
-      { src: 'https://fragvincent.sotec.app/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] },
-      { src: 'https://fragvincent.sotec.app/icon-192.png', mimeType: 'image/png', sizes: ['192x192'] },
-      { src: 'https://fragvincent.sotec.app/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] },
+      { src: 'https://askvincent.app/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] },
+      { src: 'https://askvincent.app/icon-192.png', mimeType: 'image/png', sizes: ['192x192'] },
+      { src: 'https://askvincent.app/icon-512.png', mimeType: 'image/png', sizes: ['512x512'] },
     ],
 };
 const ANWEISUNG = 'AskVincent prüft Texte auf Floskeln und KI-Muster, ohne Sprachmodell. Ablauf: check_text, dann die Fundstellen selbst umschreiben, dann erneut check_text. Höchstens drei Runden, Fakten nie ändern. Texte werden nicht gespeichert. Der Skill askvincent beschreibt den Ablauf genauer.';
@@ -34,7 +34,7 @@ const SKILLS = await loadSkills(new URL('./kern/skills', import.meta.url).pathna
 function werkzeuge(server, darfSeite) {
   werkzeugeAnmelden(server, {
     checkWithRules, rewriteWithRules, erkenneSprache, regeln: (l) => REGELN[l] ?? REGELN.de, seiteLaden, darfSeite,
-    quelle: 'fragvincent.sotec.app/mcp',
+    quelle: 'askvincent.app/mcp',
   });
   return server;
 }
