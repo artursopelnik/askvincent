@@ -21,6 +21,8 @@ const COLORS = { 'Viele Floskeln': '#B23A26', 'Ein paar Floskeln': '#1F3A6B', Ei
 const check = (text) => checkWithRules(text, rules, { lang: sprache });
 // Beim geladenen Beispiel gibt es vorbereitete Umschreibungen je Stelle, bis jemand selbst etwas tippt.
 let beispielModus = false;
+// Ausgangspunkt, wenn beim Beispiel Stelle für Stelle umgeschrieben wird: Text, Score und alle Fassungen seither.
+let basis = null;
 let geprueft = '';
 const KI_TEXT = $('komplett-text').textContent;
 const setzeSprache = (s) => { sprache = REGELN[s] ? s : LANG; rules = REGELN[sprache]; };
@@ -490,11 +492,16 @@ function stelleUmschreiben(regel, herkunft, quelle) {
     if (b.trim()) magie.push({ index: i, length: b.length });
   }
   if (neu === aktuell) return;
-  const scoreVorher = letzterScore;
+  // Verglichen wird mit dem Text, bei dem das Antippen begann, nicht mit dem Schritt davor.
+  // Sonst steht nach der letzten Stelle groß der vorletzte Score da, und es sieht aus, als ginge es nicht bis 100.
+  if (!basis || !basis.kette.has(aktuell)) basis = { text: aktuell, score: letzterScore, kette: new Set([aktuell]) };
+  basis.kette.add(neu);
   const alt = aktuell;
   $('eingabe').value = neu;
   textPruefen(neu, { fokus: false, magie });
-  vergleiche(alt, scoreVorher, T.stelleDemo);
+  vergleiche(basis.text, basis.score, T.stelleDemo);
+  // Rückgängig nimmt nur die letzte Stelle zurück
+  vorher = alt;
   status(fmt(T.stelleFertig, letzterScore));
   // Fokus bleibt dort, wo gearbeitet wird
   const ziel = document.querySelector('.ergebnis-text .magie');

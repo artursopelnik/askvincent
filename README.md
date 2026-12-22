@@ -21,8 +21,8 @@ Vincent finds the filler phrases and AI patterns that make a text interchangeabl
 </p>
 
 <p align="center">
-  <a href="docs/askvincent.mp4"><img src="docs/askvincent-film.jpg" width="720" alt="Still from the AskVincent film: the rewritten sentence, Vincent score 100, Unique. Opens the film"></a><br>
-  <a href="docs/askvincent.mp4">Watch the film (24 seconds, with sound)</a>
+  <a href="https://askvincent.app/film/askvincent.mp4"><img src="docs/askvincent-film.jpg" width="720" alt="Still from the AskVincent film: the rewritten sentence, Vincent score 100, Unique. Opens the film"></a><br>
+  <a href="https://askvincent.app/film/askvincent.mp4">Watch the film (24 seconds, with sound)</a>
 </p>
 
 ![Before: a book blurb with "In a world where", "delves into", "Ultimately" and "journey of self-discovery" marked. After: the same facts, plainly told, marked Unique](docs/before-after.png)

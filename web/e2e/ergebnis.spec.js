@@ -142,3 +142,20 @@ test('Englische Website auf der deutschen Seite: beide Fassungen mit denselben R
   await page.locator('#bearbeiten-feld button').click();
   expect(Math.abs(await score(page) - alt)).toBeLessThan(10);
 });
+
+test('Stelle für Stelle antippen: der Vergleich zeigt den Weg vom Anfang bis 100', async ({ page }) => {
+  await beispiel(page);
+  const stellen = page.locator('#ergebnis-text a.stelle[data-regel] mark');
+  const wert = async (wort) => Number((await page.locator('.sprung').getAttribute('aria-label')).match(new RegExp(`${wort} (\\d+)`))[1]);
+  await stellen.first().click();
+  const anfang = await wert('Vorher');
+  expect(anfang).toBeLessThan(70);
+  for (let i = 0; i < 10 && (await stellen.count()) > 0; i++) await stellen.first().click();
+  await expect(stellen).toHaveCount(0);
+  // Vorher bleibt der Score vom Anfang, nicht der vom vorletzten Schritt
+  expect(await wert('Vorher')).toBe(anfang);
+  expect(await wert('Nachher')).toBe(100);
+  // Rückgängig nimmt nur die letzte Stelle zurück
+  await page.locator('#zurueck').click();
+  await expect(page.locator('#ergebnis-text a.stelle')).toHaveCount(1);
+});
