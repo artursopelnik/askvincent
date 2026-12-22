@@ -22,6 +22,7 @@ export const PFADE = {
   grenzen: { de: '/grenzen', en: '/limits' },
   unterstuetzer: { de: '/unterstuetzer', en: '/supporters' },
   buchhandel: { de: '/fuer-buchhandel', en: '/for-booksellers' },
+  teams: { de: '/fuer-teams', en: '/for-teams' },
 } as const;
 export type Seite = keyof typeof PFADE;
 
@@ -95,6 +96,7 @@ const basis = {
     einsatz: [
       ['Klappentexte und Produkttexte', 'Damit ein Buch oder Produkt nicht klingt wie alle anderen. Prüfbar auch direkt über die Adresse der Seite.', '/produkttexte-pruefen'],
       ['Buchhandel und Verlage', 'Jeden Klappentext beim Einstellen prüfen und Lesern zeigen: Vincent sagt „Einzigartig“.', '/fuer-buchhandel'],
+      ['Teams und Unternehmen', 'Vincent auf eurer eigenen Infrastruktur, mit euren Hausregeln. Wir richten ein und pflegen.', '/fuer-teams'],
       ['Websites und Landingpages', 'Adresse eingeben: Vincent prüft Haupttext und Beschreibung der Seite und zeigt, wo sie nach Vorlage klingt.'],
       ['Bewerbungen und Anschreiben', 'Personaler erkennen Schablonen schnell. Vincent zeigt, welche Sätze nach Vorlage klingen.', '/bewerbung-schreiben-ohne-floskeln'],
       ['LinkedIn-Beiträge und Blogartikel', 'Ohne „In der heutigen schnelllebigen Welt“ und ohne Dreierreihen in jedem Absatz.'],
@@ -248,6 +250,7 @@ const basis = {
     einsatz: [
       ['Blurbs and product copy', 'So a book or product does not sound like all the others. You can also check the page by its address.'],
       ['Bookstores and publishers', 'Check every blurb on upload and show readers: Vincent says “Unique”.', '/for-booksellers'],
+      ['Teams and companies', 'Vincent on your own infrastructure, with your house rules. We set it up and keep it current.', '/for-teams'],
       ['Websites and landing pages', 'Enter an address: Vincent checks the main text and description of the page and shows where it sounds like a template.'],
       ['Applications and cover letters', 'Recruiters spot templates fast. Vincent shows which sentences sound copied.'],
       ['LinkedIn posts and blog articles', 'Without \u201cIn today\u2019s fast-paced world\u201d and without a rule of three in every paragraph.'],
