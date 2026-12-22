@@ -12,7 +12,7 @@
     "@modelcontextprotocol/sdk": "^1.32.3",
     "@modelcontextprotocol/server": "^2.6.0",
     "@mozilla/readability": "^0.6.0",
-    "jsdom": "^26.1.0",
+    "jsdom": "^31.3.0",
     "zod": "^4.6.7"
   }
 }
