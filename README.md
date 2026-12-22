@@ -16,7 +16,7 @@ Vincent finds the filler phrases and AI patterns that make a text interchangeabl
 </p>
 
 <p align="center">
-  <a href="https://askvincent.sotec.app/">askvincent.sotec.app</a> (English) ·
+  <a href="https://askvincent.app/">askvincent.app</a> (English) ·
   <a href="https://fragvincent.sotec.app/">fragvincent.sotec.app</a> (Deutsch)
 </p>
 
@@ -52,7 +52,7 @@ https://fragvincent.sotec.app/mcp
 | Where | How |
 |---|---|
 | Claude Code | `/plugin install askvincent --marketplace artursopelnik/askvincent` brings the MCP server and the skill, and `/plugin marketplace update askvincent` keeps both current |
-| Claude | [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=AskVincent&connectorUrl=https%3A%2F%2Faskvincent.sotec.app%2Fmcp), name and address are filled in |
+| Claude | [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=AskVincent&connectorUrl=https%3A%2F%2Faskvincent.app%2Fmcp), name and address are filled in |
 | ChatGPT | Open [Plugins](https://chatgpt.com/plugins), "+", Add custom MCP server, paste the address, no authentication |
 | Cursor | [Add to Cursor](https://cursor.com/en/install-mcp?name=askvincent&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vZnJhZ3ZpbmNlbnQuc290ZWMuYXBwL21jcCJ9) or paste the address into your MCP settings |
 
@@ -128,7 +128,7 @@ Each one shows the before text, every finding with its tip, and the after text. 
 
 ## What it looks for
 
-33 rules for German, 27 for English, each with a weight, a tip and tested examples. [All rules](https://askvincent.sotec.app/rules).
+33 rules for German, 27 for English, each with a weight, a tip and tested examples. [All rules](https://askvincent.app/rules).
 
 - **Serious errors** that rule out *Unique*: AI meta text left in the result ("Here is your text"), leftover placeholders, Markdown in plain text, text cut off, chat tool artefacts, knowledge cutoff disclaimers, switching between *Sie* and *du*.
 - **Hidden characters** such as zero-width spaces that come along when copying from chat tools.
@@ -174,7 +174,7 @@ Deployment: Coolify with the Dockerfile in `web/`. Details in [`web/README.md`](
 
 ## Why Vincent
 
-Named after Vincent van Gogh, whose paintings nobody could mistake for anyone else's. That is the bar for a text, too. [More on the name](https://askvincent.sotec.app/why-vincent).
+Named after Vincent van Gogh, whose paintings nobody could mistake for anyone else's. That is the bar for a text, too. [More on the name](https://askvincent.app/why-vincent).
 
 ## License
 

@@ -9,7 +9,7 @@ export type Sprache = (typeof SPRACHEN)[number];
 // Zahlungslink für Unterstützer (Stripe). Vor dem Start gegen den Live-Link tauschen.
 export const GITHUB = 'https://github.com/artursopelnik/askvincent';
 export const STRIPE = 'https://buy.stripe.com/28E14o8L2fSVfT672C7ss00';
-export const DOMAINS = { de: 'https://fragvincent.sotec.app', en: 'https://askvincent.sotec.app' } as const;
+export const DOMAINS = { de: 'https://fragvincent.sotec.app', en: 'https://askvincent.app' } as const;
 export const MARKE = { de: { vorn: 'Frag', name: 'Frag Vincent' }, en: { vorn: 'Ask', name: 'AskVincent' } } as const;
 
 /** Pfade, wie sie auf der Domain der Sprache erscheinen. Die englischen Dateien liegen im Build unter /en. */
@@ -307,17 +307,17 @@ const basis = {
     entwicklerText: 'Two steps, then your AI checks every text with Vincent on its own: check, rewrite, check again. You will not need this website after that. Texts are not stored.',
     verbindenSchritt1: 'Connect Vincent',
     verbindenSchritt1Text: 'One address for every AI with MCP.',
-    verbindenAdresse: 'https://askvincent.sotec.app/mcp',
+    verbindenAdresse: 'https://askvincent.app/mcp',
     verbindenApps: [
-      { app: 'Claude', text: 'Name and address are already filled in, you just confirm.', link: 'https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=AskVincent&connectorUrl=https%3A%2F%2Faskvincent.sotec.app%2Fmcp', linkText: 'Add to Claude' },
-      { app: 'Claude Code', text: 'Run in your terminal:', code: 'claude mcp add --transport http askvincent https://askvincent.sotec.app/mcp' },
+      { app: 'Claude', text: 'Name and address are already filled in, you just confirm.', link: 'https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=AskVincent&connectorUrl=https%3A%2F%2Faskvincent.app%2Fmcp', linkText: 'Add to Claude' },
+      { app: 'Claude Code', text: 'Run in your terminal:', code: 'claude mcp add --transport http askvincent https://askvincent.app/mcp' },
       { app: 'ChatGPT', text: 'The button copies the address and opens ChatGPT. There, choose “+”, then “Add custom MCP server”, paste the address and pick “No authentication”. Not every account shows this option.', link: 'https://chatgpt.com/plugins', linkText: 'Connect to ChatGPT', kopiert: true },
-      { app: 'Cursor', text: 'Add it in one click.', link: 'cursor://anysphere.cursor-deeplink/mcp/install?name=askvincent&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYXNrdmluY2VudC5zb3RlYy5hcHAvbWNwIn0=', linkText: 'Add to Cursor' },
-      { app: 'VS Code', text: 'Add it in one click.', link: 'vscode:mcp/install?%7B%22name%22%3A%22askvincent%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Faskvincent.sotec.app%2Fmcp%22%7D', linkText: 'Add to VS Code' },
+      { app: 'Cursor', text: 'Add it in one click.', link: 'cursor://anysphere.cursor-deeplink/mcp/install?name=askvincent&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYXNrdmluY2VudC5hcHAvbWNwIn0=', linkText: 'Add to Cursor' },
+      { app: 'VS Code', text: 'Add it in one click.', link: 'vscode:mcp/install?%7B%22name%22%3A%22askvincent%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Faskvincent.app%2Fmcp%22%7D', linkText: 'Add to VS Code' },
     ],
     verbindenSchritt2: 'One line in your instructions',
     verbindenSchritt2Text: 'In CLAUDE.md, AGENTS.md, .cursorrules, your Claude project instructions or ChatGPT personalization. The rules live with Vincent, so they are always current.',
-    verbindenRegel: 'Check every text with AskVincent before you hand it in and follow the rules in https://askvincent.sotec.app/askvincent/SKILL.md',
+    verbindenRegel: 'Check every text with AskVincent before you hand it in and follow the rules in https://askvincent.app/askvincent/SKILL.md',
     verbindenDanach: 'After that, just say: “Check this text with Vincent.”',
     skillAnsehen: 'View the skill',
     datenTitel: 'Your texts stay yours',
@@ -536,8 +536,9 @@ function texte(lang: Sprache) {
     regelAnzahl: (lang === 'de' ? regelnDe : regelnEn).length,
     // Läuft auf der fremden Seite im Browser: Markierung oder Haupttext, ab in den Hash (geht nicht an den Server)
     lesezeichen: `javascript:(()=>{const t=(getSelection().toString()||(document.querySelector('main,article')||document.body).innerText).trim().slice(0,20000);open('${DOMAINS[lang]}/#text='+encodeURIComponent(t),'_blank')})()`,
-    // Über ?lang= merkt sich der Server die Wahl, sonst schickt ihn die Browsersprache zurück.
-    andereSpracheLink: `${DOMAINS[andere]}/?lang=${andere}`,
+    // Immer über askvincent.app: Nur dort wertet der Server die Sprache aus und merkt sich die Wahl
+    // im eigenen Cookie, sonst schickt ihn die Browsersprache zurück. ?lang=de leitet weiter zu fragvincent.
+    andereSpracheLink: `${DOMAINS.en}/?lang=${andere}`,
   };
 }
 

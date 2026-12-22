@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://askvincent.sotec.app/sitemap.xml
+Sitemap: https://askvincent.app/sitemap.xml

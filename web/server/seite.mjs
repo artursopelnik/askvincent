@@ -73,7 +73,7 @@ export function dekodieren(buf, contentType = '') {
 function holen(u, umleitungen = 0) {
   return new Promise((resolve, reject) => {
     const mod = u.protocol === 'https:' ? https : http;
-    const req = mod.get(u, { lookup: sichererLookup, timeout: TIMEOUT_MS, headers: { 'user-agent': 'AskVincent/0.4 (+https://askvincent.sotec.app)', accept: 'text/html,application/xhtml+xml', 'accept-language': 'de,en;q=0.8' } }, (res) => {
+    const req = mod.get(u, { lookup: sichererLookup, timeout: TIMEOUT_MS, headers: { 'user-agent': 'AskVincent/0.4 (+https://askvincent.app)', accept: 'text/html,application/xhtml+xml', 'accept-language': 'de,en;q=0.8' } }, (res) => {
       const code = res.statusCode ?? 0;
       if (code >= 300 && code < 400 && res.headers.location) {
         res.resume();

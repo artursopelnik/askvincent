@@ -14,7 +14,7 @@ const require = createRequire(import.meta.url);
 export async function loadPage(target) {
   if (/^https?:\/\//i.test(target)) {
     const res = await fetch(target, {
-      headers: { 'user-agent': 'askvincent/0.3 (+https://askvincent.sotec.app)', 'accept-language': 'de-DE,de;q=0.9' },
+      headers: { 'user-agent': 'askvincent/0.3 (+https://askvincent.app)', 'accept-language': 'de-DE,de;q=0.9' },
       redirect: 'follow',
     });
     if (!res.ok) throw new Error(`Seite nicht ladbar: HTTP ${res.status} für ${target}`);

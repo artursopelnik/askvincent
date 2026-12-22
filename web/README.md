@@ -1,6 +1,6 @@
 # AskVincent Website
 
-Website mit Live-Prüfung im Browser, zweisprachig: **Frag Vincent** auf fragvincent.sotec.app (Deutsch), **AskVincent** auf askvincent.sotec.app (Englisch). Astro, statisch, ohne Tracking, Schriften selbst gehostet.
+Website mit Live-Prüfung im Browser, zweisprachig: **Frag Vincent** auf fragvincent.sotec.app (Deutsch), **AskVincent** auf askvincent.app (Englisch). Astro, statisch, ohne Tracking, Schriften selbst gehostet.
 
 ## Lokal starten
 
@@ -25,9 +25,11 @@ Die Beispiele auf `/regeln` und `/rules` stehen in `src/data/regel-beispiele.jso
 ## Sprachen
 
 - Alle Texte der Startseite stehen in `src/i18n/texte.ts`, die Seite selbst ist `src/components/Home.astro`.
-- Die englischen Seiten liegen im Build unter `/en`. Auf askvincent.sotec.app erscheinen sie ohne `/en` (`/rules`, `/imprint`, `/privacy`).
-- fragvincent.sotec.app zeigt immer Deutsch. askvincent.sotec.app ist der internationale Einstieg: Steht Deutsch im Browser an erster Stelle, geht es weiter zu fragvincent. Suchmaschinen ohne Sprachangabe werden nie umgeleitet, Unterseiten auch nicht.
-- Der Sprachlink (`/?lang=de` oder `/?lang=en`) setzt das Cookie `vincent_lang` für `sotec.app`. Danach gilt die Wahl, nicht mehr die Browsersprache.
+- Die englischen Seiten liegen im Build unter `/en`. Auf askvincent.app erscheinen sie ohne `/en` (`/rules`, `/imprint`, `/privacy`).
+- fragvincent.sotec.app zeigt immer Deutsch. askvincent.app ist der internationale Einstieg: Steht Deutsch im Browser an erster Stelle, geht es weiter zu fragvincent. Suchmaschinen ohne Sprachangabe werden nie umgeleitet, Unterseiten auch nicht.
+- Beide Sprachlinks führen über askvincent.app (`https://askvincent.app/?lang=de` oder `?lang=en`). Nur dort zählt die Sprache, deshalb setzt nur askvincent.app das Cookie `vincent_lang`, für den eigenen Host, und schickt bei `de` weiter zu fragvincent. Danach gilt die Wahl, nicht mehr die Browsersprache. `?lang=en` auf fragvincent geht weiter zu askvincent.app.
+- www.askvincent.app und die alte Adresse askvincent.sotec.app leiten dauerhaft (301) auf askvincent.app, mit Pfad und Abfrage. Ausnahme: `askvincent.sotec.app/mcp` antwortet weiter direkt, damit dort eingetragene Assistenten nicht brechen.
+- Tests der Weiterleitungen: `npm run test:nginx` startet nginx aus dem Dockerfile mit `nginx.conf` und prüft sie mit Host-Kopfzeilen (braucht Docker und einen Build in `dist`).
 - Seiten auf der falschen Domain (`/regeln` auf askvincent, `/rules` auf fragvincent) leiten dauerhaft um.
 - Jeder andere Host, etwa die Vorschau in Coolify, zeigt den Build unverändert ohne Weiterleitung, Englisch unter `/en`.
 - Seiten je Anwendungsfall (Bewerbung, Newsletter, Produkttexte) gibt es nur auf Deutsch: Texte in `src/data/anwendungen.ts`, Seite in `src/components/Anwendung.astro`. Der Build bricht ab, wenn ein Beispiel nicht mehr zu den Regeln passt. Neue Seiten auch in `nginx.conf` und `public/sitemap-de.xml` eintragen.
@@ -49,9 +51,9 @@ Für den Reiter „Website“ läuft im selben Container ein kleiner Node-Dienst
 ## Deployment auf Coolify
 
 1. Repo in Coolify als neue Ressource anlegen, Build-Typ **Dockerfile**, Base Directory `/web`, Dockerfile Location `/Dockerfile` (relativ zum Base Directory).
-2. Port 80, beide Domains an dieselbe Ressource: `https://fragvincent.sotec.app,https://askvincent.sotec.app`.
-3. Beim DNS von sotec.app beide Subdomains auf den Server zeigen lassen.
-4. Domain redirect bei beiden auf keine Weiterleitung, nicht „non-www → www“: Die www-Subdomains gibt es nicht.
+2. Port 80, alle Domains an dieselbe Ressource: `https://fragvincent.sotec.app,https://askvincent.app,https://www.askvincent.app,https://askvincent.sotec.app`.
+3. DNS: fragvincent und askvincent bei sotec.app, askvincent.app und www.askvincent.app (IONOS) per A auf den Server.
+4. Domain redirect in Coolify auf keine Weiterleitung: Die Weiterleitungen von www und der alten Adresse macht nginx.
 5. Fertig. Das Dockerfile baut mit Node 22 und liefert mit nginx aus, inklusive gzip, Cache-Headern und Sicherheits-Headern (`security-headers.inc`).
 
 ## Nach dem Build
