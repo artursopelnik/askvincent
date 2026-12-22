@@ -4,7 +4,7 @@
 
 <h1 align="center">AskVincent · Frag Vincent</h1>
 
-<p align="center"><b>Does this sound like you, or like everyone else?</b><br>
+<p align="center"><b>Your text sounds like everyone else's. Vincent noticed.</b><br>
 Vincent finds the filler phrases and AI patterns that make a text interchangeable, explains every passage and checks your rewrite. German and English, detected automatically. Other languages get a clear note instead of a misleading score. Fixed rules, no language model, no API key.</p>
 
 <p align="center">

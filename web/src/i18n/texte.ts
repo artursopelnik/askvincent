@@ -37,7 +37,7 @@ export function seiteVon(pfad: string): { seite: Seite; lang: Sprache } | null {
 }
 const basis = {
   de: {
-    metaTitel: 'Frag Vincent: Klingt das nach dir oder nach allen anderen?',
+    metaTitel: 'Frag Vincent: Klingt dein Text wie alle anderen?',
     metaBeschreibung: 'Finde Floskeln und typische KI-Muster in deinem Text oder auf deiner Website. Zu jeder Stelle bekommst du Grund und Tipp. Kostenlos und ohne Konto.',
     ariaStart: 'FragVincent, Startseite',
     ariaNav: 'Hauptnavigation',
@@ -46,7 +46,7 @@ const basis = {
     navPreise: 'Preise',
     navWarum: 'Warum Vincent',
     navEntwickler: 'Deine KI',
-    h1: 'Klingt das nach dir oder nach allen\u00a0anderen?',
+    h1: 'Dein Text klingt wie alle anderen. Vincent hat es\u00a0gemerkt.',
     lead: 'Vincent findet die Floskeln und KI\u2011Muster, die jeden Text austauschbar machen, und zeigt dir den Weg zurück zu deinem eigenen\u00a0Ton.',
     tabText: 'Text',
     tabWebsite: 'Website',
@@ -191,7 +191,7 @@ const basis = {
     andereSpracheLabel: 'EN: English version',
   },
   en: {
-    metaTitel: 'AskVincent: Does this sound like you, or like everyone else?',
+    metaTitel: 'AskVincent: Does your text sound like everyone else?',
     metaBeschreibung: 'AskVincent finds filler phrases and typical AI patterns in texts and on websites, explains each one and shows the way back to your own voice. Free, no account.',
     ariaStart: 'AskVincent home',
     ariaNav: 'Main navigation',
@@ -200,7 +200,7 @@ const basis = {
     navPreise: 'Pricing',
     navWarum: 'Why Vincent',
     navEntwickler: 'Your AI',
-    h1: 'Does this sound like you, or like everyone\u00a0else?',
+    h1: 'Your text sounds like everyone else\u2019s. Vincent\u00a0noticed.',
     lead: 'Vincent finds the filler and AI patterns that make every text interchangeable and shows you the way back to your own\u00a0voice.',
     tabText: 'Text',
     tabWebsite: 'Website',
