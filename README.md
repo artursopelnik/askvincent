@@ -149,7 +149,7 @@ Each one shows the before text, every finding with its tip, and the after text. 
 
 ## What it looks for
 
-33 rules for German, 27 for English, each with a weight, a tip and tested examples. [All rules](https://askvincent.app/rules).
+35 rules for German, 27 for English, each with a weight, a tip and tested examples. [All rules](https://askvincent.app/rules).
 
 - **Serious errors** that rule out *Unique*: AI meta text left in the result ("Here is your text"), leftover placeholders, Markdown in plain text, text cut off, chat tool artefacts, knowledge cutoff disclaimers, switching between *Sie* and *du*.
 - **Hidden characters** such as zero-width spaces that come along when copying from chat tools.

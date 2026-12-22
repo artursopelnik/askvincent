@@ -8,7 +8,7 @@ export const GRUPPEN = {
   phrasen: ['R4', 'R5', 'R6', 'R7', 'R14', 'R26'],
   satzbau: ['R8', 'R9', 'R10', 'R17', 'R20', 'R22', 'R23', 'R24'],
   behauptung: ['R13', 'R15', 'R16', 'R18', 'R19'],
-  form: ['R1', 'R2', 'R3', 'R11', 'R12', 'R21', 'R25'],
+  form: ['R1', 'R2', 'R3', 'R11', 'R12', 'R21', 'R25', 'R27', 'R28'],
 };
 
 /** „Fett-Label-Listen“ wird #fett-label-listen. */

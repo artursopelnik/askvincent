@@ -41,7 +41,7 @@ const T = {
       ['Gleicher Text, gleiches Ergebnis', ['ja', 'nein', 'nein', 'ja']],
       ['Urteilt über Menschen („KI oder Mensch“)', ['ja', 'nein', 'teils', 'nein']],
       ['Schreibt den Text um', ['nein', 'ja', 'ja', 'ja, mit deiner KI']],
-      ['Eigene Regeln für Deutsch', ['teils', 'selten', 'nein', 'ja, 27']],
+      ['Eigene Regeln für Deutsch', ['teils', 'selten', 'nein', 'ja, 35']],
       ['Prüft ganze Websites', ['teils', 'nein', 'nein', 'ja']],
       ['Ohne Konto, Text bleibt im Browser', ['selten', 'nein', 'nein', 'ja']],
     ],
@@ -97,7 +97,7 @@ const T = {
       ['Same text, same result', ['yes', 'no', 'no', 'yes']],
       ['Judges people (\u201cAI or human\u201d)', ['yes', 'no', 'partly', 'no']],
       ['Rewrites the text', ['no', 'yes', 'yes', 'yes, with your AI']],
-      ['Own rules for German', ['partly', 'rarely', 'no', 'yes, 27']],
+      ['Own rules for German', ['partly', 'rarely', 'no', 'yes, 35']],
       ['Checks whole websites', ['partly', 'no', 'no', 'yes']],
       ['No account, text stays in the browser', ['rarely', 'no', 'no', 'yes']],
     ],
@@ -125,7 +125,7 @@ const T = {
 }[lang];
 
 // Farbe je Zelle aus Sicht der Leser. Bei „Urteilt über Menschen“ (Zeile 3) ist nein das Gute.
-const gut = new Set(['ja', 'yes', 'ja, 27', 'yes, 27', 'ja, mit deiner KI', 'yes, with your AI']);
+const gut = new Set(['ja', 'yes', 'ja, 35', 'yes, 35', 'ja, mit deiner KI', 'yes, with your AI']);
 const schlecht = new Set(['nein', 'no', 'selten', 'rarely']);
 const klasse = (wert: string, zeile: number) => {
   if (zeile === 2) return wert === ja ? 'schlecht' : wert === nein ? 'gut' : 'mittel';

@@ -1,0 +1,12 @@
+id: R27
+lang: de
+tier: reflex
+weight: 2
+name: Zahlen im englischen Format
+patterns:
+  - '(?<![\d.,])\d{1,3}(?:,\d{3})+\.\d+(?![\d.,])'
+  - '(?<![\d.,])\d+\.\d{1,2}(?= ?(?:€|euro\b|prozent\b|%))'
+examples:
+  hit: 'Das Paket kostet 1,234.56 Euro, der Versand 4.90 €.'
+  miss: 'Das Paket kostet 1.234,56 Euro, der Versand 4,90 €. Version 2.5 erscheint am 24.12.2026.'
+hint: 'Im Deutschen steht das Komma vor den Nachkommastellen und der Punkt zwischen den Tausendern: 1.234,56.'

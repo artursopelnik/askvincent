@@ -1,0 +1,12 @@
+id: R28
+flags: gu
+lang: de
+tier: reflex
+weight: 1
+name: Genitiv mit Apostroph
+patterns:
+  - '(?<![\p{L}\p{N}])(?!(?:Geht|Gibt|Ist|War|Wär|Hat|Hab|Wird|Sind|Mach|Sag|Tut|Läuft|Kommt|Steht|Nimm|Gib|Lass|Bring|Hol|Schau|Guck|Find|Mag|Kann|Will|Soll|Muss|Darf|Wenn|Weil|Dass|Ob|Wie|Was|Wo|So|Bis|Als|Noch|Schon|Hier|Da|Dann|Nun|Jetzt|Ich|Du|Er|Sie|Es|Man|Mir|Dir|Sich|Auf|Für|In|An|Durch|Um|Let|It|That|What|He|She|There|Here|McDonald|Levi|Kellogg|Lloyd|Sotheby|Wendy|Domino|Macy)[''’])\p{Lu}\p{Ll}+[''’]s(?= \p{Lu})'
+examples:
+  hit: 'Peter''s Werkstatt repariert auch Anna’s Rad.'
+  miss: 'Peters Werkstatt repariert auch Annas Rad. Gibt''s Neues? Wie geht''s Paul?'
+hint: 'Im Deutschen steht der Genitiv ohne Apostroph: Peters Werkstatt.'
