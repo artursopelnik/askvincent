@@ -20,7 +20,7 @@ export const MAX_KOERPER = 256 * 1024;
 const INFO = {
     name: 'askvincent',
     title: 'Frag Vincent',
-    version: '1.0.1',
+    version: '1.0.2',
     websiteUrl: 'https://askvincent.app/',
     icons: [
       { src: 'https://askvincent.app/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] },

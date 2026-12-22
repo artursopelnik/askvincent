@@ -1,6 +1,6 @@
 {
   "name": "askvincent",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Frag Vincent / AskVincent: findet Floskeln und KI-Muster in deutschen und englischen Texten und auf Websites, erklärt jeden Fund. Deterministisch, ohne Sprachmodell. CLI und MCP-Server.",
   "keywords": [
     "mcp",
