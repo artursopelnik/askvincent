@@ -13,6 +13,7 @@ patterns:
   - '\bunerschütterliche[mnrs]? hingabe\b'
   - '\bbleibende[mnrs]? vermächtnis\b'
   - '\bfasziniert (?:bis heute|weiterhin)\b'
+  - '\bvon (?:entscheidender|zentraler|größter|höchster|immenser|enormer|herausragender) bedeutung\b'
 examples:
   hit: 'Das Rathaus dient als Zeugnis der Stadtgeschichte und spielt eine zentrale Rolle im Ortsbild.'
   miss: 'Das Rathaus wurde 1612 gebaut und beherbergt heute das Standesamt.'

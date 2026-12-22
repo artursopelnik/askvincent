@@ -27,6 +27,22 @@ Vincent finds the filler phrases and AI patterns that make a text interchangeabl
 
 ![Before: a book blurb with "In a world where", "delves into", "Ultimately" and "journey of self-discovery" marked. After: the same facts, plainly told, marked Unique](docs/before-after.png)
 
+One sentence, before and after:
+
+```diff
+- In today's digital world, it is of paramount importance to seamlessly implement tailor-made solutions.
++ New software has to fit the way a team works and be easy to roll out.
+```
+
+Vincent marks three passages in the first sentence: a stock opener ("In today's digital world"), inflated significance ("of paramount importance") and an empty intensifier ("seamlessly"). Vincent score 2 of 100, *Lots of filler*. The second sentence scores 100, *Unique*. The rewrite is yours or your AI's. Vincent names the passages and checks the result.
+
+The same in German:
+
+```diff
+- In der heutigen digitalen Welt ist es von entscheidender Bedeutung, maßgeschneiderte Lösungen nahtlos einzuführen.
++ Neue Software muss zum Betrieb passen und sich leicht einführen lassen.
+```
+
 ## Meet Vincent
 
 Vincent reads your text the way an editor would and tells you what he thinks.

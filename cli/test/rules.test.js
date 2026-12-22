@@ -36,3 +36,14 @@ test('Sachlicher Text von Hand bekommt das Badge (Schutz)', () => {
   assert.deepEqual(r.findings.map((f) => f.rule), []);
   assert.equal(r.badge, true);
 });
+
+// 22.12.2026: Lücken, die ein Vergleich mit fremden Beispielsätzen gezeigt hat.
+test('Einstieg mit „Landschaft“ und „von entscheidender Bedeutung“ werden gefunden', () => {
+  const de = check('In der heutigen dynamischen Landschaft ist es von entscheidender Bedeutung, innovative Lösungen nahtlos zu implementieren.', { lang: 'de' });
+  assert.deepEqual([...new Set(de.findings.map((f) => f.rule))].sort(), ['R15', 'R4', 'R7']);
+  const en = check('Speed is of paramount importance for every shop.', { lang: 'en' });
+  assert.ok(en.findings.some((f) => f.rule === 'R15'));
+  // Nüchterne Sätze bleiben frei.
+  assert.equal(check('Die Bedeutung des Worts hat sich seit 1900 geändert.', { lang: 'de' }).findings.length, 0);
+  assert.equal(check('Neue Lösungen müssen sich sauber einführen lassen.', { lang: 'de' }).findings.length, 0);
+});
