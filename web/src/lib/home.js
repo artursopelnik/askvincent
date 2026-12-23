@@ -599,7 +599,9 @@ for (const knopf of document.querySelectorAll('[data-kopieren]')) {
     const text = document.getElementById(knopf.dataset.kopieren)?.textContent ?? '';
     try { await navigator.clipboard.writeText(text); } catch { return; }
     const alt = knopf.textContent;
+    // Breite festhalten: „Kopiert“ ist kürzer, sonst springt der Knopf und rutscht neben den Nachbarn.
+    knopf.style.minWidth = `${knopf.offsetWidth}px`;
     knopf.textContent = knopf.dataset.kopiert;
-    setTimeout(() => { knopf.textContent = alt; }, 2000);
+    setTimeout(() => { knopf.textContent = alt; knopf.style.minWidth = ''; }, 2000);
   });
 }
