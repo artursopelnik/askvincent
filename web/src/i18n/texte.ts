@@ -23,6 +23,8 @@ export const PFADE = {
   unterstuetzer: { de: '/de/unterstuetzer', en: '/supporters' },
   buchhandel: { de: '/de/fuer-buchhandel', en: '/for-booksellers' },
   teams: { de: '/de/fuer-teams', en: '/for-teams' },
+  // Nicht /mcp: Unter dieser Adresse antwortet der MCP-Server selbst.
+  verbinden: { de: '/de/verbinden', en: '/connect' },
 } as const;
 export type Seite = keyof typeof PFADE;
 
@@ -179,6 +181,7 @@ const basis = {
     verbindenSchritt2Text: 'In CLAUDE.md, AGENTS.md, .cursorrules, die Anweisungen deines Claude-Projekts oder bei ChatGPT unter Personalisierung. Die Regeln liegen bei Vincent und bleiben so immer aktuell.',
     verbindenRegel: 'Prüfe jeden Text vor der Abgabe mit Frag Vincent und folge dabei den Regeln in https://askvincent.app/askvincent/SKILL.md',
     verbindenDanach: 'Danach reicht: „Prüf den Text mit Vincent.“',
+    verbindenMehr: 'Ausführliche Anleitung, Werkzeuge und Grenzen',
     skillAnsehen: 'Skill ansehen',
     datenTitel: 'Deine Texte bleiben deine',
     datenText: 'Über MCP geht ein Text an unseren Server in Nürnberg. Dort prüft Vincent ihn im Arbeitsspeicher und verwirft ihn sofort: kein Speichern, kein Protokoll, kein Sprachmodell, kein Training. Nachprüfen kann das jeder im Code auf GitHub.',
@@ -345,6 +348,7 @@ const basis = {
     verbindenSchritt2Text: 'In CLAUDE.md, AGENTS.md, .cursorrules, your Claude project instructions or ChatGPT personalization. The rules live with Vincent, so they are always current.',
     verbindenRegel: 'Check every text with AskVincent before you hand it in and follow the rules in https://askvincent.app/askvincent/SKILL.md',
     verbindenDanach: 'After that, just say: “Check this text with Vincent.”',
+    verbindenMehr: 'Full guide, tools and limits',
     skillAnsehen: 'View the skill',
     datenTitel: 'Your texts stay yours',
     datenText: 'Over MCP, a text goes to our server in Nuremberg, Germany. Vincent checks it in memory and discards it right away: no storage, no logs, no language model, no training. Anyone can verify this in the code on GitHub.',
@@ -554,6 +558,7 @@ function texte(lang: Sprache) {
     pfadDatenschutz: PFADE.datenschutz[lang],
     pfadWarum: PFADE.warum[lang],
     pfadGrenzen: PFADE.grenzen[lang],
+    pfadVerbinden: PFADE.verbinden[lang],
     pfadUnterstuetzer: PFADE.unterstuetzer[lang],
     github: GITHUB,
     marke: MARKE[lang],

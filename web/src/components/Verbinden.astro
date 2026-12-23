@@ -1,0 +1,219 @@
+---
+// Seite „Vincent mit deiner KI verbinden“: Adresse, Beispiele, Einrichtung je Werkzeug, die vier Werkzeuge, Grenzen und Fragen.
+// Adresse, Knöpfe und die Zeile für die Anweisungen kommen aus denselben Texten wie auf der Startseite.
+// Zahlen (20.000 Zeichen, 300 Anfragen, 5 Websites) stehen in cli/src/mcp-werkzeuge.js und web/server/server.mjs, bei Änderungen dort mitprüfen.
+import SubPage from './SubPage.astro';
+import { PFADE, TEXTE, type Sprache } from '../i18n/texte';
+
+interface Props { lang: Sprache }
+const { lang } = Astro.props;
+const t = TEXTE[lang];
+
+const T = {
+  de: {
+    titel: 'Vincent mit deiner KI verbinden',
+    beschreibung: 'Frag Vincent als MCP-Server: Claude, ChatGPT, Cursor oder VS Code prüfen Texte selbst auf Floskeln. Eine Adresse, kein Konto, kein Schlüssel.',
+    lead: 'Mit dieser Adresse prüft deine KI jeden Text selbst bei Vincent: prüfen, umschreiben, wieder prüfen.',
+    ohne: 'Kein Konto, kein Schlüssel, keine Anmeldung. Kostenlos.',
+    adresseLabel: 'Adresse des MCP-Servers',
+    fragenTitel: 'Was du danach sagen kannst',
+    fragenVor: 'Schreib in normalen Sätzen. Deine KI wählt das passende Werkzeug.',
+    fragen: [
+      'Prüf diesen Text mit Vincent und zeig mir jede Stelle mit Grund.',
+      'Schreib den Newsletter um, bis Vincent mindestens 90 meldet. Ändere keine Fakten.',
+      'Prüf die Texte auf https://beispiel.de/leistungen mit Vincent.',
+      'Korrigiere nur die Stellen, die sich ohne Änderung der Bedeutung beheben lassen.',
+      'Welche Regeln hat Vincent für Deutsch?',
+    ],
+    einrichtenTitel: 'Einrichten',
+    einrichtenVor: 'Such dir dein Werkzeug aus. Jede andere KI mit MCP nimmt dieselbe Adresse, Übertragung „Streamable HTTP“.',
+    testen: 'Ob es geklappt hat, zeigt die Frage: „Welche Regeln hat Vincent?“',
+    regelTitel: 'Eine Zeile, damit die KI von selbst prüft',
+    regelText: t.verbindenSchritt2Text,
+    werkzeugeTitel: 'Die vier Werkzeuge',
+    werkzeuge: [
+      ['check_text', 'Prüft einen Text. Liefert den Vincent-Score von 0 bis 100, das Urteil und jede Fundstelle mit Hinweis.'],
+      ['check_url', 'Lädt eine öffentliche Seite und prüft Haupttext, Beschreibung und Klappentext einzeln.'],
+      ['fix_safe', 'Korrigiert nur, was die Bedeutung nicht ändert, etwa Gedankenstriche und Füllwörter. Nennt jede Änderung.'],
+      ['get_rules', 'Liefert die aktuellen Regeln mit Hinweis und Beispiel, für Deutsch oder Englisch.'],
+    ],
+    werkzeugeDanach: 'Alle vier lesen nur. Vincent schreibt nirgends hin und verschickt nichts.',
+    grenzenTitel: 'Grenzen',
+    grenzen: [
+      ['Sprachen', 'Deutsch und Englisch.'],
+      ['Länge', 'Höchstens 20.000 Zeichen pro Aufruf. Längere Texte teilt deine KI auf.'],
+      ['Menge', 'Höchstens 300 Anfragen pro Stunde.'],
+      ['Websites', 'Höchstens 5 Seiten am Tag, nur öffentliche. Seiten mit Anmeldung und interne Adressen gehen nicht.'],
+    ],
+    fragenUndAntwortenTitel: 'Fragen',
+    faq: [
+      ['Was ist ein MCP-Server?', 'MCP (Model Context Protocol) ist ein offener Standard, über den eine KI Werkzeuge von außen benutzt. Vincent ist so ein Werkzeug: Die KI schickt einen Text hin und bekommt Score und Fundstellen zurück.'],
+      ['Was passiert mit meinem Text?', 'Er geht an unseren Server in Nürnberg. Dort prüft Vincent ihn im Arbeitsspeicher und verwirft ihn sofort: kein Speichern, kein Protokoll, kein Sprachmodell, kein Training.'],
+      ['Schreibt Vincent meinen Text um?', 'Nein. Vincent findet die Stellen und nennt den Grund. Umschreiben tut deine KI. Nur fix_safe ändert selbst etwas, und nur Stellen ohne Einfluss auf die Bedeutung.'],
+      ['Brauche ich die Website danach noch?', 'Nein. Nach dem Verbinden reicht ein Satz an deine KI.'],
+      ['Geht das auch ohne unseren Server?', 'Ja. Das Kommandozeilenprogramm läuft ganz auf deinem Rechner und bringt denselben MCP-Server mit.'],
+      ['Wie trenne ich die Verbindung?', 'Entferne den Server in den Einstellungen deiner KI. Bei uns gibt es nichts zu löschen, weil wir nichts speichern.'],
+    ],
+    lokalLink: 'Lokal auf dem eigenen Rechner einrichten',
+    grenzenLink: 'Was der Vincent-Score aussagt und was nicht',
+    datenLink: 'Zum Datenschutz',
+    cta: 'Erst einmal im Browser ausprobieren',
+  },
+  en: {
+    titel: 'Connect Vincent to your AI',
+    beschreibung: 'AskVincent as an MCP server: Claude, ChatGPT, Cursor or VS Code check texts for filler phrases themselves. One address, no account, no key.',
+    lead: 'With this address your AI checks every text with Vincent itself: check, rewrite, check again.',
+    ohne: 'No account, no key, no sign-in. Free.',
+    adresseLabel: 'Address of the MCP server',
+    fragenTitel: 'What you can say afterwards',
+    fragenVor: 'Write in plain sentences. Your AI picks the right tool.',
+    fragen: [
+      'Check this text with Vincent and show me every passage with its reason.',
+      'Rewrite the newsletter until Vincent reports at least 90. Do not change any facts.',
+      'Check the texts on https://example.com/services with Vincent.',
+      'Fix only the passages that can be fixed without changing the meaning.',
+      'Which rules does Vincent have for English?',
+    ],
+    einrichtenTitel: 'Set up',
+    einrichtenVor: 'Pick your tool. Any other AI with MCP takes the same address, transport “Streamable HTTP”.',
+    testen: 'To see whether it worked, ask: “Which rules does Vincent have?”',
+    regelTitel: 'One line so your AI checks on its own',
+    regelText: t.verbindenSchritt2Text,
+    werkzeugeTitel: 'The four tools',
+    werkzeuge: [
+      ['check_text', 'Checks a text. Returns the Vincent score from 0 to 100, the verdict and every finding with a hint.'],
+      ['check_url', 'Loads a public page and checks main text, description and blurb separately.'],
+      ['fix_safe', 'Fixes only what does not change the meaning, such as dashes and filler words. Lists every change.'],
+      ['get_rules', 'Returns the current rules with hint and example, for German or English.'],
+    ],
+    werkzeugeDanach: 'All four only read. Vincent writes nowhere and sends nothing.',
+    grenzenTitel: 'Limits',
+    grenzen: [
+      ['Languages', 'German and English.'],
+      ['Length', 'At most 20,000 characters per call. Your AI splits longer texts.'],
+      ['Volume', 'At most 300 requests per hour.'],
+      ['Websites', 'At most 5 pages a day, public ones only. Pages behind a login and internal addresses do not work.'],
+    ],
+    fragenUndAntwortenTitel: 'Questions',
+    faq: [
+      ['What is an MCP server?', 'MCP (Model Context Protocol) is an open standard that lets an AI use outside tools. Vincent is such a tool: the AI sends a text and gets the score and the findings back.'],
+      ['What happens to my text?', 'It goes to our server in Nuremberg. Vincent checks it in memory there and discards it at once: no storage, no log, no language model, no training.'],
+      ['Does Vincent rewrite my text?', 'No. Vincent finds the passages and gives the reason. Your AI does the rewriting. Only fix_safe changes anything itself, and only passages that do not affect the meaning.'],
+      ['Do I still need the website afterwards?', 'No. Once connected, one sentence to your AI is enough.'],
+      ['Does it work without your server?', 'Yes. The command-line tool runs entirely on your machine and comes with the same MCP server.'],
+      ['How do I disconnect?', 'Remove the server in your AI’s settings. There is nothing to delete on our side, because we store nothing.'],
+    ],
+    lokalLink: 'Set it up locally on your own machine',
+    grenzenLink: 'What the Vincent score tells you and what it does not',
+    datenLink: 'Privacy',
+    cta: 'Try it in the browser first',
+  },
+}[lang];
+---
+<SubPage title={T.titel} description={T.beschreibung} heading={T.titel} lang={lang}>
+  <p class="lead">{T.lead}</p>
+
+  <div class="adresse">
+    <span class="klein">{T.adresseLabel}</span>
+    <div class="zeile">
+      <code id="mcp-adresse">{t.verbindenAdresse}</code>
+      <button type="button" class="kopieren" data-kopieren="mcp-adresse" data-kopiert={t.kopiertKurz}><span>{t.kopieren}</span><span class="vh">: {T.adresseLabel}</span></button>
+    </div>
+    <span class="klein">{T.ohne}</span>
+  </div>
+
+  <h2>{T.fragenTitel}</h2>
+  <p>{T.fragenVor}</p>
+  <ul class="saetze">{T.fragen.map((f) => <li>{f}</li>)}</ul>
+
+  <h2 id="einrichten">{T.einrichtenTitel}</h2>
+  <p>{T.einrichtenVor}</p>
+  <dl class="apps">
+    {t.verbindenApps.map((v, i) => (
+      <div>
+        <dt>{v.app}</dt>
+        <dd>
+          <p>{v.text}</p>
+          {v.code && (
+            <div class="zeile">
+              <code id={`mcp-befehl-${i}`}>{v.code}</code>
+              <button type="button" class="kopieren" data-kopieren={`mcp-befehl-${i}`} data-kopiert={t.kopiertKurz}><span>{t.kopieren}</span><span class="vh">: {v.app}</span></button>
+            </div>
+          )}
+          {v.link && <a class="knopf" href={v.link} target={v.link.startsWith('https:') ? '_blank' : undefined} rel={v.link.startsWith('https:') ? 'noopener noreferrer' : undefined} data-mitkopieren={v.kopiert ? 'mcp-adresse' : undefined}>{v.linkText}</a>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <p>{T.testen}</p>
+
+  <h2>{T.regelTitel}</h2>
+  <p>{T.regelText}</p>
+  <div class="zeile">
+    <code id="mcp-regel">{t.verbindenRegel}</code>
+    <button type="button" class="kopieren" data-kopieren="mcp-regel" data-kopiert={t.kopiertKurz}><span>{t.kopieren}</span><span class="vh">: {T.regelTitel}</span></button>
+  </div>
+  <p>{t.verbindenDanach}</p>
+
+  <h2>{T.werkzeugeTitel}</h2>
+  <dl class="liste">{T.werkzeuge.map(([name, text]) => <div><dt><code>{name}</code></dt><dd>{text}</dd></div>)}</dl>
+  <p>{T.werkzeugeDanach}</p>
+
+  <h2>{T.grenzenTitel}</h2>
+  <dl class="liste">{T.grenzen.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+  <p><a href={PFADE.grenzen[lang]}>{T.grenzenLink}</a></p>
+
+  <h2>{T.fragenUndAntwortenTitel}</h2>
+  <dl class="faq">{T.faq.map(([frage, antwort]) => <div><dt>{frage}</dt><dd>{antwort}</dd></div>)}</dl>
+  <p><a href={`${PFADE.start[lang]}#lokal`}>{T.lokalLink}</a> · <a href={PFADE.datenschutz[lang]}>{T.datenLink}</a></p>
+
+  <p class="cta"><a class="knopf" href={`${PFADE.start[lang]}#pruefen`}>{T.cta}</a></p>
+</SubPage>
+
+<script>
+  // Kopier-Knöpfe: Der Knopf behält seine Breite, solange „Kopiert“ dasteht.
+  const kopieren = async (text: string) => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
+  for (const knopf of document.querySelectorAll<HTMLButtonElement>('[data-kopieren]')) {
+    knopf.addEventListener('click', async () => {
+      if (!(await kopieren(document.getElementById(knopf.dataset.kopieren ?? '')?.textContent ?? ''))) return;
+      const wort = knopf.querySelector('span');
+      if (!wort) return;
+      const alt = wort.textContent;
+      knopf.style.minWidth = `${knopf.offsetWidth}px`;
+      wort.textContent = knopf.dataset.kopiert ?? '';
+      setTimeout(() => { wort.textContent = alt; knopf.style.minWidth = ''; }, 2000);
+    });
+  }
+  // ChatGPT füllt die Adresse nicht vor: beim Klick mitkopieren, der Link öffnet normal weiter.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-mitkopieren]')) {
+    link.addEventListener('click', () => { void kopieren(document.getElementById(link.dataset.mitkopieren ?? '')?.textContent ?? ''); });
+  }
+</script>
+
+<style>
+  .lead { font-size: 21px; line-height: 1.5; color: var(--ink); max-width: 680px; text-wrap: pretty; }
+  p, ul, dl { max-width: 720px; text-wrap: pretty; }
+  .klein { font-size: 15px; color: var(--muted); }
+  .adresse { display: grid; gap: 8px; max-width: 720px; margin: 24px 0 8px; padding: 20px; border-radius: 10px; background: var(--night); color: var(--paper); }
+  .adresse .klein { color: var(--paper); opacity: .85; }
+  .zeile { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; max-width: 720px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; overflow-wrap: anywhere; }
+  .zeile code { flex: 1 1 260px; min-width: 0; padding: 12px 14px; border-radius: 6px; background: #fff; color: var(--night); border: 1px solid var(--line); }
+  .kopieren { flex: none; min-height: 46px; padding: 0 18px; border: 0; border-radius: 6px; background: var(--yellow); color: var(--night); font: inherit; font-weight: 600; cursor: pointer; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .kopieren { position: relative; }
+  .kopieren:hover { filter: brightness(.95); }
+  .kopieren:focus-visible, .knopf:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .adresse .kopieren:focus-visible { outline-color: var(--paper); }
+  .saetze { list-style: none; padding: 0; display: grid; gap: 8px; }
+  .saetze li { padding: 12px 16px; border-left: 3px solid var(--yellow); background: #fff; border-radius: 0 6px 6px 0; color: var(--ink); }
+  dl { margin: 16px 0; border-top: 1px solid var(--line); }
+  dl > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 2px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  dt { font-weight: 600; color: var(--ink); }
+  dd { margin: 0; display: grid; gap: 10px; justify-items: start; }
+  dd p { margin: 0; }
+  dd .zeile { width: 100%; }
+  .faq > div { grid-template-columns: minmax(0, 1fr); }
+  .cta { margin: 32px 0 0; }
+  @media (max-width: 600px) { dl > div { grid-template-columns: minmax(0, 1fr); } }
+</style>

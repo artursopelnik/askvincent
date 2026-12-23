@@ -265,9 +265,9 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
       <p class="klein"><a href="/askvincent/SKILL.md" target="_blank" rel="noopener">{t.skillAnsehen}<span class="visually-hidden">{lang === 'de' ? ' (öffnet in neuem Tab)' : ' (opens in a new tab)'}</span></a></p>
     </li>
   </ol>
-  <p class="verbinden-danach">{t.verbindenDanach}</p>
+  <p class="verbinden-danach">{t.verbindenDanach} <a href={t.pfadVerbinden}>{t.verbindenMehr}</a></p>
   <p class="klein gedimmt">{t.werkzeugeText}</p>
-  <div class="lokal">
+  <div class="lokal" id="lokal">
     <h3>{t.lokalTitel}</h3>
     <p>{t.lokalText}</p>
     <ul class="lokal-zeilen">
