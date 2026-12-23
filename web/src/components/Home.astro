@@ -217,7 +217,11 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
     <p>{t.lesezeichenText}</p>
     <p class="klein gedimmt">{t.lesezeichenTipp}</p>
   </div>
-  <a class="knopf-gelb lesezeichen-knopf" href={t.lesezeichen} draggable="true">{t.lesezeichenKnopf}</a>
+  <div class="lesezeichen-knoepfe">
+    <a class="knopf-gelb lesezeichen-knopf" href={t.lesezeichen} draggable="true">{t.lesezeichenKnopf}</a>
+    <button type="button" class="knopf-rand kopier-knopf" data-kopieren="lesezeichen-adresse" data-kopiert={t.kopiertKurz}>{t.lesezeichenKopieren}</button>
+    <span id="lesezeichen-adresse" hidden>{t.lesezeichen}</span>
+  </div>
 </section>
 
 <section id="fragen" class="innen abschnitt" aria-labelledby="fragen-titel">
@@ -442,6 +446,8 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   .lesezeichen { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; }
   .lesezeichen > div { flex: 1 1 420px; }
   .lesezeichen-knopf { cursor: grab; }
+  .lesezeichen-knoepfe { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .lesezeichen-knoepfe .kopier-knopf { border: 1.5px solid var(--night); min-height: 50px; }
   .fragen { max-width: 760px; display: grid; gap: 10px; }
   .fragen details { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 0 18px; }
   .fragen summary { cursor: pointer; font-weight: 600; padding: 14px 0; min-height: 24px; }

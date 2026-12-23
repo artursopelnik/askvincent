@@ -104,7 +104,8 @@ const basis = {
     lesezeichenTitel: 'Seiten hinter Login oder im Intranet',
     lesezeichenText: 'Zieh diesen Knopf in deine Lesezeichenleiste. Auf jeder Seite, die du gerade siehst, nimmt er den Text (oder deine Markierung) und öffnet Vincent damit. Der Text geht nicht über unseren Server, Zugangsdaten braucht es keine.',
     lesezeichenKnopf: 'Mit Vincent prüfen',
-    lesezeichenTipp: 'Auf dem Handy: Lesezeichen anlegen und die Adresse durch den Inhalt dieses Knopfs ersetzen.',
+    lesezeichenTipp: 'Auf dem Handy: „Adresse kopieren“ antippen, ein Lesezeichen für irgendeine Seite anlegen, es bearbeiten und die kopierte Adresse statt der alten einfügen.',
+    lesezeichenKopieren: 'Adresse kopieren',
     fragenTitel: 'Häufige Fragen',
     fragen: [
       ['Ist Vincent ein KI-Detektor?', 'Nein. Vincent sagt nicht, wer einen Text geschrieben hat, sondern ob er nach Schema klingt. Auch Menschen schreiben Floskeln, und gute KI-Texte können einzigartig sein. Darum gibt es keine Prozentzahl „KI oder Mensch“, sondern Stellen mit Begründung.'],
@@ -268,7 +269,8 @@ const basis = {
     lesezeichenTitel: 'Pages behind a login or on an intranet',
     lesezeichenText: 'Drag this button to your bookmarks bar. On any page you are viewing, it takes the text (or your selection) and opens Vincent with it. The text does not pass through our server, and no credentials are needed.',
     lesezeichenKnopf: 'Check with Vincent',
-    lesezeichenTipp: 'On a phone: create a bookmark and replace its address with this button’s link.',
+    lesezeichenTipp: 'On a phone: tap “Copy address”, bookmark any page, edit that bookmark and paste the copied address in place of the old one.',
+    lesezeichenKopieren: 'Copy address',
     fragenTitel: 'Questions',
     fragen: [
       ['Is Vincent an AI detector?', 'No. Vincent does not say who wrote a text, but whether it sounds generic. People write filler too, and good AI texts can be unique. So there is no \u201cAI or human\u201d percentage, just passages with reasons.'],
