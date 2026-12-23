@@ -288,6 +288,7 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
 </main>
 
 <footer class="innen fuss">
+  <a class="ph" href="https://www.producthunt.com/products/askvincent?utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-askvincent" target="_blank" rel="noopener noreferrer"><img src="/product-hunt.svg" alt={t.productHunt} width="200" height="54" loading="lazy" /></a>
   <span><a href={t.pfadWarum}>{t.navWarum}</a> <a href={t.pfadGrenzen}>{t.navGrenzen}</a> <a href={t.github} rel="noopener">{t.navCode}</a> <a href={t.pfadImpressum}>{t.impressum}</a> <a href={t.pfadDatenschutz}>{t.datenschutz}</a></span>
 </footer>
 </div>
@@ -505,5 +506,8 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   .fuss { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; padding-top: 56px; padding-bottom: 32px; font-size: 15px; color: var(--muted); }
   .fuss span:last-child { display: flex; flex-wrap: wrap; gap: 4px 20px; }
   .fuss a { display: inline-block; padding: 6px 0; }
+  .fuss { align-items: center; }
+  .fuss a.ph { padding: 0; line-height: 0; }
+  .fuss a.ph img { display: block; width: 200px; height: auto; }
   @media (max-width: 560px) { .karte { padding: 6px 14px 16px; } .url-zeile .knopf-gelb, .zeile .knopf-gelb { width: 100%; } }
 </style>

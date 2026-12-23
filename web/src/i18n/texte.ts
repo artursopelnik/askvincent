@@ -106,6 +106,7 @@ const basis = {
     lesezeichenKnopf: 'Mit Vincent prüfen',
     lesezeichenTipp: 'Auf dem Handy: „Adresse kopieren“ antippen, ein Lesezeichen für irgendeine Seite anlegen, es bearbeiten und die kopierte Adresse statt der alten einfügen.',
     lesezeichenKopieren: 'Adresse kopieren',
+    productHunt: 'AskVincent bei Product Hunt (neues Fenster)',
     fragenTitel: 'Häufige Fragen',
     fragen: [
       ['Ist Vincent ein KI-Detektor?', 'Nein. Vincent sagt nicht, wer einen Text geschrieben hat, sondern ob er nach Schema klingt. Auch Menschen schreiben Floskeln, und gute KI-Texte können einzigartig sein. Darum gibt es keine Prozentzahl „KI oder Mensch“, sondern Stellen mit Begründung.'],
@@ -271,6 +272,7 @@ const basis = {
     lesezeichenKnopf: 'Check with Vincent',
     lesezeichenTipp: 'On a phone: tap “Copy address”, bookmark any page, edit that bookmark and paste the copied address in place of the old one.',
     lesezeichenKopieren: 'Copy address',
+    productHunt: 'AskVincent on Product Hunt (new window)',
     fragenTitel: 'Questions',
     fragen: [
       ['Is Vincent an AI detector?', 'No. Vincent does not say who wrote a text, but whether it sounds generic. People write filler too, and good AI texts can be unique. So there is no \u201cAI or human\u201d percentage, just passages with reasons.'],
