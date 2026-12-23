@@ -103,13 +103,19 @@ function holen(u, umleitungen = 0) {
 
 const sauber = (s) => (s ?? '').replace(/\s+\n/g, '\n').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
 
+/** Text eines kleinen HTML-Stücks. Das Fenster wird danach geschlossen, sonst bleibt es im Speicher liegen. */
+function nurText(html) {
+  const fenster = new JSDOM(html).window;
+  try { return sauber(fenster.document.body.textContent); } finally { fenster.close(); }
+}
+
 /** Klappentext oder Produktbeschreibung aus JSON-LD, sonst null. */
 function strukturiert(doc) {
   for (const s of doc.querySelectorAll('script[type="application/ld+json"]')) {
     try {
       const daten = [JSON.parse(s.textContent)].flat().flatMap((d) => (d['@graph'] ? d['@graph'] : [d]));
       const t = daten.find((d) => /Book|Product/i.test([d['@type']].flat().join(' ')) && d.description);
-      if (t) return sauber(new JSDOM(`<p>${t.description}</p>`).window.document.body.textContent);
+      if (t) return nurText(`<p>${t.description}</p>`);
     } catch { /* kaputtes JSON-LD überspringen */ }
   }
   return null;
@@ -119,10 +125,13 @@ function strukturiert(doc) {
 const BLOCK = 'p,li,h1,h2,h3,h4,h5,h6,div,section,article,blockquote,figcaption,td,th,dt,dd,tr,pre';
 function blockText(html) {
   if (!html) return '';
-  const d = new JSDOM(`<body>${html}</body>`).window.document;
-  for (const br of d.querySelectorAll('br')) br.replaceWith('\n');
-  for (const el of d.querySelectorAll(BLOCK)) el.append('\n');
-  return ohneWiederholung(sauber(d.body.textContent));
+  const fenster = new JSDOM(`<body>${html}</body>`).window;
+  try {
+    const d = fenster.document;
+    for (const br of d.querySelectorAll('br')) br.replaceWith('\n');
+    for (const el of d.querySelectorAll(BLOCK)) el.append('\n');
+    return ohneWiederholung(sauber(d.body.textContent));
+  } finally { fenster.close(); }
 }
 
 // Karussells und Slider wiederholen Absätze (oft für die Endlosschleife). Jeder längere Absatz zählt nur einmal.
@@ -140,20 +149,23 @@ export function ohneWiederholung(text) {
 export function texteAus(html, url) {
   // Ohne Skripte und ohne Nachladen: Die Seite wird nur gelesen.
   const dom = new JSDOM(html, { url, virtualConsole: new VirtualConsole() });
-  const doc = dom.window.document;
-  const titel = sauber(doc.querySelector('title')?.textContent).slice(0, 200);
-  // Sprache der Seite, damit der Browser die passenden Regeln nimmt
-  const sprache = (doc.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase();
-  const beschreibung = sauber(doc.querySelector('meta[name="description"]')?.getAttribute('content'));
-  const klappentext = strukturiert(doc);
-  const artikel = new Readability(doc).parse();
-  const haupttext = blockText(artikel?.content).slice(0, 30_000);
-  const teile = [
-    klappentext && { art: 'klappentext', text: klappentext },
-    haupttext && { art: 'haupttext', text: haupttext },
-    beschreibung && { art: 'beschreibung', text: beschreibung },
-  ].filter(Boolean);
-  return { titel, url, sprache, teile };
+  // Fenster am Ende schließen: Ohne das hält jsdom jede geladene Seite im Speicher, bis der Dienst abstürzt.
+  try {
+    const doc = dom.window.document;
+    const titel = sauber(doc.querySelector('title')?.textContent).slice(0, 200);
+    // Sprache der Seite, damit der Browser die passenden Regeln nimmt
+    const sprache = (doc.documentElement.getAttribute('lang') || '').slice(0, 2).toLowerCase();
+    const beschreibung = sauber(doc.querySelector('meta[name="description"]')?.getAttribute('content'));
+    const klappentext = strukturiert(doc);
+    const artikel = new Readability(doc).parse();
+    const haupttext = blockText(artikel?.content).slice(0, 30_000);
+    const teile = [
+      klappentext && { art: 'klappentext', text: klappentext },
+      haupttext && { art: 'haupttext', text: haupttext },
+      beschreibung && { art: 'beschreibung', text: beschreibung },
+    ].filter(Boolean);
+    return { titel, url, sprache, teile };
+  } finally { dom.window.close(); }
 }
 
 export async function seiteLaden(roh) {
