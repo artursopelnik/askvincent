@@ -10,20 +10,20 @@ AskVincent prüft nach festen Regeln, ohne Sprachmodell. Es liefert einen Vincen
 ## Welcher Weg
 
 1. **MCP-Werkzeuge vorhanden** (`check_text`, `check_url`, `fix_safe`, `get_rules`): diese nutzen.
-2. **Sonst die Kommandozeile**, wenn sie installiert ist: `askvincent check --json --lang de datei.md` (Markdown wird erkannt, stdin mit `-`). Website: `askvincent scan <url> --json`.
+2. **Sonst die Kommandozeile**, wenn sie installiert ist: `askvincent check --json datei.md` (Markdown und Sprache werden erkannt, stdin mit `-`). Website: `askvincent scan <url> --json`.
 3. **Sonst den öffentlichen Server** per HTTP:
 
 ```bash
 curl -s https://askvincent.app/mcp \
   -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
-  -d "$(jq -n --arg t "$(cat datei.md)" '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"check_text",arguments:{text:$t,lang:"de"}}}')"
+  -d "$(jq -n --arg t "$(cat datei.md)" '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"check_text",arguments:{text:$t}}}')"
 ```
 
 Texte werden dort nicht gespeichert. Für vertrauliche Texte trotzdem den lokalen Weg nehmen (`askvincent mcp` oder die Kommandozeile).
 
 ## Ablauf
 
-1. **Prüfen.** `check_text` mit der richtigen Sprache (`de` oder `en`). Bei Markdown `markdown: true`.
+1. **Prüfen.** `check_text` mit dem Text. Deutsch oder Englisch erkennt Vincent selbst, `lang` in der Antwort nennt die benutzten Regeln. Nur bei sehr kurzen Texten `lang` mitgeben (`de` oder `en`). Bei Markdown `markdown: true`.
 2. **Sichere Stellen** kann `fix_safe` selbst beheben (Gedankenstriche, Füllwörter, Anführungszeichen). Danach bleibt der Rest.
 3. **Umschreiben.** Nur die Fundstellen ändern, jeweils nach dem Hinweis der Regel. Zahlen, Daten, Beträge, Fristen, Namen, wörtliche Zitate, Quellen und rechtliche Formulierungen bleiben genau gleich. Nichts dazuerfinden: keine neuen Fakten, Beispiele, Erfahrungen oder Zitate. Was nicht im Text steht, kommt auch nicht hinein. Vor der Abgabe Zahlen und Namen in Vorher und Nachher abgleichen.
 4. **Erneut prüfen.** Höchstens drei Runden. Danach aufhören, auch wenn der Score unter 90 liegt, und die offenen Stellen nennen.

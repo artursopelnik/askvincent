@@ -143,6 +143,21 @@ test('Englische Website auf der deutschen Seite: beide Fassungen mit denselben R
   expect(Math.abs(await score(page) - alt)).toBeLessThan(10);
 });
 
+test('Deutscher Beitrag auf der englischen Seite: deutsche Regeln, auch wenn die Website lang="en" meldet', async ({ page }) => {
+  const text = 'In einer Welt, in der nichts mehr sicher scheint, muss Lena eine Entscheidung treffen – eine Entscheidung, die alles verändern wird. Letztendlich ist es eine Reise zu sich selbst, die noch lange nachhallt.';
+  await page.route('**/api/seite?*', (r) => r.fulfill({ json: { url: 'https://example.org/blog', titel: 'Blog', sprache: 'en', teile: [{ art: 'haupttext', text }] } }));
+  await page.goto('/');
+  await page.locator('#eingabe').fill(text);
+  await page.locator('#form-text button[type=submit]').click();
+  await expect(page.locator('#ergebnis')).toContainText('The text is in German, so Vincent checks it with the German rules.');
+  const wert = await score(page);
+  await page.goto('/');
+  await page.locator('#eingabe').fill('https://example.org/blog');
+  await page.locator('#form-text button[type=submit]').click();
+  await expect(page.locator('#ergebnis')).toContainText('The page is in German, so Vincent checks it with the German rules.');
+  expect(await score(page)).toBe(wert);
+});
+
 test('Stelle für Stelle antippen: der Vergleich zeigt den Weg vom Anfang bis 100', async ({ page }) => {
   await beispiel(page);
   const stellen = page.locator('#ergebnis-text a.stelle[data-regel] mark');

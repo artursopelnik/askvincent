@@ -3,15 +3,19 @@
 import { z } from 'zod';
 
 export const MAX_ZEICHEN = 20_000;
-const SPRACHE = z.enum(['de', 'en']).optional().describe('Sprache der Regeln: de oder en. Ohne Angabe erkennt Vincent sie selbst');
+const SPRACHE = z.enum(['de', 'en']).optional().describe('Meist weglassen: Vincent erkennt Deutsch und Englisch am Text. Die Angabe zählt nur, wenn er sich nicht festlegen kann. Usually omit: Vincent detects German and English from the text itself');
 
 const NUR_DE_EN = 'Vincent prüft bisher nur Deutsch und Englisch. Dieser Text ist in einer anderen Sprache, ein Score wäre bedeutungslos. Vincent checks German and English only; this text is in another language, so a score would be meaningless.';
 
-/** Sprache für die Regeln: angegeben, sonst erkannt, sonst Deutsch. 'andere' heißt: nicht prüfen. */
-function spracheFuer(k, text, lang) {
-  if (lang) return lang;
-  const e = k.erkenneSprache ? k.erkenneSprache(text) : null;
-  return e ?? 'de';
+/**
+ * Sprache für die Regeln. 'andere' heißt: nicht prüfen.
+ * Der Text geht vor: Ein Assistent kann die Sprache des Gesprächs angeben, eine deutsche Seite kann lang="en" tragen.
+ * Die Angabe zählt bei zu kurzem Text und erzwingt die Prüfung, wo Vincent eine andere Sprache vermutet.
+ */
+function spracheFuer(k, text, angegeben, derSeite) {
+  const e = k.erkenneSprache(text);
+  if (e === 'de' || e === 'en') return e;
+  return angegeben ?? e ?? (derSeite === 'en' ? 'en' : 'de');
 }
 
 const HINWEIS = {
@@ -22,6 +26,7 @@ const HINWEIS = {
 /** Knappe Form eines Ergebnisses für Agenten. */
 export function kurz(r) {
   return {
+    lang: r.lang,
     score: r.vincentValue,
     verdict: r.verdict,
     unique: r.badge,
@@ -69,21 +74,20 @@ export function werkzeugeAnmelden(server, k) {
     description: 'Lädt eine öffentliche Seite, zieht Klappentext, Haupttext und Beschreibung heraus und prüft jeden Teil. Interne Adressen und Seiten mit Anmeldung gehen nicht. Loads a public page and checks its texts.',
     inputSchema: {
       url: z.string().url().describe('Öffentliche Adresse, http oder https'),
-      lang: SPRACHE.describe('Regeln erzwingen. Ohne Angabe: Sprache der Seite'),
+      lang: SPRACHE,
     },
     annotations: { ...ANNO, openWorldHint: true },
-  }, async ({ url, lang }) => {
+  }, async ({ url, lang: angegeben }) => {
     if (k.darfSeite && !k.darfSeite()) return fehler('Tageslimit für Website-Prüfungen erreicht. Prüfe den Text stattdessen mit check_text.');
     let seite;
     try { seite = await k.seiteLaden(url); } catch (e) { return fehler(`Seite nicht prüfbar: ${e.code || e.message}`); }
     const roh = seite.teile || [];
     if (roh.length === 0) return fehler('Auf der Seite steht kein prüfbarer Text.');
-    const erkannt = lang || spracheFuer(k, roh.map((t) => t.text).join('\n'), (['de', 'en'].includes(seite.sprache) ? seite.sprache : undefined));
-    if (erkannt === 'andere') return fehler(NUR_DE_EN);
-    const sprache = erkannt;
-    const teile = roh.map((t) => ({ part: t.art, ...kurz(k.checkWithRules(t.text, k.regeln(sprache), { lang: sprache })), text: t.text.slice(0, 4000) }));
+    const lang = spracheFuer(k, roh.map((t) => t.text).join('\n'), angegeben, seite.sprache);
+    if (lang === 'andere') return fehler(NUR_DE_EN);
+    const teile = roh.map((t) => ({ part: t.art, ...kurz(k.checkWithRules(t.text, k.regeln(lang), { lang })), text: t.text.slice(0, 4000) }));
     const schwach = teile.reduce((a, b) => (b.score < a.score ? b : a));
-    return ergebnis({ url: seite.url, title: seite.titel, lang: sprache, score: schwach.score, verdict: schwach.verdict, unique: teile.every((t) => t.unique), parts: teile });
+    return ergebnis({ url: seite.url, title: seite.titel, lang, score: schwach.score, verdict: schwach.verdict, unique: teile.every((t) => t.unique), parts: teile });
   });
 
   server.registerTool('fix_safe', {
@@ -104,7 +108,7 @@ export function werkzeugeAnmelden(server, k) {
   server.registerTool('get_rules', {
     title: 'Regeln',
     description: 'Liefert die aktuellen Regeln mit Name, Hinweis und Beispielen. Gut, um vor dem Schreiben zu wissen, was Vincent anstreicht. Returns the current rules.',
-    inputSchema: { lang: SPRACHE },
+    inputSchema: { lang: SPRACHE.describe('Sprache des Textes, den du schreibst: de oder en. Ohne Angabe de') },
     annotations: ANNO,
   }, async ({ lang = 'de' }) => ergebnis({
     lang,
