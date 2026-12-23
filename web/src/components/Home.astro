@@ -218,7 +218,8 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
     <p class="klein gedimmt">{t.lesezeichenTipp}</p>
   </div>
   <div class="lesezeichen-knoepfe">
-    <a class="knopf-gelb lesezeichen-knopf" href={t.lesezeichen} draggable="true">{t.lesezeichenKnopf}</a>
+    {/* Lesezeichen mit javascript:-Adresse bekommen in keinem Browser ein Symbol der Seite. Das unsichtbare Zeichen landet beim Ziehen im Namen des Lesezeichens (Artur, 23.12.2026). */}
+    <a class="knopf-gelb lesezeichen-knopf" href={t.lesezeichen} draggable="true"><span class="visually-hidden" aria-hidden="true">💬 </span>{t.lesezeichenKnopf}</a>
     <button type="button" class="knopf-rand kopier-knopf" data-kopieren="lesezeichen-adresse" data-kopiert={t.kopiertKurz}>{t.lesezeichenKopieren}</button>
     <span id="lesezeichen-adresse" hidden>{t.lesezeichen}</span>
   </div>
