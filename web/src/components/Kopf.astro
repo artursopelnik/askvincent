@@ -16,6 +16,10 @@ const start = startseite ? '' : t.pfadStart;
         <a href={t.pfadWarum}>{t.navWarum}</a>
         <a href={`${start}#preise`}>{t.navPreise}</a>
         <a href={GITHUB} rel="noopener" class="gh" aria-label={t.navCode}>GitHub</a>
+        <a href="mailto:me@artursopelnik.de" class="kontakt" aria-label={t.kontaktLabel}>
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
+          <span>{t.navKontakt}</span>
+        </a>
         <a href={t.andereSpracheLink} hreflang={t.andereSpracheCode} lang={t.andereSpracheCode} aria-label={t.andereSpracheLabel}>{t.andereSpracheKurz}</a>
       </nav>
       <a href={`${start}#pruefen`} class="kopf-knopf" id="kopf-pruefen">{t.kopfPruefen}</a>
@@ -33,10 +37,21 @@ const start = startseite ? '' : t.pfadStart;
   .nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-left: auto; font-size: 16px; }
   .nav a { color: var(--paper); text-decoration: none; padding: 10px 2px; }
   .nav a:hover, .nav a:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
-  @media (max-width: 720px) { .nav a:not([hreflang]):not(.gh) { display: none; } .marke { font-size: 22px; } .kopf-knopf { padding: 0 14px; font-size: 15px; } }
+  /* Kontakt: am Computer als Wort, auf schmaleren Bildschirmen als Briefsymbol mit 44 px Tippfläche */
+  .kontakt svg { display: none; }
+  @media (max-width: 960px) {
+    .nav { align-items: center; }
+    .nav .kontakt { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; margin: 0 -10px; }
+    .kontakt svg { display: block; }
+    .kontakt span { display: none; }
+  }
+  /* Tablets: enger, damit alles in einer Zeile bleibt */
+  @media (max-width: 860px) { .kopf { gap: 12px; } .nav { gap: 8px 12px; font-size: 15px; } .marke { font-size: 22px; } }
+  @media (max-width: 720px) { .nav a:not([hreflang]):not(.gh):not(.kontakt) { display: none; } .kopf-knopf { padding: 0 14px; font-size: 15px; } }
   @media (max-width: 560px) { .nav { gap: 6px 16px; font-size: 15px; } }
-  /* Schmale Handys: enger, unter 360 px ohne Zeichen, damit der Knopf ganz sichtbar bleibt */
-  @media (max-width: 400px) { .kopf { gap: 10px; } .kopf-knopf { padding: 0 12px; } .nav { gap: 6px 12px; } }
+  /* Schmale Handys: enger, unter 375 px ohne Zeichen, damit der Knopf ganz sichtbar bleibt */
+  @media (max-width: 420px) { .kopf { gap: 10px; } .kopf-knopf { padding: 0 12px; } .nav { gap: 6px 12px; flex-wrap: nowrap; } .marke { gap: 7px; font-size: 20px; } .marke :global(svg) { width: 30px; height: 30px; } }
   @media (max-width: 560px) { .nav .gh { display: none; } }
-  @media (max-width: 359px) { .marke :global(svg) { display: none; } }
+  @media (max-width: 374px) { .marke :global(svg) { display: none; } }
+  @media (max-width: 359px) { .kopf { padding-inline: 16px; } }
 </style>
