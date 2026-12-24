@@ -17,7 +17,7 @@ const t = {
     hinweis: 'Die Beispielsätze sind für diese Seite erfunden.',
     filter: 'Regeln nach Gruppe zeigen', alle: 'Alle', link: 'Link zur Regel', gewicht: 'Gewicht', tipp: 'Tipp',
     anzahl: `${regelnDe.length} Regeln für Deutsch. Englisch hat ${regelnEn.length} eigene Regeln, Russisch ist in Arbeit.`,
-    ctaTitel: 'Prüf deinen Text auf diese Regeln', cta: 'Text jetzt prüfen', prompt: 'Diese Regeln als Prompt für deine KI kopieren',
+    ctaTitel: 'Prüf deinen Text auf diese Regeln', cta: 'Text jetzt prüfen',
   },
   en: {
     titel: `All ${regelnEn.length} rules with examples: AskVincent`, beschreibung: 'Every rule AskVincent uses to check English texts: an example before and after, the reason, the weight and a tip.', h1: 'All rules',
@@ -25,7 +25,7 @@ const t = {
     hinweis: 'The example sentences were made up for this page.',
     filter: 'Show rules by group', alle: 'All', link: 'Link to rule', gewicht: 'Weight', tipp: 'Tip',
     anzahl: `${regelnEn.length} rules for English. They are not translations: English has its own AI patterns, and title case is fine in English headings. German has ${regelnDe.length} rules.`,
-    ctaTitel: 'Check your text against these rules', cta: 'Check your text', prompt: 'Copy these rules as a prompt for your AI',
+    ctaTitel: 'Check your text against these rules', cta: 'Check your text',
   },
 }[lang];
 const gruppen = (Object.keys(GRUPPEN) as (keyof typeof GRUPPEN)[]).map((id) => ({ id, name: GRUPPEN_NAMEN[lang][id], regeln: rules.filter((r) => r.gruppe === id) }));
@@ -66,7 +66,6 @@ const gruppen = (Object.keys(GRUPPEN) as (keyof typeof GRUPPEN)[]).map((id) => (
   </div>
   <h2>{t.ctaTitel}</h2>
   <p><a class="knopf" href={`${PFADE.start[lang]}#pruefen`}>{t.cta}</a></p>
-  <p><a href={PFADE.prompt[lang]}>{t.prompt}</a></p>
 </SubPage>
 
 <style>

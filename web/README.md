@@ -22,8 +22,6 @@ Die Regeln laufen vollständig im Browser. Texte verlassen den Rechner nicht.
 
 Die Beispiele auf `/regeln` und `/rules` stehen in `src/data/regel-beispiele.json`, die Gruppen in `src/lib/regeln.js`. Fehlt einer Regel Beispiel oder Gruppe, bricht der Build ab. `npm test` prüft, dass Vincent die Regel im Vorher-Satz findet und im Nachher-Satz nichts mehr.
 
-Der Prompt zum Kopieren (`/de/prompt-gegen-ki-floskeln`, `/prompt-to-avoid-ai-phrases`) entsteht in `src/lib/prompt.js` aus denselben Regeln und Beispielen. `npm test` prüft, dass jede Regel darin steht und die kurze Fassung in die 1.500 Zeichen von ChatGPT passt.
-
 ## Sprachen
 
 - Alle Texte der Startseite stehen in `src/i18n/texte.ts`, die Seite selbst ist `src/components/Home.astro`.

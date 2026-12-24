@@ -41,9 +41,9 @@ Weitere Prüfungen:
 
 **Note T289 (24.12.2026):** Sammelprüfung auf `/de/fuer-buchhandel`, `/for-booksellers` und `/de/produkttexte-pruefen`. `npm test` prüft CSV (Trenner, Anführungszeichen, Umlaute aus Excel), Reihenfolge, Export ohne Formeln, 1000 Texte in unter 10 Sekunden und die Beispiellisten. `e2e/liste.spec.js` prüft unter der echten CSP in Chromium (1280, 390 und 320 px), Firefox und WebKit: Beispielliste, eigene CSV mit HTML, mehrere Dateien, Ablegen, lange Liste, Export und den Klick zum Prüffeld mit demselben Score. Nicht getestet: Screenreader, axe und Lighthouse für diese Seiten.
 
-## Prompt zum Kopieren
+## Kopier-Knöpfe
 
-**Note T291 (24.12.2026):** `/de/prompt-gegen-ki-floskeln` und `/prompt-to-avoid-ai-phrases` sind neu. `e2e/prompt.spec.js` prüft unter der echten CSP auf 1280, 390 und 320 px sowie in Firefox und WebKit: Beide Fassungen werden genau so kopiert, wie sie aus den Regeln entstehen, Links in Fußzeile und Regelseite, kein seitliches Scrollen. Die Kopier-Knöpfe auf `/de/verbinden` und `/connect` blockierte die CSP bisher, weil Astro das kleine Skript direkt in die Seite schrieb. Skripte liegen jetzt immer als Datei vor, der Test deckt das mit ab. Lighthouse und axe liefen für die neuen Seiten nicht.
+**Note T291 (24.12.2026):** Die Kopier-Knöpfe auf `/de/verbinden` und `/connect` blockierte die CSP, weil Astro das kleine Skript direkt in die Seite schrieb. Skripte liegen jetzt immer als Datei vor, `e2e/kopieren.spec.js` prüft es. Die Seite mit dem Prompt zum Kopieren hat Artur am selben Tag wieder entfernt.
 
 ## Domains und Sprachwahl (nginx)
 

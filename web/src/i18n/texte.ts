@@ -25,7 +25,6 @@ export const PFADE = {
   teams: { de: '/de/fuer-teams', en: '/for-teams' },
   // Nicht /mcp: Unter dieser Adresse antwortet der MCP-Server selbst.
   verbinden: { de: '/de/verbinden', en: '/connect' },
-  prompt: { de: '/de/prompt-gegen-ki-floskeln', en: '/prompt-to-avoid-ai-phrases' },
   testergebnisse: { de: '/de/testergebnisse', en: '/test-results' },
 } as const;
 export type Seite = keyof typeof PFADE;
@@ -149,7 +148,6 @@ const basis = {
     regelnLink: 'Alle {n} Regeln ansehen',
     grenzenLink: 'Was der Score aussagt und was nicht',
     navGrenzen: 'Grenzen',
-    navPrompt: 'Prompt gegen Floskeln',
     vorschauTitel: 'Das findet Vincent zum Beispiel',
     vorschauLink: 'Beispiele zu allen {n} Regeln',
     beispielTitel: 'Vorher und nachher',
@@ -319,7 +317,6 @@ const basis = {
     regelnLink: 'See all {n} rules',
     grenzenLink: 'What the score tells you and what it does not',
     navGrenzen: 'Limits',
-    navPrompt: 'Prompt to avoid AI phrases',
     vorschauTitel: 'What Vincent finds, for example',
     vorschauLink: 'Examples for all {n} rules',
     beispielTitel: 'Before and after',
@@ -567,7 +564,6 @@ function texte(lang: Sprache) {
     pfadWarum: PFADE.warum[lang],
     pfadGrenzen: PFADE.grenzen[lang],
     pfadVerbinden: PFADE.verbinden[lang],
-    pfadPrompt: PFADE.prompt[lang],
     pfadUnterstuetzer: PFADE.unterstuetzer[lang],
     github: GITHUB,
     marke: MARKE[lang],

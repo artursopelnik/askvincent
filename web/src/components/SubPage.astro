@@ -5,8 +5,8 @@ import { GITHUB, PFADE, type Sprache } from '../i18n/texte';
 interface Props { title: string; description: string; heading: string; lang?: Sprache; noindex?: boolean }
 const { title, description, heading, lang = 'de', noindex = false } = Astro.props;
 const t = {
-  de: { warum: 'Warum Vincent', grenzen: 'Grenzen', prompt: 'Prompt gegen Floskeln', impressum: 'Impressum', datenschutz: 'Datenschutz', unterstuetzer: 'Unterstützer', code: 'Code auf GitHub' },
-  en: { warum: 'Why Vincent', grenzen: 'Limits', prompt: 'Prompt to avoid AI phrases', impressum: 'Legal notice', datenschutz: 'Privacy', unterstuetzer: 'Supporters', code: 'Code on GitHub' },
+  de: { warum: 'Warum Vincent', grenzen: 'Grenzen', impressum: 'Impressum', datenschutz: 'Datenschutz', unterstuetzer: 'Unterstützer', code: 'Code auf GitHub' },
+  en: { warum: 'Why Vincent', grenzen: 'Limits', impressum: 'Legal notice', datenschutz: 'Privacy', unterstuetzer: 'Supporters', code: 'Code on GitHub' },
 }[lang];
 ---
 <Base title={title} description={description} lang={lang} noindex={noindex}>
@@ -16,7 +16,7 @@ const t = {
     <slot />
   </main>
   <footer class="sub-foot">
-    <span><a href={PFADE.warum[lang]}>{t.warum}</a> <a href={PFADE.grenzen[lang]}>{t.grenzen}</a> <a href={PFADE.prompt[lang]}>{t.prompt}</a> <a href={GITHUB} rel="noopener">{t.code}</a> <a href={PFADE.impressum[lang]}>{t.impressum}</a> <a href={PFADE.datenschutz[lang]}>{t.datenschutz}</a></span>
+    <span><a href={PFADE.warum[lang]}>{t.warum}</a> <a href={PFADE.grenzen[lang]}>{t.grenzen}</a> <a href={GITHUB} rel="noopener">{t.code}</a> <a href={PFADE.impressum[lang]}>{t.impressum}</a> <a href={PFADE.datenschutz[lang]}>{t.datenschutz}</a></span>
   </footer>
 </Base>
 
