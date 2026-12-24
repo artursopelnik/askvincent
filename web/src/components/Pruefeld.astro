@@ -1,0 +1,42 @@
+---
+// Eingabefeld für Unterseiten. Es übergibt den Text im Hash an die Startseite, wie das Lesezeichen:
+// Dort prüft der Browser sofort, der Text geht nie an den Server.
+// Das Feld hat absichtlich keinen Namen: Ohne Skript landet man auf der Startseite, und der Text steht nicht in der Adresse.
+import { TEXTE, type Sprache } from '../i18n/texte';
+
+interface Props { lang: Sprache }
+const t = TEXTE[Astro.props.lang];
+---
+<form class="pruefeld" action={`${t.pfadStart}#pruefen`} data-ziel={t.pfadStart} data-zu-kurz={t.skript.zuKurz} novalidate>
+  <label for="pruefeld-text">{t.labelText}</label>
+  <textarea id="pruefeld-text" rows="5" aria-describedby="pruefeld-hinweis pruefeld-meldung"></textarea>
+  <button type="submit" class="knopf">{t.pruefen}</button>
+  <p id="pruefeld-meldung" class="meldung" role="status" aria-live="polite"></p>
+  <p id="pruefeld-hinweis" class="hinweis">Alles bleibt in deinem Browser. Das Ergebnis siehst du auf der Startseite. Aussagekräftig ab etwa 75 Wörtern.</p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.pruefeld')!;
+  const feld = form.querySelector('textarea')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = feld.value.trim();
+    // Gleiche Grenze wie auf der Startseite, damit niemand für eine Fehlermeldung die Seite wechselt
+    const zuKurz = (text.match(/\p{L}[\p{L}\p{N}'-]*/gu) || []).length < 25;
+    form.querySelector('.meldung')!.textContent = zuKurz ? form.dataset.zuKurz! : '';
+    if (zuKurz) feld.focus();
+    else location.href = `${form.dataset.ziel}#text=${encodeURIComponent(text)}`;
+  });
+</script>
+
+<style>
+  .pruefeld { max-width: 720px; box-sizing: border-box; margin: 16px 0 0; padding: 18px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }
+  label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--ink); }
+  textarea { display: block; width: 100%; min-height: 132px; box-sizing: border-box; margin-bottom: 12px; padding: 12px 14px; border: 1.5px solid var(--muted); border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-size: 17px; line-height: 1.5; resize: vertical; }
+  textarea:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+  .knopf { justify-content: center; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+  .meldung { margin: 10px 0 0; font-size: 16px; font-weight: 600; color: var(--red); }
+  .meldung:empty { display: none; }
+  .hinweis { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+  @media (max-width: 560px) { .pruefeld { padding: 16px 14px; } .knopf { width: 100%; } }
+</style>

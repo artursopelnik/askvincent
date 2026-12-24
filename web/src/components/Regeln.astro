@@ -4,6 +4,7 @@ import regelnDe from '../lib/rules-de.json';
 import regelnEn from '../lib/rules-en.json';
 import { GRUPPEN, GRUPPEN_NAMEN, regelnMitBeispiel } from '../lib/regeln.js';
 import { PFADE, TEXTE, type Sprache } from '../i18n/texte';
+import { RATGEBER } from '../data/ratgeber';
 
 interface Props { lang: Sprache }
 const { lang } = Astro.props;
@@ -32,6 +33,7 @@ const gruppen = (Object.keys(GRUPPEN) as (keyof typeof GRUPPEN)[]).map((id) => (
 <SubPage title={t.titel} description={t.beschreibung} heading={t.h1} lang={lang}>
   <p class="text">{t.intro}</p>
   <p class="text">{t.anzahl} {t.hinweis}</p>
+  {lang === 'de' && <p class="text">Zum Einlesen: {Object.values(RATGEBER).map((x, i) => <>{i > 0 && ' und '}<a href={x.pfad}>{x.kurz}</a></>)}</p>}
   <div class="regeln">
     <fieldset class="filter">
       <legend>{t.filter}</legend>

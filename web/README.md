@@ -35,6 +35,7 @@ Der Prompt zum Kopieren (`/de/prompt-gegen-ki-floskeln`, `/prompt-to-avoid-ai-ph
 - Alte Pfade auf askvincent.app (`/regeln`, `/en/limits`) leiten dauerhaft auf den neuen Pfad.
 - Tests der Weiterleitungen: `npm run test:nginx` startet nginx aus dem Dockerfile mit `nginx.conf` und prüft sie mit Host-Kopfzeilen (braucht Docker und einen Build in `dist`).
 - Seiten je Anwendungsfall (Bewerbung, Newsletter, Produkttexte) gibt es nur auf Deutsch: Texte in `src/data/anwendungen.ts`, Seite in `src/components/Anwendung.astro`. Der Build bricht ab, wenn ein Beispiel nicht mehr zu den Regeln passt. Neue Seiten auch in `public/sitemap.xml` eintragen.
+- Ratgeberseiten (`/de/gedankenstriche-chatgpt`, `/de/typische-ki-formulierungen`) beantworten je eine Frage, bisher nur auf Deutsch: Texte in `src/data/ratgeber.ts`, Seite in `src/components/Ratgeber.astro`. Der Build prüft Formulierungen, Beispiele und Fließtext mit den echten Regeln. Das Prüffeld (`src/components/Pruefeld.astro`) übergibt den Text im Hash an die Startseite, er geht nicht an den Server.
 - Neue Sprache: Wörterbuch in `texte.ts`, Regeln in `cli/rules/<sprache>`, Seiten unter `src/pages/<sprache>/`, Sprache in `nginx.conf`.
 
 ## Website-Prüfung

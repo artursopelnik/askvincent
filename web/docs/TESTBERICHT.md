@@ -51,6 +51,10 @@ Weitere Prüfungen:
 
 **Note T261 (22.12.2026):** Englisch zieht auf askvincent.app. `npm run test:nginx` startet nginx 1.30 in Docker mit `nginx.conf` und dem Build und prüft per Host-Kopfzeile: askvincent.app Englisch mit 200, www.askvincent.app und askvincent.sotec.app mit 301 auf askvincent.app (Pfad und Abfrage bleiben, `/mcp` der alten Adresse ohne Weiterleitung), Sicherheitsheader und HSTS auch auf allen Weiterleitungen, Sitemap und robots, Sprachwahl in beide Richtungen mit deutschem und englischem Browser ohne Schleife. 16 von 16 grün.
 
+## Ratgeberseiten
+
+**Note T288 (24.12.2026):** `/de/gedankenstriche-chatgpt` und `/de/typische-ki-formulierungen` sind neu. `e2e/ratgeber.spec.js` prüft unter der echten CSP auf 1280, 390 und 320 px sowie in Firefox und WebKit: Das Prüffeld führt zum Ergebnis auf der Startseite, der Text steht in keiner Anfrage, zu kurzer Text gibt eine Meldung, kein seitliches Scrollen, jeder Link auf eine Regel trifft. 90 von 90 Browsertests grün. Lighthouse und axe liefen für die beiden Seiten nicht.
+
 ## Nicht getestet
 
 - Lighthouse und axe für `/regeln`, `/rules` und die Beispiele auf der Startseite seit dem Umbau vom 21.12.2026 (Ticket 232). Die Tabellen oben zeigen den Stand davor.

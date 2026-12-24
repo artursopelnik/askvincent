@@ -1,0 +1,135 @@
+---
+// Ratgeberseite: kurze Antwort, Liste oder Beispiele, Hinweis zur Beweiskraft, Prüffeld, Quellen.
+// Der Build bricht ab, wenn eine Formulierung oder ein Beispiel nicht mehr zu den Regeln passt oder der Text selbst Floskeln enthält.
+import SubPage from './SubPage.astro';
+import Pruefeld from './Pruefeld.astro';
+import { RATGEBER } from '../data/ratgeber';
+import { TEXTE } from '../i18n/texte';
+import { compileRules, checkWithRules } from '../lib/core.js';
+import { anker } from '../lib/regeln.js';
+import regelnDe from '../lib/rules-de.json';
+
+interface Props { seite: keyof typeof RATGEBER }
+const r = RATGEBER[Astro.props.seite];
+const t = TEXTE.de;
+const regeln = compileRules(regelnDe);
+const funde = (text: string) => checkWithRules(text, regeln).findings.sort((a, b) => a.index - b.index);
+const abbruch = (grund: string) => { throw new Error(`${r.pfad}: ${grund}`); };
+
+// Vorher in Stücken, jedes zweite ist markiert
+const stuecke = (text: string) => {
+  const teile: string[] = [];
+  let pos = 0;
+  for (const f of funde(text)) {
+    if (f.index < pos) continue;
+    teile.push(text.slice(pos, f.index), text.slice(f.index, f.index + f.length));
+    pos = f.index + f.length;
+  }
+  return [...teile, text.slice(pos)];
+};
+for (const b of r.beispiele) {
+  if (!funde(b.vorher).length || funde(b.nachher).length) abbruch(`Beispiel „${b.name}“ passt nicht mehr zu den Regeln.`);
+}
+
+const gruppen = (r.gruppen ?? []).map((g) => ({
+  titel: g.titel,
+  eintraege: g.eintraege.map((e) => {
+    const regel = regeln.find((x) => x.id === e.regel) ?? abbruch(`Regel ${e.regel} gibt es nicht.`);
+    for (const wort of e.worte) {
+      if (!regel.regexes.some((re: RegExp) => wort.search(re) >= 0)) abbruch(`Regel ${e.regel} findet „${wort}“ nicht.`);
+    }
+    return { ...e, name: regel.name, ab: regel.min_count, ziel: `${t.pfadRegeln}#${anker(regel.name)}` };
+  }),
+}));
+
+const fliesstext = [...r.antwort, r.beispieleVor, ...r.beispiele.map((b) => b.tipp ?? ''), ...r.abschnitte.flatMap((a) => a.text), ...r.beweis, r.gruppenDanach ?? '', ...gruppen.flatMap((g) => g.eintraege.map((e) => e.tipp)), r.feldText].filter(Boolean).join('\n');
+// Gleich lange Sätze (R22) sind bei einzelnen Tipps kein Mangel
+const eigene = funde(fliesstext).filter((f) => f.rule !== 'R22');
+if (eigene.length) abbruch(`Im eigenen Text steht: ${eigene.map((f) => `${f.name} („${fliesstext.slice(f.index, f.index + f.length)}“)`).join(', ')}`);
+
+const andere = Object.values(RATGEBER).filter((x) => x !== r);
+---
+<SubPage title={r.titel} description={r.beschreibung} heading={r.h1}>
+  {r.antwort.map((p) => <p class="lead">{p}</p>)}
+  <p class="cta"><a class="knopf" href="#pruefen">{t.kopfPruefen}</a></p>
+
+  {gruppen.length > 0 && <h2>{r.gruppenTitel}</h2>}
+  {gruppen.map((g) => (<>
+    <h3>{g.titel}</h3>
+    <ul class="karten">
+      {g.eintraege.map((e) => (
+        <li>
+          <a class="regel" href={e.ziel}>{e.name}</a>
+          <ul class="worte">{e.worte.map((w) => <li>„{w}“</li>)}</ul>
+          <p>{e.tipp}</p>
+          {e.ab && <p class="ab">Vincent meldet das erst ab {e.ab} Stellen im Text.</p>}
+        </li>
+      ))}
+    </ul>
+  </>))}
+  {r.gruppenDanach && <p class="danach">{r.gruppenDanach}</p>}
+  {gruppen.length > 0 && <p><a href={t.pfadRegeln}>{t.regelnLink.replace('{n}', String(t.regelAnzahl))}</a></p>}
+
+  <h2>{r.beispieleTitel}</h2>
+  <p>{r.beispieleVor}</p>
+  {r.beispiele.map((b) => (<>
+    <h3>{b.name}</h3>
+    {b.tipp && <p>{b.tipp}</p>}
+    <div class="vergleich">
+      <figure class="blatt">
+        <figcaption class="rot">{t.vorher}</figcaption>
+        <p>{stuecke(b.vorher).map((s, i) => (i % 2 === 1 ? <mark>{s}</mark> : s))}</p>
+      </figure>
+      <figure class="blatt">
+        <figcaption class="blau">{t.nachher}</figcaption>
+        <p>{b.nachher}</p>
+      </figure>
+    </div>
+  </>))}
+
+  {r.abschnitte.map((a) => (<>
+    <h2>{a.titel}</h2>
+    {a.text.map((p) => <p>{p}</p>)}
+  </>))}
+
+  <h2>Kein Beweis für KI</h2>
+  {r.beweis.map((p) => <p>{p}</p>)}
+  <p><a href={t.pfadGrenzen}>{t.grenzenLink}</a></p>
+
+  <h2 id="pruefen">{r.feldTitel}</h2>
+  <p>{r.feldText}</p>
+  <Pruefeld lang="de" />
+
+  <h2>Weiterlesen</h2>
+  <ul>
+    {andere.map((x) => <li><a href={x.pfad}>{x.kurz}</a></li>)}
+    <li><a href={t.pfadRegeln}>{t.vorschauLink.replace('{n}', String(t.regelAnzahl))}</a></li>
+  </ul>
+
+  <h2>Quellen</h2>
+  <ol class="quellen">{r.quellen.map(([text, url]) => <li><a href={url} rel="noopener">{text}</a></li>)}</ol>
+</SubPage>
+
+<style>
+  .lead { font-size: 21px; line-height: 1.5; color: var(--ink); max-width: 680px; }
+  .lead + .lead { margin-top: -6px; }
+  p { max-width: 720px; text-wrap: pretty; }
+  h3 { margin: 28px 0 10px; font-size: 19px; color: var(--ink); }
+  h3 + p { margin: 0 0 12px; }
+  .cta { margin: 24px 0; }
+  .karten { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  .karten > li, .blatt { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; }
+  .regel { display: inline-block; padding: 4px 0; font-size: 15px; font-weight: 600; color: var(--red); text-underline-offset: 4px; }
+  .worte { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 4px; color: var(--ink); font-weight: 600; line-height: 1.4; }
+  .karten p { margin: 10px 0 0; font-size: 17px; line-height: 1.5; }
+  .karten .ab { font-size: 15px; color: var(--muted); }
+  .danach { margin-top: 24px; }
+  .vergleich { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+  .blatt { margin: 0; }
+  .blatt figcaption { font-size: 15px; font-weight: 600; }
+  .blatt p { margin: 8px 0 0; line-height: 1.7; color: var(--ink); }
+  .rot { color: var(--red); }
+  .blau { color: var(--blue); }
+  .quellen { font-size: 15px; color: var(--muted); padding-left: 22px; display: grid; gap: 6px; }
+  .quellen a { overflow-wrap: anywhere; }
+</style>
