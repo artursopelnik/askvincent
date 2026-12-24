@@ -2,7 +2,7 @@
 import SubPage from './SubPage.astro';
 import regelnDe from '../lib/rules-de.json';
 import regelnEn from '../lib/rules-en.json';
-import { GRUPPEN, regelnMitBeispiel } from '../lib/regeln.js';
+import { GRUPPEN, GRUPPEN_NAMEN, regelnMitBeispiel } from '../lib/regeln.js';
 import { PFADE, TEXTE, type Sprache } from '../i18n/texte';
 
 interface Props { lang: Sprache }
@@ -15,21 +15,19 @@ const t = {
     intro: 'Frag Vincent prüft ohne Sprachmodell. Jede Regel zeigt an einem Beispiel, was sie findet, warum es stört und wie es besser klingt. Grobe Fehler verhindern das Urteil Einzigartig, alle anderen Funde senken den Vincent-Score, je nach Gewicht.',
     hinweis: 'Die Beispielsätze sind für diese Seite erfunden.',
     filter: 'Regeln nach Gruppe zeigen', alle: 'Alle', link: 'Link zur Regel', gewicht: 'Gewicht', tipp: 'Tipp',
-    gruppen: { fehler: 'Grobe Fehler', phrasen: 'Leere Phrasen', satzbau: 'Satzbau', behauptung: 'Behauptung und Werbung', form: 'Zeichen und Format' },
     anzahl: `${regelnDe.length} Regeln für Deutsch. Englisch hat ${regelnEn.length} eigene Regeln, Russisch ist in Arbeit.`,
-    ctaTitel: 'Prüf deinen Text auf diese Regeln', cta: 'Text jetzt prüfen',
+    ctaTitel: 'Prüf deinen Text auf diese Regeln', cta: 'Text jetzt prüfen', prompt: 'Diese Regeln als Prompt für deine KI kopieren',
   },
   en: {
     titel: `All ${regelnEn.length} rules with examples: AskVincent`, beschreibung: 'Every rule AskVincent uses to check English texts: an example before and after, the reason, the weight and a tip.', h1: 'All rules',
     intro: 'AskVincent checks without a language model. Each rule comes with an example: what it finds, why it gets in the way and what reads better. Serious errors rule out Unique, all other findings lower the Vincent score, depending on their weight.',
     hinweis: 'The example sentences were made up for this page.',
     filter: 'Show rules by group', alle: 'All', link: 'Link to rule', gewicht: 'Weight', tipp: 'Tip',
-    gruppen: { fehler: 'Serious errors', phrasen: 'Empty phrases', satzbau: 'Sentence patterns', behauptung: 'Claims and promotion', form: 'Characters and format' },
     anzahl: `${regelnEn.length} rules for English. They are not translations: English has its own AI patterns, and title case is fine in English headings. German has ${regelnDe.length} rules.`,
-    ctaTitel: 'Check your text against these rules', cta: 'Check your text',
+    ctaTitel: 'Check your text against these rules', cta: 'Check your text', prompt: 'Copy these rules as a prompt for your AI',
   },
 }[lang];
-const gruppen = (Object.keys(GRUPPEN) as (keyof typeof GRUPPEN)[]).map((id) => ({ id, name: t.gruppen[id], regeln: rules.filter((r) => r.gruppe === id) }));
+const gruppen = (Object.keys(GRUPPEN) as (keyof typeof GRUPPEN)[]).map((id) => ({ id, name: GRUPPEN_NAMEN[lang][id], regeln: rules.filter((r) => r.gruppe === id) }));
 ---
 <SubPage title={t.titel} description={t.beschreibung} heading={t.h1} lang={lang}>
   <p class="text">{t.intro}</p>
@@ -66,6 +64,7 @@ const gruppen = (Object.keys(GRUPPEN) as (keyof typeof GRUPPEN)[]).map((id) => (
   </div>
   <h2>{t.ctaTitel}</h2>
   <p><a class="knopf" href={`${PFADE.start[lang]}#pruefen`}>{t.cta}</a></p>
+  <p><a href={PFADE.prompt[lang]}>{t.prompt}</a></p>
 </SubPage>
 
 <style>

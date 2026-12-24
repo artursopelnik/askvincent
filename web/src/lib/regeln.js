@@ -11,6 +11,11 @@ export const GRUPPEN = {
   form: ['R1', 'R2', 'R3', 'R11', 'R12', 'R21', 'R25', 'R27', 'R28'],
 };
 
+export const GRUPPEN_NAMEN = {
+  de: { fehler: 'Grobe Fehler', phrasen: 'Leere Phrasen', satzbau: 'Satzbau', behauptung: 'Behauptung und Werbung', form: 'Zeichen und Format' },
+  en: { fehler: 'Serious errors', phrasen: 'Empty phrases', satzbau: 'Sentence patterns', behauptung: 'Claims and promotion', form: 'Characters and format' },
+};
+
 /** „Fett-Label-Listen“ wird #fett-label-listen. */
 export const anker = (name) => name.toLowerCase()
   .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')

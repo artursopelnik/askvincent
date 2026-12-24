@@ -171,19 +171,7 @@ const T = {
 </SubPage>
 
 <script>
-  // Kopier-Knöpfe: Der Knopf behält seine Breite, solange „Kopiert“ dasteht.
-  const kopieren = async (text: string) => { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } };
-  for (const knopf of document.querySelectorAll<HTMLButtonElement>('[data-kopieren]')) {
-    knopf.addEventListener('click', async () => {
-      if (!(await kopieren(document.getElementById(knopf.dataset.kopieren ?? '')?.textContent ?? ''))) return;
-      const wort = knopf.querySelector('span');
-      if (!wort) return;
-      const alt = wort.textContent;
-      knopf.style.minWidth = `${knopf.offsetWidth}px`;
-      wort.textContent = knopf.dataset.kopiert ?? '';
-      setTimeout(() => { wort.textContent = alt; knopf.style.minWidth = ''; }, 2000);
-    });
-  }
+  import { kopieren } from '../lib/kopieren.js';
   // ChatGPT füllt die Adresse nicht vor: beim Klick mitkopieren, der Link öffnet normal weiter.
   for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-mitkopieren]')) {
     link.addEventListener('click', () => { void kopieren(document.getElementById(link.dataset.mitkopieren ?? '')?.textContent ?? ''); });
