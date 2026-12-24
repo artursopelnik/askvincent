@@ -3,6 +3,7 @@
 // Beide Beispiel-Klappentexte werden beim Build mit den echten Regeln geprüft: der eine muss einzigartig sein,
 // der andere darf es nicht sein. Sonst bricht der Build, damit die Seite nichts zeigt, was Vincent nicht sagt.
 import SubPage from './SubPage.astro';
+import Sammelpruefung from './Sammelpruefung.astro';
 import { PFADE, type Sprache } from '../i18n/texte';
 import { compileRules, checkWithRules } from '../lib/core.js';
 import regelnDe from '../lib/rules-de.json';
@@ -20,6 +21,7 @@ const T = {
     beschreibung: 'Für Online-Buchhandel und Verlage: Vincent prüft jeden Klappentext und zeigt Lesern, welcher eigen klingt. Ohne Sprachmodell, nachvollziehbar, Hosting in der EU.',
     h1: 'Für Buchhandel und Verlage',
     lead: 'Leser entscheiden über den Klappentext. Viele davon klingen inzwischen gleich. Vincent prüft jeden Klappentext beim Einstellen und zeigt auf der Produktseite, welcher eigen klingt.',
+    listeLink: 'Eigene Klappentexte als Liste prüfen',
     beispielTitel: 'So sieht es im Shop aus',
     beispielHinweis: 'Beispiel mit erfundenen Titeln.',
     buecher: [
@@ -62,6 +64,7 @@ const T = {
     beschreibung: 'For online bookstores and publishers: Vincent checks every blurb and shows readers which one sounds like its own. No language model, traceable, hosted in the EU.',
     h1: 'For booksellers and publishers',
     lead: 'Readers decide by the blurb. Many blurbs now sound the same. Vincent checks every blurb when it goes into the shop and shows on the product page which one sounds like its own.',
+    listeLink: 'Check your own blurbs as a list',
     beispielTitel: 'What it looks like in the shop',
     beispielHinweis: 'Example with invented titles.',
     buecher: [
@@ -111,6 +114,7 @@ if (buecher[1].r.verdict === 'Einzigartig') throw new Error(`Buchhandel (${lang}
 ---
 <SubPage title={T.titel} description={T.beschreibung} heading={T.h1} lang={lang}>
   <p class="lead">{T.lead}</p>
+  <p><a href="#liste">{T.listeLink}</a></p>
 
   <h2>{T.beispielTitel}</h2>
   <p class="klein gedimmt">{T.beispielHinweis}</p>
@@ -136,6 +140,8 @@ if (buecher[1].r.verdict === 'Einzigartig') throw new Error(`Buchhandel (${lang}
       </article>
     ))}
   </div>
+
+  <Sammelpruefung lang={lang} art="klappentexte" />
 
   <h2>{T.soTitel}</h2>
   <ol class="schritte">

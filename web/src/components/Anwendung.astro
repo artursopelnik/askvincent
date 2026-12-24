@@ -2,6 +2,7 @@
 // Seite für einen Anwendungsfall: Floskeln, drei Beispiele, Fragen. Markiert wird beim Build mit den echten Regeln,
 // damit die Seite nichts verspricht, was die Prüfung nicht findet.
 import SubPage from './SubPage.astro';
+import Sammelpruefung from './Sammelpruefung.astro';
 import { ANWENDUNGEN } from '../data/anwendungen';
 import { TEXTE } from '../i18n/texte';
 import { compileRules, checkWithRules } from '../lib/core.js';
@@ -41,6 +42,7 @@ const pruefen = `${t.pfadStart}#pruefen`;
 <SubPage title={a.titel} description={a.beschreibung} heading={a.h1}>
   <p class="lead">{a.lead}</p>
   <p class="cta"><a class="knopf" href={pruefen}>{a.cta}</a></p>
+  {fall === 'produkttexte' && <p><a href="#liste">Viele Produkttexte als Liste prüfen</a></p>}
 
   <h2>Typische Floskeln</h2>
   {gruppen.map((g) => (
@@ -66,6 +68,8 @@ const pruefen = `${t.pfadStart}#pruefen`;
       </figure>
     </div>
   ))}
+
+  {fall === 'produkttexte' && <Sammelpruefung lang="de" art="produkttexte" />}
 
   <h2>{t.fragenTitel}</h2>
   <div class="fragen">{a.fragen.map(([frage, antwort]) => <details><summary>{frage}</summary><p>{antwort}</p></details>)}</div>

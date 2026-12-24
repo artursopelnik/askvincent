@@ -35,6 +35,10 @@ Weitere Prüfungen:
 - **Einzelwörter:** Kein einzelnes Wort allein in der letzten Zeile auf 390, 768 und 1440 px (Ausnahme: die bewusst getrennten Platzhalterzeilen im Impressum).
 - **Content Security Policy:** Seite und Prüfung laufen unter der Richtlinie aus `security-headers.inc` ohne Blockaden.
 
+## Viele Texte auf einmal
+
+**Note T289 (24.12.2026):** Sammelprüfung auf `/de/fuer-buchhandel`, `/for-booksellers` und `/de/produkttexte-pruefen`. `npm test` prüft CSV (Trenner, Anführungszeichen, Umlaute aus Excel), Reihenfolge, Export ohne Formeln, 1000 Texte in unter 10 Sekunden und die Beispiellisten. `e2e/liste.spec.js` prüft unter der echten CSP in Chromium (1280, 390 und 320 px), Firefox und WebKit: Beispielliste, eigene CSV mit HTML, mehrere Dateien, Ablegen, lange Liste, Export und den Klick zum Prüffeld mit demselben Score. Nicht getestet: Screenreader, axe und Lighthouse für diese Seiten.
+
 ## Domains und Sprachwahl (nginx)
 
 **Note Umzug auf eine Domain (22.12.2026):** Deutsch liegt jetzt unter `askvincent.app/de`, `fragvincent.sotec.app` leitet dauerhaft um. `npm run test:nginx` (23 Tests) prüft jede alte deutsche Adresse gegen ihr Gegenstück, `/mcp` und `SKILL.md` auf der alten Adresse ohne Weiterleitung, die Sprachwahl in beide Richtungen, jede Adresse der Sitemap mit 200 und eigenem canonical. Die Note T261 darunter beschreibt den Stand davor mit zwei Domains.

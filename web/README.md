@@ -48,6 +48,10 @@ Für den Reiter „Website“ läuft im selben Container ein kleiner Node-Dienst
 - `src/lib/unterschied.js` vergleicht zwei Fassungen Wort für Wort, `src/lib/bild.js` zeichnet Score und Einstufung als PNG. Beides läuft im Browser, gespeichert wird nichts.
 - Tests: `npm test`. Browsertests gegen den Build: `npm run build`, dann `npm run test:e2e` (einmal vorher `npx playwright install`).
 
+## Viele Texte auf einmal
+
+Auf `/de/fuer-buchhandel`, `/for-booksellers` und `/de/produkttexte-pruefen`: `src/components/Sammelpruefung.astro`, Verhalten in `src/lib/liste.js`, CSV und Wertung in `src/lib/sammlung.js`. Alles läuft im Browser. Gewertet wird wie im Prüffeld der Startseite, ein Klick öffnet den Text dort über `#text=`. Die Beispiellisten liegen in `public/beispiele/`, `npm test` prüft, dass darin jede Einstufung vorkommt.
+
 ## Deployment auf Coolify
 
 1. Repo in Coolify als neue Ressource anlegen, Build-Typ **Dockerfile**, Base Directory `/web`, Dockerfile Location `/Dockerfile` (relativ zum Base Directory).

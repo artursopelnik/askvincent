@@ -81,7 +81,7 @@ export const ANWENDUNGEN = {
     fragen: [
       ['Kann ich die Produktseite direkt prüfen?', 'Ja, mit ihrer Adresse im Reiter „Website“. Vincent lädt die öffentliche Seite einmal und speichert nichts. Die Zahl der Seiten pro Tag ist begrenzt, eingefügte Texte kannst du unbegrenzt prüfen.'],
       ['Mein Produkttext ist sehr kurz. Geht das?', 'Ab 25 Wörtern. Füg Beschreibung und Stichpunkte zusammen ein, dann ist das Ergebnis aussagekräftiger. Bei sehr kurzen Texten wiegt jede Floskel schwer.'],
-      ['Kann ich viele Produkttexte auf einmal prüfen?', 'Auf der Website prüfst du einen Text nach dem anderen. Hast du Vincent mit deiner KI verbunden, kann sie die Texte nacheinander prüfen lassen. Für große Mengen gibt es Enterprise auf Anfrage.'],
+      ['Kann ich viele Produkttexte auf einmal prüfen?', 'Ja. Wähl oben unter „Viele Texte auf einmal prüfen“ eine CSV-Datei oder mehrere einzelne Dateien. Die schwächsten Texte stehen im Ergebnis zuerst. Soll Vincent laufend in eurem System prüfen, gibt es Enterprise auf Anfrage.'],
     ],
   },
 };
