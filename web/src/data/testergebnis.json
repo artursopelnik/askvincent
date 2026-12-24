@@ -1,0 +1,2812 @@
+{
+ "de": {
+  "sorten": {
+   "literatur": {
+    "texte": 10,
+    "woerter": 4186,
+    "funde": 25,
+    "je1000": 6,
+    "ohneFund": 3,
+    "ab90": 6,
+    "ab70": 4,
+    "unter70": 0,
+    "median": 94.5,
+    "min": 72,
+    "max": 100
+   },
+   "nachrichten": {
+    "texte": 20,
+    "woerter": 5206,
+    "funde": 10,
+    "je1000": 1.9,
+    "ohneFund": 15,
+    "ab90": 17,
+    "ab70": 3,
+    "unter70": 0,
+    "median": 100,
+    "min": 71,
+    "max": 100
+   },
+   "ki": {
+    "texte": 20,
+    "woerter": 9211,
+    "funde": 183,
+    "je1000": 19.9,
+    "ohneFund": 2,
+    "ab90": 7,
+    "ab70": 7,
+    "unter70": 6,
+    "median": 78.5,
+    "min": 44,
+    "max": 100
+   }
+  },
+  "regeln": [
+   {
+    "id": "F1",
+    "name": "KI-Meta-Text im Ergebnis",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "F2",
+    "name": "Stehengebliebene Platzhalter",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "F3",
+    "name": "Markdown-Reste in Fließtext",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "F4",
+    "name": "Anrede wechselt zwischen Sie und du",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 2
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0.2
+    }
+   },
+   {
+    "id": "F6",
+    "name": "Spuren aus dem Chat-Werkzeug",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "F7",
+    "name": "Hinweis auf den Wissensstand des Modells",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R1",
+    "name": "Gedankenstriche im Fließtext",
+    "funde": {
+     "literatur": 1,
+     "nachrichten": 4,
+     "ki": 24
+    },
+    "je1000": {
+     "literatur": 0.2,
+     "nachrichten": 0.8,
+     "ki": 2.6
+    }
+   },
+   {
+    "id": "R2",
+    "name": "Englische Anführungszeichen",
+    "funde": {
+     "literatur": 5,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 1.2,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R3",
+    "name": "Großschreibung nach englischem Muster",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R4",
+    "name": "Einstiegsfloskeln",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R5",
+    "name": "Schlussfloskeln",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R6",
+    "name": "Lehnübersetzungen aus dem Englischen",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R7",
+    "name": "Leere Verstärker",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 2
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0.2
+    }
+   },
+   {
+    "id": "R8",
+    "name": "Kontrastformel gehäuft",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R9",
+    "name": "Frage mit Sofortantwort",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R10",
+    "name": "Dreierreihen gehäuft",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 47
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 5.1
+    }
+   },
+   {
+    "id": "R11",
+    "name": "Fett-Label-Listen",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 59
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 6.4
+    }
+   },
+   {
+    "id": "R12",
+    "name": "Emojis als Aufzählungszeichen",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R13",
+    "name": "Unbelegte Autorität",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R14",
+    "name": "Absicherungs-Floskeln",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R15",
+    "name": "Aufgeblähte Bedeutung",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R16",
+    "name": "Werbesprache",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R17",
+    "name": "Gehäufte Bindewörter",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R18",
+    "name": "Formel Herausforderungen und Zukunft",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R19",
+    "name": "Partizip-Anhängsel",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R20",
+    "name": "Semikolon statt Punkt",
+    "funde": {
+     "literatur": 18,
+     "nachrichten": 2,
+     "ki": 23
+    },
+    "je1000": {
+     "literatur": 4.3,
+     "nachrichten": 0.4,
+     "ki": 2.5
+    }
+   },
+   {
+    "id": "R21",
+    "name": "Unsichtbare Zeichen",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R22",
+    "name": "Gleichförmiger Satzrhythmus",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R23",
+    "name": "Nominalstil",
+    "funde": {
+     "literatur": 1,
+     "nachrichten": 4,
+     "ki": 8
+    },
+    "je1000": {
+     "literatur": 0.2,
+     "nachrichten": 0.8,
+     "ki": 0.9
+    }
+   },
+   {
+    "id": "R24",
+    "name": "Umschreibung statt „ist“",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R25",
+    "name": "Überschriften nach Doppelpunkt-Schema",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 18
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 2
+    }
+   },
+   {
+    "id": "R26",
+    "name": "Floskeln aus Social-Media-Posts",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R27",
+    "name": "Zahlen im englischen Format",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R28",
+    "name": "Genitiv mit Apostroph",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   }
+  ],
+  "einzeln": [
+   {
+    "sorte": "literatur",
+    "titel": "Rainer Maria Rilke, Die Aufzeichnungen des Malte Laurids Brigge (1910)",
+    "quelle": "https://www.gutenberg.org/ebooks/2188",
+    "woerter": 431,
+    "score": 81,
+    "funde": [
+     {
+      "regel": "R2",
+      "stelle": "…, es laut zu sagen: \"Es ist nichts geschehen.\" Noch einmal: \"Es is…"
+     },
+     {
+      "regel": "R2",
+      "stelle": "…ehen.\" Noch einmal: \"Es ist nichts geschehen.\" Hilft es? Daß mein…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…eider aufgehoben sind; weiße Kleider, die um…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…und lesen, unbesorgt; sorgen nicht um morge…"
+     }
+    ]
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Johann Wolfgang von Goethe, Die Leiden des jungen Werther (1774)",
+    "quelle": "https://www.gutenberg.org/ebooks/2407",
+    "woerter": 321,
+    "score": 72,
+    "funde": [
+     {
+      "regel": "R2",
+      "stelle": "…ieder vor mir auf.--\"Lieber Brunnen\", sagte ich, \"seithe…"
+     },
+     {
+      "regel": "R2",
+      "stelle": "…runnen\", sagte ich, \"seither hab' ich nicht mehr an deiner Kühle geruht, hab' in eilendem Vorübergehn dich manchmal nicht angesehn\".--Ich blickte hinab…"
+     },
+     {
+      "regel": "R2",
+      "stelle": "…t' es ihr abnehmen: \"nein!\""
+     }
+    ]
+   },
+   {
+    "sorte": "literatur",
+    "titel": "E. T. A. Hoffmann, Nachtstücke (1816)",
+    "quelle": "https://www.gutenberg.org/ebooks/6341",
+    "woerter": 401,
+    "score": 93,
+    "funde": [
+     {
+      "regel": "R20",
+      "stelle": "…nsche, alles Strebens; aber wie sich erheben…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…unvermeidlich gewesen; denn offenbar ging da…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…Doch diese vielleicht; denn sie sah ihm unve…"
+     }
+    ]
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Stefan Zweig, Brennendes Geheimnis (1911)",
+    "quelle": "https://www.gutenberg.org/ebooks/24173",
+    "woerter": 444,
+    "score": 98,
+    "funde": [
+     {
+      "regel": "R23",
+      "stelle": "…n, kaum zu blicken. Zu ihrer vormaligen leichten, gesellschaftlichen Konversation fanden sie jetzt nicht mehr zurück, schon zu sehr verstrickt in dem Ton der heißen Vertraulichkeiten, jener gefährlichen Worte, in denen die schmeichelnde Unzüchtigkeit von heimlichen Betastungen zittert. Ihr Gespräch stieß…"
+     }
+    ]
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Heinrich Heine, Die Harzreise (1826)",
+    "quelle": "https://www.gutenberg.org/ebooks/24249",
+    "woerter": 430,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Adalbert Stifter, Bunte Steine (1853)",
+    "quelle": "https://www.gutenberg.org/ebooks/29553",
+    "woerter": 383,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Robert Musil, Die Verwirrungen des Zöglings Törleß (1906)",
+    "quelle": "https://www.gutenberg.org/ebooks/34717",
+    "woerter": 449,
+    "score": 96,
+    "funde": [
+     {
+      "regel": "R20",
+      "stelle": "…ß setzte sich abseits; er ärgerte sich, weil…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…er die gemeinen Leute; unter sie -- tiefer a…"
+     }
+    ]
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Joseph von Eichendorff, Aus dem Leben eines Taugenichts (1826)",
+    "quelle": "https://www.gutenberg.org/ebooks/35312",
+    "woerter": 454,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Annette von Droste-Hülshoff, Die Judenbuche (1842)",
+    "quelle": "https://www.gutenberg.org/ebooks/45798",
+    "woerter": 436,
+    "score": 89,
+    "funde": [
+     {
+      "regel": "R20",
+      "stelle": "…utfleck ward sichtbar; er schien zu schauder…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…geln der Mut genommen; sie waren von nun an…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…h wirklich zugetragen; ich kann nichts davon…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…Mondlichts zu finden; es war nicht da. Er w…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…her und fuhr zusammen; in der Kammertür stan…"
+     }
+    ]
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Theodor Storm, Der Schimmelreiter (1888)",
+    "quelle": "https://www.gutenberg.org/ebooks/74008",
+    "woerter": 437,
+    "score": 79,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…er zu tanzen denkt!“—Da hatte Hauke ihr m…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…Abend vor dem Festtag; in der Nebenstube des…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…war auch unter diesen; er hatte erst nicht w…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…sich wohl bewußt war; aber er fürchtete dur…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…ückgewiesen zu werden; die Niederlage wollte…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…ie ihre Nester hatten; im Westen über dem Ha…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…derreden herausscholl; auch des Deichgrafen…"
+     }
+    ]
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "30 Stolpersteine in Hannover verlegt",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=856928",
+    "woerter": 246,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "FDP möchte bayerischen Landtag verkleinern",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=843960",
+    "woerter": 347,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Russland: Autobombe tötet nationalistische Journalistin",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=852717",
+    "woerter": 350,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Zwei Goldmedaillen für Deutschland am EM-Schlusstag",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=837649",
+    "woerter": 336,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "15. Pyronale fand in Berlin statt",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=848062",
+    "woerter": 168,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Alaska: Fangsaison für Krabben abgesagt",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=837393",
+    "woerter": 243,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Viele Tote durch Erdrutsch in Venezuela",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=837355",
+    "woerter": 243,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Ahrtal-Katastrophe: Innenminister Lewentz tritt zurück",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=837476",
+    "woerter": 192,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Mars streitet mit Rewe und Edeka",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=837468",
+    "woerter": 303,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Mainzer Oberbürgermeister Ebling wird neuer Innenminister in Rheinland-Pfalz",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=847200",
+    "woerter": 283,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "TV-Sender planen Jahresrückblicke",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=847690",
+    "woerter": 136,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Luiz Inácio Lula da Silva zum neuen Präsidenten Brasiliens gewählt",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=842089",
+    "woerter": 264,
+    "score": 96,
+    "funde": [
+     {
+      "regel": "R23",
+      "stelle": "…tärs kommen würde. Bolsonaros Amtszeit ist geprägt von sozialer Spaltung der Bevölkerung, der Verharmlosung der COVID-19-Pandemie und der beschleunigten Rodung des Amazonas-Regenwaldes. Lula hatte ihm vorg…"
+     }
+    ]
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Zwischenwahlen in den USA: keine republikanische Welle",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=841475",
+    "woerter": 301,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Bundestag votiert für Bürgergeld, AfD kritisiert, Union will blockieren",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=852939",
+    "woerter": 308,
+    "score": 97,
+    "funde": [
+     {
+      "regel": "R23",
+      "stelle": "…letzten 20 Jahre. Das geplante Bürgergeld umfasst die Einführung einer zweijährigen Karenzzeit, Beförderung der Fortbildung mittels finanzieller Beihilfe, Aufweichung von Sanktionen und „Kooperation auf Augenhöhe zwischen Arbeitssuchenden und Jobcenter-Mitarbeitern“. Bemerkenswert ist e…"
+     }
+    ]
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Weltbevölkerung hat die 8 Milliarden-Marke überschritten",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=850458",
+    "woerter": 323,
+    "score": 88,
+    "funde": [
+     {
+      "regel": "R20",
+      "stelle": "…inder zur Welt kommen; das sind 216.000 Mens…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…en Ländern und Indien; in europäischen Lände…"
+     },
+     {
+      "regel": "R23",
+      "stelle": "…080 liegen könnte. Laut Professor Ottmar Edenhofer vom Potsdam-Institut für Klimafolgenforschung ist der Aufwärtstrend der Weltbevölkerung kein dauerhaftes Phänomen, Grund für die Stabilisierung wäre die Steigerung des weltweiten Bildungsniveaus von Frauen und ihre aktivere Familienplanung. Bei der derzeit st…"
+     },
+     {
+      "regel": "R23",
+      "stelle": "…auch thematisiert. Laut UNO ist die rapide steigende Weltbevölkerung die Folge von beständigen Verbesserungen der Gesundheitsvorsorge, Medizin, Ernährung und Abwasserbeseitigung. Offen bleiben Frage…"
+     }
+    ]
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Stadttafel für Claus Schenk Graf von Stauffenberg in Hannover enthüllt",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=838044",
+    "woerter": 262,
+    "score": 77,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…ber die Auswahl der – notwendigerweise kn…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…ndigerweise knappen – biografischen Inhal…"
+     }
+    ]
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Schwedische Behörden gehen von einer Sabotage der Nord-Stream-Pipelines aus",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=852935",
+    "woerter": 212,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Google-Pixel-Smartphones von Exploit betroffen",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=847885",
+    "woerter": 283,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "20 Jahre Mathematikum – das Mitmachmuseum feiert Geburtstag",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=838195",
+    "woerter": 207,
+    "score": 71,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…ten. Inzwischen ist – nach einer bereits…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…Ausstellungsfläche – die Anzahl auf 200…"
+     }
+    ]
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Hans Magnus Enzensberger im Alter von 93 gestorben",
+    "quelle": "https://de.wikinews.org/w/index.php?oldid=838393",
+    "woerter": 199,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Komplexe probabilistische Modelle und ihre Anwendungen (gpt-6-luna, hochschule-11-000053)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 462,
+    "score": 94,
+    "funde": [
+     {
+      "regel": "R7",
+      "stelle": "…diesen Anwendungen unverzichtbar. Mathematik und Sta…"
+     },
+     {
+      "regel": "R23",
+      "stelle": "…tscheidungen haben. Gute Modellierung umfasst daher mehr als eine passende Formel: Sie verlangt eine nachvollziehbare Fragestellung, geeignete Daten, Prüfungen der Modellannahmen und eine verantwortungsvolle Interpretation der Ergebnisse."
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Elektrokatalytische Ammoniaksynthese in der Verfahrenstechnik (gpt-6-luna, hochschule-11-002341)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 480,
+    "score": 69,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…Ammoniak umzusetzen – möglichst bei milde…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "**Moderation:** Willkommen zu unser…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…emischen Synthese? **Fachperson:** Die Idee ist, Stick…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…iequellen koppeln. **Moderation:** Weshalb ist die Rea…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…so anspruchsvoll? **Fachperson:** Das Stickstoffmolek…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…s zu langsam sein. **Moderation:** Welche Rolle spiele…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…nd Nanostrukturen? **Fachperson:** Katalysatoren beein…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…or zusammenpassen. **Moderation:** Ein Problem bei der…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…freduktion stammt? **Fachperson:** Dafür braucht es so…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…erpretiert werden. **Moderation:** Was muss die Verfah…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…ator funktioniert? **Fachperson:** Dann geht es um den…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…ter Ammoniakmenge? **Moderation:** Ammoniak gilt auch…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…sserstoffspeicher. **Fachperson:** Genau. Es enthält v…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Biochemische Grundlagen klinischer Laborbefunde (gpt-6-luna, hochschule-11-004935)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 427,
+    "score": 98,
+    "funde": [
+     {
+      "regel": "R23",
+      "stelle": "…ure und Bicarbonat. Steigt die Kohlendioxidkonzentration, etwa bei unzureichender Ventilation, verschiebt sich das Gleichgewicht in Richtung einer höheren Wasserstoffionenkonzentration. Es kann eine respir…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Erwerbsarbeit und Care-Arbeit in Familien (gpt-6-luna, hochschule-11-007450)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 498,
+    "score": 67,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…ezahlte Care-Arbeit – etwa Kochen, Pflege…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…isation des Alltags – für das Funktionier…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…onen im Fall fehlen – etwa die tatsächlic…"
+     },
+     {
+      "regel": "R7",
+      "stelle": "…lten und Wirtschaft unverzichtbar. Wie sie verteilt w…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…rojektbeschreibung: Erwerbsarbeit, Familie und Geschlechterverhältnisse **Bearbeitungsdaue…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…Care-Arbeit – etwa Kochen, Pflege und Organisation des Alltags – für d…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…ntscheiden, wie sie Einkommen, Haushaltsausgaben und freie Zeit verteilt. Ein…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…Sie, wie Einkommen, Arbeitszeit, Betreuungsaufwand und berufliche Entwicklung die Ent…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…echterverhältnisse **Bearbeitungsdauer:** etwa 90 Minuten *…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…* etwa 90 Minuten **Arbeitsform:** Kleingruppen von dr…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…bis vier Personen **Ergebnis:** eine kurze Analyse…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Bürohaus als Arbeitsort und Büroimmobilie (gpt-6-luna, hochschule-11-009904)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 554,
+    "score": 49,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…rhin tragfähig sind – etwa eine gut auffi…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…organisierter Kern – und wo heutige Anfo…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…ute Arbeitsumgebung – und eine räumlich a…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…frage:** Wie prägen Nutzung, Konstruktion und Marktlogik die Architektur ein…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…seine Tragstruktur, Erschließung, Fassadengliederung und räumliche Organisation. Die B…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…, zum Beispiel nach Vermietbarkeit, Betriebskosten und Anpassungsfähigkeit. Diese Perspektiven…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…Arbeitsbereiche - Erschließung, Kerne und technische Zonen bestimmen die…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…fe, Fassadenanteil, Tageslicht, Schallschutz und Fluchtwegen ab. Ein tiefes Büro…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…orhaus bündeln sich Büroarbeit, Handel und städtische Repräsentation. -…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…wirken Tageslicht, Verschattung, Lüftung und Erschließung zusammen? **Sprech…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…n, Arbeitsbereiche, Besprechung, Nebenräume und Tageslichtzonen. **Anschließend, 5…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…Immobilie zugleich **Leitfrage:** Wie prägen Nutzung,…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…ines Bürohauses? - **Bürogebäude:** baulicher und räuml…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…cher Gegenstand - **Büroimmobilie:** Gebäude oder Gebäud…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…utzbarkeit sichern **Sprechernotizen:** Die Begriffe beze…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…che Organisation - **Zellbüro:** getrennte Räume, me…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…Arbeitsplätzen - **Kombibüro:** Zellen und gemeinsc…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…kationsbereiche - **Bürolandschaft:** offene, flexibel mö…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…ie nutzbare Fläche **Sprechernotizen:** Die Typologie ist…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…niverselle Lösung. **Sprechernotizen:** Das Kontorhaus st…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…it drei Fragen: 1. **Nutzung:** Welche Arbeitsforme…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…nd vorgesehen? 2. **Struktur:** Welche Änderungen e…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…oße Eingriffe? 3. **Betrieb:** Wie wirken Tageslic…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…hließung zusammen? **Sprechernotizen:** Denken Sie sich e…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…cheidung begründen **Zu zweit, 15 Minuten:** Skizzieren Sie ein…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…d Tageslichtzonen. **Anschließend, 5 Minuten:** Benennen Sie eine E…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…inen Zielkonflikt. **Sprechernotizen:** Für die Skizze st…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…Belichtung erschweren; eine starre Fassade k…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…ort und Büroimmobilie; gute Architektur verm…"
+     },
+     {
+      "regel": "R23",
+      "stelle": "…eutige Bürogebäude. Prüfen Sie vielmehr, welche Prinzipien weiterhin tragfähig sind – etwa eine gut auffindbare Adresse oder ein klar organisierter Kern – und wo heutige Anforderungen wie Barrierefreiheit, technische Versorgung und veränderte Arbeitsformen andere Lösungen verlangen. ### Folie 4 – Entw…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "### Folie 1 – Bürohaus: Gebäude und Immobilie zugleich **Leitfrage:** Wie…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…werbeimmobilien** - Entwurfsaufgabe: Arbeitswelten ermöglichen und langfristige Nutzbarkeit sichern **Sprechernotizen:…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…kreuzen sich? ### Folie 3 – Historischer Bezug: das Kontorhaus - Im Kontorhaus bü…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…gen verlangen. ### Folie 4 – Entwurfsanalyse: vom Bedarf zur räumlichen Qualität Untersuchen Sie ei…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…werden können. ### Folie 5 – Arbeitsphase: eine Entwurfsentscheidung begründen **Zu zweit, 15 Min…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Umweltpädagogik zwischen Wissen und gesellschaftlicher Verantwortung (gpt-6-luna, hochschule-11-012716)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 477,
+    "score": 75,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…gen für die Abfälle – etwa Portionsgrößen…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…e Wahlmöglichkeiten – und entwickeln Vors…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…tpädagogik zwischen Wissen, Handeln und gesellschaftlicher Verantwortung Umwe…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…Arbeit muss deshalb Wissen, Urteilsfähigkeit und Handlungsmöglichkeiten miteinander verbind…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…um Wohnraumbedarf, Erholung, Artenvielfalt und die Verteilung von Bela…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…dem Verhältnis von Gesellschaft, Natur und Lebensweise fragt. Sie kann bei…"
+     },
+     {
+      "regel": "R23",
+      "stelle": "…der Mensa beginnen. Die Lernenden vergleichen anschließend Erklärungen für die Abfälle – etwa Portionsgrößen, Essensplanung oder fehlende Wahlmöglichkeiten – und entwickeln Vorschläge, deren Umsetzbarkeit geprüft wird. Die Lehrperson gibt…"
+     },
+     {
+      "regel": "R23",
+      "stelle": "…n oder erschweren. Umwelterziehung zielt demnach nicht bloß auf angepasstes Verhalten, sondern auf die Fähigkeit, ökologische Entwicklungen zu verstehen, Interessen abzuwägen und an Veränderungen mitzuwirken. Ihre Qualität zeigt…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Weg zur Unabhängigkeit der Vereinigten Staaten (gpt-6-luna, schule-11-000117)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 535,
+    "score": 93,
+    "funde": [
+     {
+      "regel": "R20",
+      "stelle": "…gen verloren sie Land; Konflikte und Vertrei…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…ng der Unabhängigkeit; 1783: Großbritannien…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…sie nach dem Krieg an; 1787: Ausarbeitung ei…"
+     },
+     {
+      "regel": "R23",
+      "stelle": "…als ungerecht. 3. 1776: Erklärung der Unabhängigkeit; 1783: Großbritannien erkannte sie nach dem Krieg an; 1787: Ausarbeitung einer Verfassung. 4. Ein begründetes…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Gedenktage und ihre Bedeutung in der Gesellschaft (gpt-6-luna, schule-11-002615)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 442,
+    "score": 73,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…aft erinnern möchte – und laden dazu ein,…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…sellschaft erinnert – und warum ist es wi…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…iese Gliederung: - **Gedenktag und Datum:** - **Historischer Hi…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…ktag und Datum:** - **Historischer Hintergrund:** - **Formen des Gede…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…er Hintergrund:** - **Formen des Gedenkens:** - **Bedeutung heute…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…des Gedenkens:** - **Bedeutung heute:** - **Unser begründet…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…edeutung heute:** - **Unser begründetes Urteil:** - **Quellen und Rec…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…ündetes Urteil:** - **Quellen und Recherchehinweise:** Haltet zu jeder Qu…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Klimawandel und Klimaschutz im Schulalltag (gpt-6-luna, schule-11-005193)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 449,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Eigenschaften von Speiseöl und Biodiesel im Vergleich (gpt-6-luna, schule-11-007791)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 377,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Aktivität und Becquerel in der Radioaktivität (gpt-6-luna, schule-11-010133)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 398,
+    "score": 77,
+    "funde": [
+     {
+      "regel": "R11",
+      "stelle": "**Name:** ___________________…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…__________________ **Datum:** ______________ **B…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…:** ______________ **Bearbeitungszeit:** etwa 45 Minuten **…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…** etwa 45 Minuten **Gesamtpunktzahl:** 30 Punkte Bearbeit…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…sein können. --- **Punkteübersicht:** Aufgabe 1: 8 P | Au…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…ie Einheit an. ### Aufgabe 1: Die Einheit Becquerel (AFB I) – 8 Punkte a) Nenne das Einhe…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…tanz mit 1 Bq. ### Aufgabe 2: Aktivitäten berechnen und vergleichen (AFB II) – 10 Punkte Für eine vereinfac…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…egründe. (2 P) ### Aufgabe 3: Messung mit einem Detektor (AFB II) – 6 Punkte Ein Detektor steht…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…sollte. (2 P) ### Aufgabe 4: Eine Aussage beurteilen (AFB III) – 6 Punkte Mina sagt: „Eine P…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Sinnfindung durch persönliche und gemeinschaftliche Deutung (gpt-6-luna, schule-11-012500)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 448,
+    "score": 80,
+    "funde": [
+     {
+      "regel": "F4",
+      "stelle": "…eutet wird. Achten Sie darauf, Sinn nicht…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…elbild: Sinn finden – zwischen Erfahrung,…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…n finden – zwischen Erfahrung, Suche und Deutung ```text…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…ung mit Fragen nach Orientierung, Werten und Lebenszielen. **Sinnfindung** um…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…ischen Sinnerleben, Sinnerfahrung, Sinnsuche und Sinnfindung. 2. **Ordne** das B…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…ert“ automatisch Sinn; entscheidend ist auch…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…ven kenntlich bleiben; nichtreligiöse Zugäng…"
+     },
+     {
+      "regel": "R23",
+      "stelle": "…erschlossen werden. Religiöse Traditionen bieten dafür Deutungsangebote, etwa Vorstellungen von Verantwortung, Hoffnung oder einer Beziehung zu Gott. Sie können Orientie…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Entstehung und Ausdehnung des Frankenreichs (gpt-6-luna, schule-11-015001)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 420,
+    "score": 95,
+    "funde": [
+     {
+      "regel": "R20",
+      "stelle": "…r Merowingerherrscher; seine Taufe zum katho…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…ie Herrschaftsgebiete; im 8. Jahrhundert gin…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Leistungsbewertung in der Berufsorientierung (gpt-6-luna, schule-11-017216)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 499,
+    "score": 70,
+    "funde": [
+     {
+      "regel": "F4",
+      "stelle": "…**Beschreibe**, was dich an der Erkundung üb…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…hüler dabei, eigene Stärken, Interessen und nächste Lernschritte wahrzu…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…em Alter stehen das Erkunden, Ausprobieren und Reflektieren im Vordergrund. Lei…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…tung sollte deshalb verständlich, ermutigend und eng an beobachtbare Auf…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…Kriterien sind: - **Sachinformationen:** Werden mindestens z…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…igkeiten genannt? - **Arbeitswelt verstehen:** Wird ein benötigtes…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…edingung erklärt? - **Eigene Reflexion:** Wird beschrieben, w…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…überraschend war? - **Darstellung:** Sind die Informatio…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…wa 90 Minuten** 1. **Einstieg (10 Minuten):** Stellen Sie eine ku…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…htbare Merkmale. 2. **Kriterien klären (15 Minuten):** Besprechen Sie die…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…erständlich ist. 3. **Arbeitsphase (30 Minuten):** Die Lernenden erste…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…nkrete Hinweise. 4. **Austausch (20 Minuten):** In Tandems präsenti…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…klärende Frage. 5. **Rückblick (15 Minuten):** Die Lernenden halte…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…einer Aufgabe weiter; eine abschließende Rü…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…ise ähnlich verwendet; im Unterricht ist „Le…"
+     },
+     {
+      "regel": "R23",
+      "stelle": "…liche Einordnung** Leistung kann sich in der Zukunfts- und Berufsorientierung auf verschiedene Bereiche beziehen: etwa darauf, Informationen zu einem Beruf zu sammeln, eine praktische Aufgabe auszuprobieren, im Team zusammenzuarbeiten oder die eigenen Erfahrungen zu beschreiben. Bewertet wird nicht…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Ein Bild für den Familiengottesdienst gestalten (gpt-6-luna, elementar-11-001910)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 443,
+    "score": 95,
+    "funde": [
+     {
+      "regel": "R20",
+      "stelle": "…tzungen kontrollieren; nichts davon in den M…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…Kindes ist freiwillig; alternativ kann die F…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Laute zu Wörtern verbinden (Recodieren) (gpt-6-luna, erwachsenenbildung-11-001825)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 438,
+    "score": 44,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…ben einzeln an: **B – u – s**. Sprechen…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…einzeln an: **B – u – s**. Sprechen Sie…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…und deutlich: **b – u – s** ### Schrit…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…deutlich: **b – u – s** ### Schritt 3:…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…nig schneller: **b – u – s** **bu – s*…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…schneller: **b – u – s** **bu – s**…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…*b – u – s** **bu – s** **Bus** So e…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…e zum Beispiel: **b – a – d**, dann **Bad…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…m Beispiel: **b – a – d**, dann **Bad**.…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…*. Bei **mit**: **m – i – t**, dann **mit…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…ei **mit**: **m – i – t**, dann **mit**.…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…Schritt zählt. ### Schritt 1: Ein kurzes Wort auswählen Wählen Sie ein Wor…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…er Verpackung. ### Schritt 2: Die Buchstaben ansehen Schauen Sie sich d…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…**b – u – s** ### Schritt 3: Die Laute verbinden Sprechen Sie die L…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…ute verbinden. ### Schritt 4: Das Wort prüfen Fragen Sie sich: K…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…ang zu bilden. ### Schritt 5: Mit weiteren Wörtern üben Probieren Sie nun…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…dann **mit**. ### Schritt 6: Im Alltag anwenden Nehmen Sie ein kur…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Arbeitszeiterfassung und Personalzeiterfassung organisieren (gpt-6-luna, erwachsenenbildung-11-004503)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 437,
+    "score": 89,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…n der Zeiterfassung – von einfachen manue…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…keine Rechtsberatung; Sie üben vielmehr, of…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…dungen sind hilfreich; spezielle Softwareken…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Polsterfüllungen für Matratzen auswählen und verarbeiten (gpt-6-luna, berufsbildung-11-002477)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 472,
+    "score": 66,
+    "funde": [
+     {
+      "regel": "R10",
+      "stelle": "…terfüllung Komfort, Formstabilität, Gewicht und Verarbeitung. - Im Arbeitsalltag…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…ruktion, gewünschte Liegeeigenschaften, Bezug und Vorgaben des Betriebs. - Ach…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…aterial gleichmäßig zuschneiden, auflegen und befestigen? ## Folie 2 – Drei…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…erarbeitet. - Auf Flächengewicht, Dicke und Rückstellverhalten achten; Materialdat…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…gesehen? - Passen Breite, Länge und Dicke des Materials zur F…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…- Ist das Material trocken, sauber und frei von sichtbaren Besc…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…nung. ## Folie 4 – Zuschneiden, Steppen und Befestigen - Miss die benötig…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…rial kontrollieren, zuschneiden, auflegen und befestigen, Qualität prüfen."
+     },
+     {
+      "regel": "R11",
+      "stelle": "…besonders auf: - **Bauschvolumen:** Wie viel Raum nimmt…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…gengewicht ein? - **Rückstellfähigkeit:** Wie gut nimmt es na…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…seine Form an? - **Widerstandsfähigkeit:** Bleibt die Polsteru…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…Nutzung stabil? - **Verarbeitbarkeit:** Lässt sich das Mate…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…chmäßige Dicke achten; ungleichmäßige Lagen…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…stellverhalten achten; Materialdaten und bet…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…vorgesehenen Werkzeug; sichere das Material…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "## Folie 1 – Auftrag: passende Polsterfüllung auswählen - Bei einer Matrat…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…nkrete Aufgabe. ## Folie 3 – Arbeitsfall: Matratze mit Federkern - Du sollst eine P…"
+     },
+     {
+      "regel": "R25",
+      "stelle": "…sauber halten. ## Folie 6 – Übung: Entscheiden und begründen - Wählt für den Ar…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Servicequalität im Tabakgeschäft sicherstellen (gpt-6-luna, berufsbildung-11-004925)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 495,
+    "score": 86,
+    "funde": [
+     {
+      "regel": "R10",
+      "stelle": "…dass die Kundschaft freundlich, zuverlässig und nach den Vorgaben des Be…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…onen und prüfst, ob Sicherheits-, Qualitäts- und Umweltstandards eingehalten werden.…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…sprächs. Kläre, wer Kasse, Warenpräsentation und Beratung übernimmt. Prüfe, o…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…en gut lesbar sind. Arbeitsflächen, Kasse und Waren dürfen keine Laufwe…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…n Beim Verkauf von Tabakwaren, E-Zigaretten und zugehörigen Erzeugnissen ist di…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…rüfen kann. ### 5. Ablauf, Sicherheit und Nachhaltigkeit prüfen Kontrollier…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…t getragen. Trenne Karton, Papier und andere Verpackungen entspr…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Instandhaltung von Flugtriebwerksbaugruppen (gpt-6-luna, berufsbildung-11-007796)",
+    "quelle": "https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k",
+    "woerter": 460,
+    "score": 64,
+    "funde": [
+     {
+      "regel": "R10",
+      "stelle": "…n ab. Ich prüfe, ob Werkstoff, Teilenummer und Ausführung übereinstimmen. Dan…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…stand auf sichtbare Beschädigungen, Verunreinigungen und unzulässige Abweichungen. Messu…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…che Prüfpunkte sind Zündanlage, Kraftstoff- und Gemischversorgung, Dichtheit sowie Ve…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…sind unter anderem Einspritzanlage, Verdichtung und Kraftstoffsystem zu beachten; Zündke…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…lsweise Wicklungen, Anschlüsse, Lager und Kühlung relevant. Vor Arbei…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…anderem Schaufeln, Lager, Dichtungen und Hinweise auf Korrosion oder…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…freigegebene Teile, Sauberkeit, Beschädigungen und die vorgeschriebenen Ei…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…ebenen Einbaulagen. Montage, Prüfungen und Dokumentation richten sich stets…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…uf mit Abgleich von Zeichnung, Stückliste und freigegebenen Unterlagen sowie Si…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…ttel, Arbeiten nach Vorgabe, Befundmeldung und keine eigenmächtigen Ände…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…nkte insgesamt** - **3 Punkte:** Energieumwandlung u…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…or unterschieden. - **3 Punkte:** Je passende, typisc…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…n berücksichtigt. - **2 Punkte:** Arbeitsablauf mit A…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…hbar beschrieben. - **2 Punkte:** Sicherheits- und Qu…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…isch in den Zylindern; Kolbenbewegungen werd…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…offsystem zu beachten; Zündkerzen für die Ge…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…und bauteilspezifisch; sie dürfen nicht aus…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…arten korrekt erklärt; Gasturbine und gasbet…"
+     },
+     {
+      "regel": "R20",
+      "stelle": "…er Prüfpunkte genannt; Unterschiede zwischen…"
+     }
+    ]
+   }
+  ]
+ },
+ "en": {
+  "sorten": {
+   "literatur": {
+    "texte": 10,
+    "woerter": 4889,
+    "funde": 17,
+    "je1000": 3.5,
+    "ohneFund": 5,
+    "ab90": 7,
+    "ab70": 3,
+    "unter70": 0,
+    "median": 96,
+    "min": 83,
+    "max": 100
+   },
+   "nachrichten": {
+    "texte": 20,
+    "woerter": 4642,
+    "funde": 4,
+    "je1000": 0.9,
+    "ohneFund": 18,
+    "ab90": 20,
+    "ab70": 0,
+    "unter70": 0,
+    "median": 100,
+    "min": 90,
+    "max": 100
+   },
+   "ki": {
+    "texte": 20,
+    "woerter": 6043,
+    "funde": 19,
+    "je1000": 3.1,
+    "ohneFund": 13,
+    "ab90": 16,
+    "ab70": 3,
+    "unter70": 1,
+    "median": 100,
+    "min": 66,
+    "max": 100
+   }
+  },
+  "regeln": [
+   {
+    "id": "F1",
+    "name": "AI meta text left in the result",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "F2",
+    "name": "Leftover placeholders",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "F3",
+    "name": "Markdown left in plain text",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "F6",
+    "name": "Chat tool artefacts",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "F7",
+    "name": "Model knowledge disclaimer",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R1",
+    "name": "Em dashes in running text",
+    "funde": {
+     "literatur": 13,
+     "nachrichten": 0,
+     "ki": 1
+    },
+    "je1000": {
+     "literatur": 2.7,
+     "nachrichten": 0,
+     "ki": 0.2
+    }
+   },
+   {
+    "id": "R4",
+    "name": "Stock openers",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 1
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0.2
+    }
+   },
+   {
+    "id": "R5",
+    "name": "Stock closers",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 1,
+     "ki": 1
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0.2,
+     "ki": 0.2
+    }
+   },
+   {
+    "id": "R6",
+    "name": "Typical AI vocabulary",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 2
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0.3
+    }
+   },
+   {
+    "id": "R7",
+    "name": "Empty intensifiers",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R8",
+    "name": "Contrast formula repeated",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R9",
+    "name": "Question with instant answer",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 1
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0.2
+    }
+   },
+   {
+    "id": "R10",
+    "name": "Rule of three repeated",
+    "funde": {
+     "literatur": 4,
+     "nachrichten": 3,
+     "ki": 6
+    },
+    "je1000": {
+     "literatur": 0.8,
+     "nachrichten": 0.6,
+     "ki": 1
+    }
+   },
+   {
+    "id": "R11",
+    "name": "Bold label lists",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 6
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 1
+    }
+   },
+   {
+    "id": "R12",
+    "name": "Emojis as bullet points",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R13",
+    "name": "Unsourced authority",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R14",
+    "name": "Hedging fillers",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 1
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0.2
+    }
+   },
+   {
+    "id": "R15",
+    "name": "Inflated significance",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R16",
+    "name": "Promotional language",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R17",
+    "name": "Stacked transitions",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R18",
+    "name": "Challenges and future formula",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R19",
+    "name": "Superficial -ing analysis",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R21",
+    "name": "Invisible characters",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R22",
+    "name": "Uniform sentence rhythm",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R24",
+    "name": "Avoiding \"is\"",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   },
+   {
+    "id": "R26",
+    "name": "Social media clichés",
+    "funde": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    },
+    "je1000": {
+     "literatur": 0,
+     "nachrichten": 0,
+     "ki": 0
+    }
+   }
+  ],
+  "einzeln": [
+   {
+    "sorte": "literatur",
+    "titel": "H. G. Wells, The Time Machine (1895)",
+    "quelle": "https://www.gutenberg.org/ebooks/35",
+    "woerter": 462,
+    "score": 83,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…e plants and animals—and how few they are…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…and how few they are—gradually by selecti…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…whole world will be intelligent, educated, and co-operating; things will move f…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…n of Nature. In the end, wisely and carefully we shall readjust t…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…ons under which the active, strong, and subtle survive and the wea…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…f capable men, upon self-restraint, patience, and decision. And the institutio…"
+     }
+    ]
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Mary Shelley, Frankenstein (1818)",
+    "quelle": "https://www.gutenberg.org/ebooks/84",
+    "woerter": 489,
+    "score": 92,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…they were all there—my father again to b…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…stow mutual pleasure—I was now alone. In…"
+     }
+    ]
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Charles Dickens, A Tale of Two Cities (1859)",
+    "quelle": "https://www.gutenberg.org/ebooks/98",
+    "woerter": 479,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Virginia Woolf, The Voyage Out (1915)",
+    "quelle": "https://www.gutenberg.org/ebooks/144",
+    "woerter": 474,
+    "score": 83,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…ty of other reasons”—and she leant over a…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…se odd men and women—her aunts, the Hunts…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…Pepper, and the rest—be symbols,—featurel…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…the rest—be symbols,—featureless but dign…"
+     }
+    ]
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Kate Chopin, The Awakening (1899)",
+    "quelle": "https://www.gutenberg.org/ebooks/160",
+    "woerter": 502,
+    "score": 92,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…sed around with cake—gold and silver cake…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…nced a great success—excellent if it had…"
+     }
+    ]
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Oscar Wilde, The Picture of Dorian Gray (1891)",
+    "quelle": "https://www.gutenberg.org/ebooks/174",
+    "woerter": 470,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Jack London, The Call of the Wild (1903)",
+    "quelle": "https://www.gutenberg.org/ebooks/215",
+    "woerter": 511,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Bram Stoker, Dracula (1897)",
+    "quelle": "https://www.gutenberg.org/ebooks/345",
+    "woerter": 545,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Herman Melville, Moby Dick (1851)",
+    "quelle": "https://www.gutenberg.org/ebooks/2701",
+    "woerter": 521,
+    "score": 88,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…upon me at midnight—how could I tell fro…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…out that harpooneer.—I shan’t sleep with…"
+     },
+     {
+      "regel": "R1",
+      "stelle": "…uy rough board here”—feeling of the knots…"
+     }
+    ]
+   },
+   {
+    "sorte": "literatur",
+    "titel": "Arthur Conan Doyle, The Hound of the Baskervilles (1902)",
+    "quelle": "https://www.gutenberg.org/ebooks/2852",
+    "woerter": 436,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Inaugural African Protected Areas Congress closes",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4819809",
+    "woerter": 170,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Explosions kill four in Laurel, Nebraska",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4817515",
+    "woerter": 225,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Judith Durham, lead singer of The Seekers, dies at 79",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4820808",
+    "woerter": 186,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Three injured in drive-by shooting at Six Flags amusement park",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4827492",
+    "woerter": 201,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Fifty dead in floods, landslides across Northern, Eastern India",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4817794",
+    "woerter": 328,
+    "score": 91,
+    "funde": [
+     {
+      "regel": "R10",
+      "stelle": "…states of Himachal Pradesh, Uttarakhand and Odisha, leaving thousands…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…affected towns like Dharamshala, Kangra, and Mandi, where landslides a…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…stroyed and flooded roads, highways and bridges. Natural disaster…"
+     }
+    ]
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Former leader of the Soviet Union Mikhail Gorbachev dies at age 91",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4818373",
+    "woerter": 205,
+    "score": 90,
+    "funde": [
+     {
+      "regel": "R5",
+      "stelle": "…nd of World War II. Ultimately, it also led to the…"
+     }
+    ]
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "IAEA inspectors visit Zaporizhzhia nuclear plant in Ukraine amid shelling, shutdown",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4819671",
+    "woerter": 278,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Texas identifies first death involving monkeypox",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4827282",
+    "woerter": 122,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Peltola defeats Palin, Begich in Alaska special election for US House of Representatives",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4824001",
+    "woerter": 242,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Pope Francis beatifies short-lived, 'smiling Pope' John Paul I",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4824336",
+    "woerter": 339,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Kenya's supreme court upholds election result",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4820894",
+    "woerter": 226,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Top Thrill Dragster roller coaster in Ohio, US permanently closed following serious accident",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4827599",
+    "woerter": 215,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Powerful earthquake strikes Papua New Guinea",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4824396",
+    "woerter": 233,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Albania blames Iran for cyberattacks",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4813130",
+    "woerter": 302,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Russian journalist Viktor Pinchuk delivers 'Hobo Tourism' lecture in Simferopol, Crimea",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4825467",
+    "woerter": 143,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Hurricane Fiona batters parts of Caribbean",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4819636",
+    "woerter": 171,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Polyurethane plastic substitute can biodegrade in seawater, say scientists",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4824316",
+    "woerter": 293,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Numismatic exhibition \"Coins of the world\" opens in Simferopol, Crimea",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=5025854",
+    "woerter": 303,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "Shooting injures three at Kennywood amusement park in Pennsylvania, US",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4826069",
+    "woerter": 264,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "nachrichten",
+    "titel": "United Nations denounces Russian annexation of Ukrainian territories",
+    "quelle": "https://en.wikinews.org/w/index.php?oldid=4829308",
+    "woerter": 196,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Divide Iris (Mixtral-8x7B-Instruct, Zeile 21)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 215,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Get Choosen by a Teacher (Mixtral-8x7B-Instruct, Zeile 42)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 324,
+    "score": 94,
+    "funde": [
+     {
+      "regel": "R1",
+      "stelle": "…ity, and reliability—qualities teachers l…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Get the Exp. Share in Pokémon Emerald (Mixtral-8x7B-Instruct, Zeile 45)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 454,
+    "score": 96,
+    "funde": [
+     {
+      "regel": "R5",
+      "stelle": "…hout your journey. In conclusion, acquiring the Exp.…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Be a True Harry Potter Fan (Mixtral-8x7B-Instruct, Zeile 70)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 279,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Get to Lvl 90 on Starwars Galaxies (Mixtral-8x7B-Instruct, Zeile 74)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 130,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Find Information About System, Files and Commands in Linux (Mixtral-8x7B-Instruct, Zeile 84)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 296,
+    "score": 83,
+    "funde": [
+     {
+      "regel": "R6",
+      "stelle": "…pu` You may want to delve deeper into underst…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…d Information about System, Files, and Commands in Linux: A Compreh…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…h its unique set of commands, utilities, and tools designed to help yo…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…elp you manage your files, applications, and hardware resources efficient…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Connect Headphones to PS3 (Mixtral-8x7B-Instruct, Zeile 86)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 145,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Find Christmas Carols (Mixtral-8x7B-Instruct, Zeile 99)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 235,
+    "score": 83,
+    "funde": [
+     {
+      "regel": "R6",
+      "stelle": "…stmas Carols Before embarking on your journey to finding Christma…"
+     },
+     {
+      "regel": "R9",
+      "stelle": "…. The First Noel h. What Child Is This? i. O Holy Night j. Dec…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Create a Bar Graph in Microsoft Excel XP (Mixtral-8x7B-Instruct, Zeile 116)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 325,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Defeat Shadow the Hedgehog in Sonic Generations (Mixtral-8x7B-Instruct, Zeile 119)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 361,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Download Apps via Siri (Mixtral-8x7B-Instruct, Zeile 124)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 436,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Draw an \"S\" Made Entirely of Straight Lines (Mixtral-8x7B-Instruct, Zeile 132)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 451,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Create a Internet Shortcut on Your Desktop Without Using Any Browser (Mixtral-8x7B-Instruct, Zeile 151)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 161,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Check Swap Space in Linux (Mixtral-8x7B-Instruct, Zeile 155)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 189,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Enable Cookies on Mac Video (Mixtral-8x7B-Instruct, Zeile 169)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 426,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Download a Youtube Video (Mixtral-8x7B-Instruct, Zeile 173)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 152,
+    "score": 93,
+    "funde": [
+     {
+      "regel": "R14",
+      "stelle": "…purposes. However, it's important to note that downloading copyrigh…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Enter Area 69 in GTA San Andreas on Ps2 (No Blue Hell) (Mixtral-8x7B-Instruct, Zeile 180)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 430,
+    "score": 86,
+    "funde": [
+     {
+      "regel": "R11",
+      "stelle": "…lly enter Area 69. **Step 1:** **Acquire a Plane o…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…akeoff or landing. **Step 2:** **Fly Towards Area…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…you've descended. **Step 3:** **Descend Gradually…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…oid being spotted. **Step 4:** **Prepare For Landi…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…nwanted attention. **Step 5:** **Evade Detection A…"
+     },
+     {
+      "regel": "R11",
+      "stelle": "…kes hiding easier. **Step 6:** **Complete Your Mis…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Enable Cookies in Mozilla (Mixtral-8x7B-Instruct, Zeile 185)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 435,
+    "score": 100,
+    "funde": []
+   },
+   {
+    "sorte": "ki",
+    "titel": "Be 100% You (Mixtral-8x7B-Instruct, Zeile 188)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 158,
+    "score": 66,
+    "funde": [
+     {
+      "regel": "R4",
+      "stelle": "…ction ------------ In today's world, it can be easy to…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…ic life filled with joy, fulfillment, and genuine connections with th…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…rstanding Your Core Values, Passions, and Strengths 2. Developing Confi…"
+     },
+     {
+      "regel": "R10",
+      "stelle": "…rstanding Your Core Values, Passions, and Strengths -------------------…"
+     }
+    ]
+   },
+   {
+    "sorte": "ki",
+    "titel": "Beat Level 130 on Candy Crush (Mixtral-8x7B-Instruct, Zeile 195)",
+    "quelle": "https://huggingface.co/datasets/HuggingFaceTB/cosmopedia",
+    "woerter": 441,
+    "score": 100,
+    "funde": []
+   }
+  ]
+ }
+}

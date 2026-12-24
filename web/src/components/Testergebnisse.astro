@@ -1,0 +1,243 @@
+---
+// Seite „Offener Test“: was Vincent in 100 Texten findet, mit Fehltreffern und Grenzen.
+// Alle Zahlen kommen aus testergebnis.json, das der Build aus offener-test/ im Repo neu rechnet. Keine Zahl von Hand eintragen.
+// Nie behaupten, Vincent erkenne KI: Der Test misst Fundstellen, nicht Autoren.
+import SubPage from './SubPage.astro';
+import { GITHUB, PFADE, type Sprache } from '../i18n/texte';
+import ergebnis from '../data/testergebnis.json';
+
+interface Props { lang: Sprache }
+const { lang } = Astro.props;
+// KI zuerst: So ist die Spalte auf kleinen Handys ohne Scrollen sichtbar
+const SORTEN = ['ki', 'nachrichten', 'literatur'] as const;
+const zahl = (n: number, stellen = 0) => n.toLocaleString(lang, { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
+const { de, en } = ergebnis;
+const summe = (f: (s: typeof de.sorten.ki) => number) => [de, en].flatMap((e) => SORTEN.map((s) => f(e.sorten[s]))).reduce((a, b) => a + b, 0);
+const texte = zahl(summe((s) => s.texte));
+const woerter = zahl(summe((s) => s.woerter));
+const je = (e: { sorten: typeof de.sorten }, s: (typeof SORTEN)[number]) => zahl(e.sorten[s].je1000, 1);
+const enSchwach = en.sorten.literatur.je1000 >= en.sorten.ki.je1000;
+
+const T = {
+  de: {
+    titel: 'Offener Test: was Vincent findet und wo er falsch liegt',
+    beschreibung: `${texte} Texte von Menschen und KI, alle Fundstellen gezählt, auch die Fehltreffer. Texte und Skript liegen offen, jeder kann nachrechnen.`,
+    lead: `Wir haben Vincent ${texte} Texte mit zusammen ${woerter} Wörtern prüfen lassen und jede Fundstelle gezählt. Hier stehen alle Werte, auch die schlechten.`,
+    keinDetektor: 'Der Test misst, wie oft die Regeln anschlagen. Wer einen Text geschrieben hat, lässt sich daraus nicht ablesen.',
+    warumLink: 'Warum Vincent kein KI-Detektor ist',
+    ergebnisTitel: 'Die Ergebnisse',
+    sprachen: { de: 'Deutsche Texte', en: 'Englische Texte' },
+    spalten: ['Textsorte', 'Fundstellen je 1000 Wörter', 'Texte ohne Fund', 'Score, mittlerer Wert', 'Score, von bis'],
+    sorten: { literatur: 'Literatur, 1774 bis 1915', nachrichten: 'Nachrichten, 2022', ki: 'KI-Texte' },
+    umfang: (t: string, w: string) => `${t} Texte, ${w} Wörter`,
+    von: 'von',
+    bis: 'bis',
+    lesenTitel: 'Was die Zahlen zeigen',
+    lesen: [
+      `Auf Deutsch findet Vincent in den KI-Texten ${je(de, 'ki')} Stellen je 1000 Wörter, in den Nachrichten ${je(de, 'nachrichten')} und in der Literatur ${je(de, 'literatur')}.`,
+      `Auf Englisch sind es ${je(en, 'ki')} in den KI-Texten, ${je(en, 'nachrichten')} in den Nachrichten und ${je(en, 'literatur')} in der Literatur.${enSchwach ? ' Alte Romane trifft er dort also mindestens so oft wie KI-Texte.' : ''}`,
+      `In ${de.sorten.ki.ohneFund} von ${de.sorten.ki.texte} deutschen und ${en.sorten.ki.ohneFund} von ${en.sorten.ki.texte} englischen KI-Texten findet Vincent gar nichts. Ein guter Score beweist also keinen menschlichen Autor.`,
+    ],
+    fehlTitel: 'Fehltreffer: Stellen, die in Ordnung sind',
+    fehlVor: 'Diese Sätze haben Menschen geschrieben, bevor es ChatGPT gab. Vincent hat sie trotzdem markiert.',
+    regelTitel: 'Welche Regeln anschlagen',
+    regelVor: 'Fundstellen je 1000 Wörter in den deutschen Texten, die häufigsten Regeln zuerst.',
+    regelSpalten: ['Regel', 'KI', 'Nachrichten', 'Literatur'],
+    ohneTreffer: (n: number, von: number) => `${n} von ${von} Regeln schlagen in dieser Stichprobe nie an. Der Test sagt über sie nichts aus.`,
+    regelnLink: 'Alle Regeln mit Beispielen ansehen',
+    grenzenTitel: 'Grenzen der Stichprobe',
+    grenzen: [
+      ['Klein', `${texte} Texte reichen, um Stärken und Schwächen zu sehen. Für eine allgemeine Quote reichen sie nicht.`],
+      ['Zwei KI-Modelle', 'Die deutschen KI-Texte stammen von gpt-6-luna, die englischen von Mixtral-8x7B. Andere Modelle und Aufträge ergeben andere Werte.'],
+      ['Verschiedene Textarten', 'Die KI-Texte sind Lernmaterial und Anleitungen, oft mit Listen und Zwischentiteln. Die Texte von Menschen sind Erzählungen und Nachrichten. Ein Teil des Unterschieds kommt daher.'],
+      ['Alte Literatur', 'Gedankenstriche und Semikolons waren früher üblich. Vincent zählt sie trotzdem, weil er das Alter eines Textes nicht kennt.'],
+      ['Nicht gezählt', 'Die Regel „Abgebrochener Text“ ist hier ausgenommen, weil wir oft Ausschnitte prüfen.'],
+    ],
+    quellenTitel: 'Woher die Texte kommen',
+    quellen: [
+      ['Literatur', 'Project Gutenberg, je Sprache zehn Bücher von zehn Autoren, gemeinfrei. An keinem davon wurden die Regeln geeicht.', 'https://www.gutenberg.org/', 'Project Gutenberg'],
+      ['Nachrichten', 'Die letzten 20 passenden Artikel je Sprache, bevor ChatGPT am 30. November 2022 erschien. Lizenz CC BY 2.5.', 'https://de.wikinews.org/', 'Wikinews'],
+      ['KI-Texte, deutsch', 'Lernmaterial aus einem offenen Datensatz von Jan Schachtschabel, Stand November 2026. Lizenz CC BY 4.0.', 'https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k', 'Zum Datensatz'],
+      ['KI-Texte, englisch', 'Anleitungen aus Cosmopedia von Hugging Face, Stand Februar 2024. Lizenz Apache 2.0.', 'https://huggingface.co/datasets/HuggingFaceTB/cosmopedia', 'Zum Datensatz'],
+    ],
+    auswahl: 'Die Auswahl folgt festen Kriterien und stand fest, bevor Vincent die Texte geprüft hat.',
+    nachTitel: 'Selbst nachrechnen',
+    nach: 'Vincent arbeitet mit festen Regeln. Gleicher Text, gleiches Ergebnis. Alle Texte, das Skript und jede einzelne Fundstelle liegen auf GitHub. Ändern wir eine Regel, rechnet die Website diese Seite neu.',
+    githubLink: 'Texte, Skript und Ergebnisse auf GitHub',
+    grenzenLink: 'Was der Vincent-Score aussagt und was nicht',
+    cta: 'Text jetzt prüfen',
+  },
+  en: {
+    titel: 'Open test: what Vincent finds and where he is wrong',
+    beschreibung: `${texte} texts by people and AI, every finding counted, false alarms included. The texts and the script are public, so anyone can run it again.`,
+    lead: `We had Vincent check ${texte} texts with ${woerter} words in total and counted every finding. Here are all the results, the bad ones included.`,
+    keinDetektor: 'The test measures how often the rules fire. It cannot tell you who wrote a text.',
+    warumLink: 'Why Vincent is not an AI detector',
+    ergebnisTitel: 'The results',
+    sprachen: { de: 'German texts', en: 'English texts' },
+    spalten: ['Kind of text', 'Findings per 1,000 words', 'Texts without findings', 'Score, median', 'Score, range'],
+    sorten: { literatur: 'Literature, 1774 to 1915', nachrichten: 'News, 2022', ki: 'AI texts' },
+    umfang: (t: string, w: string) => `${t} texts, ${w} words`,
+    von: 'of',
+    bis: 'to',
+    lesenTitel: 'What the numbers show',
+    lesen: [
+      `In English, Vincent finds ${je(en, 'ki')} passages per 1,000 words in the AI texts, ${je(en, 'nachrichten')} in the news and ${je(en, 'literatur')} in literature.${enSchwach ? ' So he marks old novels at least as often as AI texts.' : ''}`,
+      `In German, Vincent finds ${je(de, 'ki')} per 1,000 words in the AI texts, ${je(de, 'nachrichten')} in the news and ${je(de, 'literatur')} in literature.`,
+      `In ${en.sorten.ki.ohneFund} of ${en.sorten.ki.texte} English and ${de.sorten.ki.ohneFund} of ${de.sorten.ki.texte} German AI texts, Vincent finds nothing at all. So a good score does not prove a human author.`,
+    ],
+    fehlTitel: 'False alarms: passages that are fine',
+    fehlVor: 'People wrote these sentences before ChatGPT existed. Vincent marked them anyway.',
+    regelTitel: 'Which rules fire',
+    regelVor: 'Findings per 1,000 words in the English texts, most frequent rules first.',
+    regelSpalten: ['Rule', 'AI', 'News', 'Literature'],
+    ohneTreffer: (n: number, von: number) => `${n} of ${von} rules never fire in this sample. The test says nothing about them.`,
+    regelnLink: 'See all rules with examples',
+    grenzenTitel: 'Limits of the sample',
+    grenzen: [
+      ['Small', `${texte} texts are enough to see strengths and weaknesses. They are not enough for a general rate.`],
+      ['Two AI models', 'The English AI texts were written by Mixtral-8x7B, the German ones by gpt-6-luna. Other models and prompts give other values.'],
+      ['Different kinds of text', 'The AI texts are tutorials and learning material, often with lists and subheadings. The human texts are fiction and news. Part of the difference comes from that.'],
+      ['Old literature', 'Dashes used to be common in fiction. Vincent counts them anyway, because he does not know how old a text is.'],
+      ['Not counted', 'The rule “Text cut off” is left out here, because we often check excerpts.'],
+    ],
+    quellenTitel: 'Where the texts come from',
+    quellen: [
+      ['Literature', 'Project Gutenberg, ten books by ten authors per language, public domain. None of them was used to calibrate the rules.', 'https://www.gutenberg.org/', 'Project Gutenberg'],
+      ['News', 'The last 20 matching articles per language before ChatGPT came out on 30 November 2022. Licence CC BY 2.5.', 'https://en.wikinews.org/', 'Wikinews'],
+      ['AI texts, English', 'Tutorials from Cosmopedia by Hugging Face, as of February 2024. Licence Apache 2.0.', 'https://huggingface.co/datasets/HuggingFaceTB/cosmopedia', 'See the dataset'],
+      ['AI texts, German', 'Learning material from an open dataset by Jan Schachtschabel, as of November 2026. Licence CC BY 4.0.', 'https://huggingface.co/datasets/JanSchachtschabel/synthetic-german-educational-materials-50k', 'See the dataset'],
+    ],
+    auswahl: 'The selection follows fixed criteria and was settled before Vincent checked the texts.',
+    nachTitel: 'Run it yourself',
+    nach: 'Vincent works with fixed rules. Same text, same result. All texts, the script and every single finding are on GitHub. When we change a rule, the website recalculates this page.',
+    githubLink: 'Texts, script and results on GitHub',
+    grenzenLink: 'What the Vincent score tells you and what it does not',
+    cta: 'Check your text',
+  },
+}[lang];
+
+// Von Hand ausgesucht, Stelle und Quelle kommen aus den Ergebnissen. Findet eine neue Regelfassung die Stelle nicht mehr, fällt das Beispiel weg.
+const AUSWAHL = {
+  de: [
+    ['Weltbevölkerung', 'R23', 'Der Satz zählt Ursachen auf. Für eine Nachricht ist das in Ordnung, die Regel sieht nur die vielen Hauptwörter.'],
+    ['Stefan Zweig', 'R23', 'Eine Erzählung, kein Behördentext. Die Regel zählt Hauptwörter auf -ung und -keit und kennt den Unterschied nicht.'],
+    ['Rainer Maria Rilke', 'R2', 'Die Abschrift im Netz setzt gerade Anführungszeichen. Über Rilkes Stil sagt das nichts.'],
+  ],
+  en: [
+    ['Former leader', 'R5', '“Ultimately” introduces a consequence here. It is not an empty closing line.'],
+    ['Fifty dead', 'R10', 'The sentence lists what was damaged. That is a fact, not a figure of speech.'],
+    ['H. G. Wells', 'R10', 'A group of three from 1895. The rule treats it as a pattern because the text has several.'],
+  ],
+}[lang];
+const eigene = ergebnis[lang];
+const beispiele = AUSWAHL.flatMap(([titel, regel, grund]) => {
+  const text = eigene.einzeln.find((t) => t.sorte !== 'ki' && t.titel.startsWith(titel));
+  const fund = text?.funde.findLast((f) => f.regel === regel);
+  return text && fund ? [{ ...text, stelle: fund.stelle, regel: eigene.regeln.find((r) => r.id === regel)?.name, grund }] : [];
+});
+const gesamt = (r: (typeof eigene.regeln)[number]) => SORTEN.reduce((n, s) => n + r.funde[s], 0);
+const mitFund = eigene.regeln.filter((r) => gesamt(r) > 0).sort((a, b) => gesamt(b) - gesamt(a));
+const reihe: Sprache[] = lang === 'de' ? ['de', 'en'] : ['en', 'de'];
+---
+<SubPage title={T.titel} description={T.beschreibung} heading={T.titel} lang={lang}>
+  <p class="lead">{T.lead}</p>
+  <p>{T.keinDetektor} <a href={PFADE.warum[lang]}>{T.warumLink}</a></p>
+
+  <h2>{T.ergebnisTitel}</h2>
+  {reihe.map((s) => (
+    <h3 id={`texte-${s}`}>{T.sprachen[s]}</h3>
+    <div class="tabelle" role="region" aria-labelledby={`texte-${s}`} tabindex="0">
+      <table class="breit">
+        <thead><tr>{T.spalten.map((k) => <th scope="col">{k}</th>)}</tr></thead>
+        <tbody>
+          {SORTEN.map((sorte) => {
+            const w = ergebnis[s].sorten[sorte];
+            return (
+              <tr>
+                <th scope="row">{T.sorten[sorte]}<span class="umfang">{T.umfang(zahl(w.texte), zahl(w.woerter))}</span></th>
+                <td class="wert">{zahl(w.je1000, 1)}</td>
+                <td>{w.ohneFund} {T.von} {w.texte}</td>
+                <td>{zahl(w.median, w.median % 1 ? 1 : 0)}</td>
+                <td>{w.min} {T.bis} {w.max}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  ))}
+
+  <h2>{T.lesenTitel}</h2>
+  <ul>{T.lesen.map((p) => <li>{p}</li>)}</ul>
+
+  <h2>{T.fehlTitel}</h2>
+  <p>{T.fehlVor}</p>
+  <ul class="beispiele">
+    {beispiele.map((b) => (
+      <li>
+        <blockquote>{b.stelle}</blockquote>
+        <p class="quelle"><a href={b.quelle} rel="noopener">{b.titel}</a></p>
+        <p><strong>{b.regel}.</strong> {b.grund}</p>
+      </li>
+    ))}
+  </ul>
+
+  <h2 id="je-regel">{T.regelTitel}</h2>
+  <p>{T.regelVor}</p>
+  <div class="tabelle" role="region" aria-labelledby="je-regel" tabindex="0">
+    <table>
+      <thead><tr>{T.regelSpalten.map((k) => <th scope="col">{k}</th>)}</tr></thead>
+      <tbody>{mitFund.map((r) => <tr><th scope="row">{r.name}</th>{SORTEN.map((s) => <td>{zahl(r.je1000[s], 1)}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  <p>{T.ohneTreffer(eigene.regeln.length - mitFund.length, eigene.regeln.length)} <a href={PFADE.regeln[lang]}>{T.regelnLink}</a></p>
+
+  <h2>{T.grenzenTitel}</h2>
+  <dl>{T.grenzen.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+  <p><a href={PFADE.grenzen[lang]}>{T.grenzenLink}</a></p>
+
+  <h2>{T.quellenTitel}</h2>
+  <p>{T.auswahl}</p>
+  <dl>{T.quellen.map(([name, text, url, link]) => <div><dt>{name}</dt><dd>{text} <a href={url} rel="noopener">{link}</a></dd></div>)}</dl>
+
+  <h2>{T.nachTitel}</h2>
+  <p>{T.nach}</p>
+  <p><a href={`${GITHUB}/tree/main/offener-test`} rel="noopener">{T.githubLink}</a></p>
+
+  <p class="cta"><a class="knopf" href={`${PFADE.start[lang]}#pruefen`}>{T.cta}</a></p>
+</SubPage>
+
+<style>
+  .lead { font-size: 21px; line-height: 1.5; color: var(--ink); max-width: 680px; text-wrap: pretty; }
+  p, ul, dl { max-width: 720px; text-wrap: pretty; }
+  h3 { margin: 24px 0 8px; font-size: 18px; color: var(--ink); }
+  .tabelle { overflow-x: auto; max-width: 860px; margin: 8px 0 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+  .tabelle:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  table { width: 100%; font-size: 16px; line-height: 1.4; border-collapse: separate; border-spacing: 0; }
+  .breit { min-width: 640px; }
+  th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; font-variant-numeric: tabular-nums; }
+  th:first-child { text-align: left; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  thead th { font-size: 15px; font-weight: 600; color: var(--muted); background: #EEF1F7; vertical-align: bottom; }
+  th[scope="row"] { font-size: 16px; font-weight: 600; color: var(--ink); }
+  td { white-space: nowrap; }
+  .umfang { display: block; font-size: 15px; font-weight: 400; color: var(--muted); }
+  .wert { font-weight: 600; color: var(--ink); }
+  .beispiele { list-style: none; padding: 0; display: grid; gap: 24px; }
+  .beispiele p { margin: 6px 0 0; }
+  blockquote { margin: 0; padding: 14px 18px; border-left: 4px solid var(--yellow); background: var(--paper); color: var(--ink); overflow-wrap: anywhere; }
+  .quelle { font-size: 15px; }
+  dl { margin: 16px 0; border-top: 1px solid var(--line); }
+  dl > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 2px 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  dt { font-weight: 600; color: var(--ink); }
+  dd { margin: 0; }
+  .cta { margin: 32px 0 0; }
+  @media (max-width: 600px) {
+    dl > div { grid-template-columns: minmax(0, 1fr); }
+    table:not(.breit) :is(th, td) { padding: 10px 6px; font-size: 15px; }
+    table:not(.breit) thead th { font-size: 14px; }
+    table:not(.breit) :first-child { padding-left: 12px; }
+    table:not(.breit) th[scope="row"] { hyphens: auto; }
+  }
+</style>

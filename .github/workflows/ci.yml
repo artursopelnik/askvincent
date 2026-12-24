@@ -42,7 +42,7 @@ jobs:
       - run: npm test
         working-directory: web
       - name: Kopien von Kern und Regeln aktuell
-        run: git diff --exit-code -- web/src/lib || (echo "web/src/lib ist veraltet. Bitte 'npm run build' in web ausführen und committen." && exit 1)
+        run: git diff --exit-code -- web/src/lib web/src/data/testergebnis.json offener-test || (echo "Kopien oder Ergebnisse des offenen Tests sind veraltet. Bitte 'npm run build' in web ausführen und committen." && exit 1)
 
   seitendienst:
     runs-on: ubuntu-latest

@@ -1,6 +1,6 @@
 ---
 // Seite „Was der Vincent-Score aussagt und was nicht“: Stil statt Autorenbeweis, Berechnung, Fehlalarme, Umgang mit Texten.
-// Keine Zahlen zur Trefferquote. Die Beispiele für Fehlalarme folgen aus den Regeln in cli/rules, bei Änderungen dort mitprüfen.
+// Keine Zahlen zur Trefferquote, die stehen in Testergebnisse.astro. Die Beispiele für Fehlalarme folgen aus den Regeln in cli/rules, bei Änderungen dort mitprüfen.
 import SubPage from './SubPage.astro';
 import { PFADE, type Sprache } from '../i18n/texte';
 
@@ -48,6 +48,7 @@ const T = {
       ['Übersehenes', 'Vincent findet nur, wofür es eine Regel gibt. Ein Text kann austauschbar klingen und trotzdem gut abschneiden.'],
     ],
     alarmDanach: 'Darum steht an jeder Stelle der Grund. Passt er bei dir nicht, lass die Stelle, wie sie ist.',
+    testLink: 'Offener Test mit 100 Texten: Fehltreffer und alle Werte',
     datenTitel: 'Was mit deinem Text passiert',
     daten: [
       ['Text und Datei', 'Die Prüfung läuft in deinem Browser. Der Text geht nicht an unseren Server.'],
@@ -98,6 +99,7 @@ const T = {
       ['Missed passages', 'Vincent only finds what he has a rule for. A text can sound generic and still score well.'],
     ],
     alarmDanach: 'That is why every passage comes with a reason. If it does not fit your text, leave the passage as it is.',
+    testLink: 'Open test with 100 texts: false alarms and all results',
     datenTitel: 'What happens to your text',
     daten: [
       ['Text and file', 'The check runs in your browser. The text does not go to our server.'],
@@ -132,6 +134,7 @@ const T = {
   <p>{T.alarmVor}</p>
   <dl>{T.alarm.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
   <p>{T.alarmDanach}</p>
+  <p><a href={PFADE.testergebnisse[lang]}>{T.testLink}</a></p>
 
   <h2>{T.datenTitel}</h2>
   <dl>{T.daten.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>

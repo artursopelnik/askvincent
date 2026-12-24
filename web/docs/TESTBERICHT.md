@@ -55,6 +55,10 @@ Weitere Prüfungen:
 
 **Note T288 (24.12.2026):** `/de/gedankenstriche-chatgpt` und `/de/typische-ki-formulierungen` sind neu. `e2e/ratgeber.spec.js` prüft unter der echten CSP auf 1280, 390 und 320 px sowie in Firefox und WebKit: Das Prüffeld führt zum Ergebnis auf der Startseite, der Text steht in keiner Anfrage, zu kurzer Text gibt eine Meldung, kein seitliches Scrollen, jeder Link auf eine Regel trifft. 90 von 90 Browsertests grün. Lighthouse und axe liefen für die beiden Seiten nicht.
 
+## Offener Test
+
+**Note T290 (24.12.2026):** Neue Seiten `/de/testergebnisse` und `/test-results`. Die Zahlen rechnet der Build aus `offener-test/` neu, `npm test` in `cli` vergleicht sie mit den aktuellen Regeln. `e2e/testergebnisse.spec.js` prüft Werte, drei Fehltreffer, hreflang und die Links von Warum und Grenzen in Chrome (1280, 390 und 320 px), Firefox und WebKit. Kein seitliches Scrollen der Seite, breite Tabellen scrollen in einem eigenen, per Tastatur erreichbaren Bereich. Lighthouse und axe liefen für die neuen Seiten nicht.
+
 ## Nicht getestet
 
 - Lighthouse und axe für `/regeln`, `/rules` und die Beispiele auf der Startseite seit dem Umbau vom 21.12.2026 (Ticket 232). Die Tabellen oben zeigen den Stand davor.

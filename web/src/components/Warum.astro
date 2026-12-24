@@ -52,6 +52,8 @@ const T = {
       'OpenAI hat den eigenen Detektor 2023 nach einem halben Jahr abgeschaltet: Er erkannte nur 26 Prozent der KI-Texte und hielt 9 Prozent der menschlichen Texte für KI.',
       'Vincent zeigt stattdessen Stellen mit Begründung. Die kannst du nachprüfen, und niemand muss sich gegen eine Zahl verteidigen.',
     ],
+    testVor: 'Auch Vincent liegt manchmal daneben. Wie oft, zeigt der',
+    testLink: 'offene Test mit 100 Texten',
     humanizerTitel: 'Und Humanizer-Skills?',
     humanizerText: [
       'Humanizer wie der bekannte Skill für Claude Code stützen sich auf dieselbe Wikipedia-Liste der Anzeichen für KI-Texte wie Vincent. Sie lassen ein Sprachmodell umschreiben, das ist praktisch.',
@@ -108,6 +110,8 @@ const T = {
       'OpenAI switched off its own detector in 2023 after half a year: it caught only 26 percent of AI texts and labelled 9 percent of human texts as AI.',
       'Vincent shows passages with reasons instead. You can check them, and nobody has to defend themselves against a number.',
     ],
+    testVor: 'Vincent is wrong sometimes too. See how often in the',
+    testLink: 'open test with 100 texts',
     humanizerTitel: 'And humanizer skills?',
     humanizerText: [
       'Humanizers such as the well-known Claude Code skill draw on the same Wikipedia list of signs of AI writing as Vincent. They let a language model rewrite, which is handy.',
@@ -182,6 +186,7 @@ const vorher = T.text;
 
   <h2>{T.warumTitel}</h2>
   {T.warum.map((p) => <p>{p}</p>)}
+  <p>{T.testVor} <a href={PFADE.testergebnisse[lang]}>{T.testLink}</a>.</p>
 
   <h2>{T.humanizerTitel}</h2>
   {T.humanizerText.map((p) => <p>{p}</p>)}

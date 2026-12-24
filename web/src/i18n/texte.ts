@@ -26,6 +26,7 @@ export const PFADE = {
   // Nicht /mcp: Unter dieser Adresse antwortet der MCP-Server selbst.
   verbinden: { de: '/de/verbinden', en: '/connect' },
   prompt: { de: '/de/prompt-gegen-ki-floskeln', en: '/prompt-to-avoid-ai-phrases' },
+  testergebnisse: { de: '/de/testergebnisse', en: '/test-results' },
 } as const;
 export type Seite = keyof typeof PFADE;
 
