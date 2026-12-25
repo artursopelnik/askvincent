@@ -76,6 +76,7 @@ https://askvincent.app/mcp
 | Claude | [Add to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=AskVincent&connectorUrl=https%3A%2F%2Faskvincent.app%2Fmcp), name and address are filled in |
 | ChatGPT | Open [Plugins](https://chatgpt.com/plugins), "+", Add custom MCP server, paste the address, no authentication |
 | Cursor | [Add to Cursor](https://cursor.com/en/install-mcp?name=askvincent&config=eyJ0eXBlIjoiaHR0cCIsInVybCI6Imh0dHBzOi8vYXNrdmluY2VudC5hcHAvbWNwIn0=) or paste the address into your MCP settings |
+| Any agent, skill only | `npx skills add artursopelnik/askvincent` installs the skill without an MCP server. It asks Vincent through the command line or the address above. `npx skills update` keeps it current |
 
 Then add one line to `CLAUDE.md`, `AGENTS.md`, `.cursorrules` or your project instructions. The rules live with Vincent, so they stay current:
 
