@@ -28,11 +28,12 @@ before(async () => {
 after(() => { if (id) docker('stop', id); });
 
 /** Eine Anfrage an den Container, Host aus der Adresse. Folgt keiner Weiterleitung. */
-function hole(adresse, { sprache = '', cookie = '' } = {}) {
+function hole(adresse, { sprache = '', cookie = '', von = '' } = {}) {
   const u = new URL(adresse);
   const headers = { host: u.hostname };
   if (sprache) headers['accept-language'] = sprache;
   if (cookie) headers.cookie = cookie;
+  if (von) headers.referer = von;
   return new Promise((resolve, reject) => {
     const req = request({ host: '127.0.0.1', port, path: u.pathname + u.search, headers }, (res) => {
       let body = '';
@@ -280,6 +281,25 @@ test('Deutscher Browser: / schickt nach /de, Wahl Englisch hält, zurück auf De
   r = await besuche('https://askvincent.app/');
   assert.equal(r.url, 'https://askvincent.app/de', 'Wahl Deutsch gilt beim nächsten Besuch');
   assert.ok(r.wege.length <= 2, r.wege.join(' -> '));
+});
+
+test('Deutscher Browser auf einer englischen Seite: der Klick zur Startseite bleibt englisch', async () => {
+  for (const von of ['https://askvincent.app/why-vincent', 'https://askvincent.app/', 'https://askvincent.app/demo']) {
+    const r = await hole('https://askvincent.app/', { sprache: DE, von });
+    assert.equal(r.status, 200, von);
+    assert.match(r.body, /<html lang="en"/);
+    assert.match(r.headers.vary, /Referer/);
+  }
+  const vorschau = await hole('http://localhost/', { sprache: DE, von: 'http://localhost:8080/rules' });
+  assert.equal(vorschau.status, 200, 'auch mit Port');
+  // Von außen, von einer deutschen Seite oder von einer ähnlich klingenden Domain gilt weiter die Browsersprache
+  for (const von of ['', 'https://www.google.com/', 'https://askvincent.app/de', 'https://askvincent.app/de/regeln', 'https://askvincent.app.example.com/rules', 'https://example.com/https://askvincent.app/rules']) {
+    const r = await hole('https://askvincent.app/', { sprache: DE, von });
+    assert.equal(r.status, 302, von || 'ohne Herkunft');
+    assert.equal(r.headers.location, '/de');
+  }
+  const wahl = await hole('https://askvincent.app/?lang=de', { sprache: DE, von: 'https://askvincent.app/rules' });
+  assert.equal(wahl.headers.location, '/de', 'der Sprachlink geht vor');
 });
 
 test('Englischer Browser: /de bleibt Deutsch, Wahl in beide Richtungen ohne Schleife', async () => {
