@@ -171,13 +171,13 @@ const vorher = T.text;
 
   <h2>{T.vergleichTitel}</h2>
   <div class="tabelle" role="region" aria-label={T.tabelleLabel} tabindex="0">
-    <table>
-      <thead><tr><th scope="col"><span class="visually-hidden">{T.vergleichTitel}</span></th>{vorn(T.spalten).map((s, i) => <th scope="col" class={i === 0 ? 'wir' : ''}>{s}</th>)}</tr></thead>
-      <tbody>
+    <table role="table">
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="visually-hidden">{T.vergleichTitel}</span></th>{vorn(T.spalten).map((s, i) => <th scope="col" role="columnheader" class={i === 0 ? 'wir' : ''}>{s}</th>)}</tr></thead>
+      <tbody role="rowgroup">
         {T.zeilen.map(([frage, werte], z) => (
-          <tr><th scope="row">{frage}</th>{vorn(werte as string[]).map((w, i) => {
+          <tr role="row"><th scope="row" role="rowheader">{frage}</th>{vorn(werte as string[]).map((w, i) => {
             const k = klasse(w, z);
-            return <td class={`${k}${i === 0 ? ' wir' : ''}`}><span class="zeichen" aria-hidden="true">{k === 'gut' ? '✓' : k === 'schlecht' ? '✕' : '~'}</span><span>{w}</span></td>;
+            return <td role="cell" class={`${k}${i === 0 ? ' wir' : ''}`}><span class="wer" aria-hidden="true">{vorn(T.spalten)[i]}</span><span class="zeichen" aria-hidden="true">{k === 'gut' ? '✓' : k === 'schlecht' ? '✕' : '~'}</span><span>{w}</span></td>;
           })}</tr>
         ))}
       </tbody>
@@ -230,6 +230,24 @@ const vorher = T.text;
   td.mittel .zeichen { background: #E6E9F0; }
   .wir { background: #FFF6D6; }
   thead th.wir { background: var(--night); color: var(--yellow); font-size: 16px; }
+  .wer { display: none; }
+  /* Handy: jede Zeile ein Block, Vincent über die ganze Breite, darunter die drei anderen nebeneinander. Kein seitliches Wischen.
+     Die Rollen im HTML halten die Tabelle für Vorleseprogramme zusammen, wenn display sie auflöst. */
+  @media (max-width: 760px) {
+    table { display: block; min-width: 0; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    tbody { display: block; }
+    tbody tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 16px 14px 14px; border-bottom: 1px solid var(--line); }
+    tbody tr:last-child { border-bottom: 0; }
+    tbody th[scope="row"], tbody td { display: block; width: auto; padding: 0; border: 0; }
+    th[scope="row"] { grid-column: 1 / -1; font-size: 17px; line-height: 1.35; text-wrap: pretty; }
+    tbody td { white-space: normal; margin-top: 10px; padding-right: 8px; font-size: 15px; line-height: 1.35; }
+    tbody td.wir { grid-column: 1 / -1; margin-top: 10px; padding: 9px 12px; border-radius: 6px; font-size: 16px; }
+    .wer { display: block; margin-bottom: 4px; color: var(--muted); font-size: 14px; font-weight: 400; }
+    .wir .wer { display: inline-block; min-width: 76px; margin: 0; color: var(--ink); font-size: 16px; font-weight: 600; }
+    td .wer + .zeichen { margin-left: 0; }
+    td .zeichen + span { margin-left: 6px; }
+  }
   .cta { margin: 32px 0; }
   .quellen { font-size: 15px; color: var(--muted); padding-left: 22px; display: grid; gap: 6px; }
   .quellen a { overflow-wrap: anywhere; }
