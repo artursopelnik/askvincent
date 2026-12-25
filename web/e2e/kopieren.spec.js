@@ -1,11 +1,18 @@
-// Kopier-Knöpfe auf der Seite zum Verbinden. Läuft unter der echten CSP, die kleine Skripte direkt in der Seite blockiert.
+// Kopier-Knöpfe auf den Seiten zum Verbinden und zum Kontakt. Läuft unter der echten CSP, die kleine Skripte direkt in der Seite blockiert.
 import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
 const csp = readFileSync(new URL('../security-headers.inc', import.meta.url), 'utf8').match(/Content-Security-Policy "([^"]+)"/)[1];
-const SEITEN = { '/de/verbinden': 'Kopiert', '/connect': 'Copied' };
+const MCP = 'https://askvincent.app/mcp';
+const MAIL = 'me@artursopelnik.de';
+const SEITEN = [
+  ['/de/verbinden', 'mcp-adresse', MCP, 'Kopiert'],
+  ['/connect', 'mcp-adresse', MCP, 'Copied'],
+  ['/de/kontakt', 'kontakt-adresse', MAIL, 'Kopiert'],
+  ['/contact', 'kontakt-adresse', MAIL, 'Copied'],
+];
 
-for (const [pfad, kopiert] of Object.entries(SEITEN)) {
+for (const [pfad, id, adresse, kopiert] of SEITEN) {
   test(`Die Adresse lässt sich kopieren (${pfad})`, async ({ page }) => {
     const fehler = [];
     page.on('pageerror', (e) => fehler.push(e.message));
@@ -19,10 +26,10 @@ for (const [pfad, kopiert] of Object.entries(SEITEN)) {
       await route.fulfill({ response: antwort, headers: { ...antwort.headers(), 'content-security-policy': csp } });
     });
     await page.goto(pfad);
-    const knopf = page.locator('[data-kopieren="mcp-adresse"]');
+    const knopf = page.locator(`[data-kopieren="${id}"]`);
     await knopf.click();
     await expect(knopf).toContainText(kopiert);
-    expect(await page.evaluate(() => window.kopiert)).toBe(await page.locator('#mcp-adresse').textContent());
+    expect(await page.evaluate(() => window.kopiert)).toBe(adresse);
     expect(fehler).toEqual([]);
   });
 }

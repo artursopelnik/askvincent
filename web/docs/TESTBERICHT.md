@@ -37,6 +37,8 @@ Weitere Prüfungen:
 
 **Note T292 (24.12.2026):** Kontakt steht in der Kopfzeile, ab 961 px als Wort, darunter als Briefsymbol mit 44 x 44 px Tippfläche und dem Namen „Kontakt per E-Mail“. `e2e/kontakt.spec.js` misst die Kopfzeile von 320 bis 1280 px auf Deutsch und Englisch: alles in einer Zeile, nichts überlappt, kein seitliches Scrollen. Lighthouse und axe dafür nicht neu gelaufen.
 
+**Note T334 (26.12.2026):** Neue Seiten `/de/kontakt` und `/contact` mit lesbarer Adresse, „Adresse kopieren“ und „E-Mail schreiben“, `/kontakt` leitet mit 301 nach `/de/kontakt`. Briefsymbol, Menü und Fuß führen dorthin und heißen jetzt „Kontakt“ statt „Kontakt per E-Mail“. `e2e/kontakt.spec.js`, `e2e/kopieren.spec.js` (unter der echten CSP) und `e2e/menue.spec.js` prüfen es in Chrome (1280, 390 und 320 px), Firefox und WebKit, `npm run test:nginx` die Weiterleitung und die Sitemap. Lighthouse, axe und Screenreader liefen für die neuen Seiten nicht.
+
 ## Viele Texte auf einmal
 
 **Note T289 (24.12.2026):** Sammelprüfung auf `/de/fuer-buchhandel`, `/for-booksellers` und `/de/produkttexte-pruefen`. `npm test` prüft CSV (Trenner, Anführungszeichen, Umlaute aus Excel), Reihenfolge, Export ohne Formeln, 1000 Texte in unter 10 Sekunden und die Beispiellisten. `e2e/liste.spec.js` prüft unter der echten CSP in Chromium (1280, 390 und 320 px), Firefox und WebKit: Beispielliste, eigene CSV mit HTML, mehrere Dateien, Ablegen, lange Liste, Export und den Klick zum Prüffeld mit demselben Score. Nicht getestet: Screenreader, axe und Lighthouse für diese Seiten.

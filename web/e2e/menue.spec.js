@@ -4,8 +4,8 @@ import { test, expect } from '@playwright/test';
 
 const csp = readFileSync(new URL('../security-headers.inc', import.meta.url), 'utf8').match(/Content-Security-Policy "([^"]+)"/)[1];
 const SPRACHEN = {
-  de: { start: '/de', unterseite: '/de/warum-vincent', menue: 'Menü', punkte: ['So geht es', 'Warum Vincent', 'Preise', 'Code auf GitHub', 'Kontakt per E-Mail', 'English version'], preise: 'Preise', fuss: { Preise: '/de#preise', 'Für Teams': '/de/fuer-teams', 'Für Buchhandel': '/de/fuer-buchhandel', 'Kontakt per E-Mail': 'mailto:me@artursopelnik.de' } },
-  en: { start: '/', unterseite: '/why-vincent', menue: 'Menu', punkte: ['How it works', 'Why Vincent', 'Pricing', 'Code on GitHub', 'Contact by email', 'Deutsche Version'], preise: 'Pricing', fuss: { Pricing: '/#preise', 'For teams': '/for-teams', 'For booksellers': '/for-booksellers', 'Contact by email': 'mailto:me@artursopelnik.de' } },
+  de: { start: '/de', unterseite: '/de/warum-vincent', menue: 'Menü', punkte: ['So geht es', 'Warum Vincent', 'Preise', 'Code auf GitHub', 'Kontakt', 'English version'], preise: 'Preise', fuss: { Preise: '/de#preise', 'Für Teams': '/de/fuer-teams', 'Für Buchhandel': '/de/fuer-buchhandel', Kontakt: '/de/kontakt' } },
+  en: { start: '/', unterseite: '/why-vincent', menue: 'Menu', punkte: ['How it works', 'Why Vincent', 'Pricing', 'Code on GitHub', 'Contact', 'Deutsche Version'], preise: 'Pricing', fuss: { Pricing: '/#preise', 'For teams': '/for-teams', 'For booksellers': '/for-booksellers', Contact: '/contact' } },
 };
 
 test.beforeEach(async ({ page }) => {
@@ -51,7 +51,7 @@ for (const [lang, s] of Object.entries(SPRACHEN)) {
 
     test(`Der Fuß führt zu Preisen, Teams, Buchhandel und Kontakt (${pfad})`, async ({ page }) => {
       await page.goto(pfad);
-      for (const [name, ziel] of Object.entries(s.fuss)) await expect(page.locator('footer').getByRole('link', { name, exact: true })).toHaveAttribute('href', ziel.startsWith('mailto') || pfad !== s.start ? ziel : ziel.replace(/^[^#]*(?=#)/, ''));
+      for (const [name, ziel] of Object.entries(s.fuss)) await expect(page.locator('footer').getByRole('link', { name, exact: true })).toHaveAttribute('href', pfad !== s.start ? ziel : ziel.replace(/^[^#]*(?=#)/, ''));
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
     });
   }

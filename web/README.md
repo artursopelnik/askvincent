@@ -68,7 +68,7 @@ Auf `/de/fuer-buchhandel`, `/for-booksellers` und `/de/produkttexte-pruefen`: `s
 ## Vor dem Start erledigen
 
 - Datenschutz in `src/pages/` ausfüllen (die englische Seite verweist auf die deutsche) (keine Privatadresse, Geschäftsanschrift von SoTec).
-- Kontakt läuft vorerst über `me@artursopelnik.de`. Für ein eigenes Postfach die Adresse in `src/components/Home.astro` ersetzen.
+- Kontakt läuft vorerst über `me@artursopelnik.de`. Für ein eigenes Postfach die Adresse in `src/components/` (Kontakt, Home, Teams, Buchhandel) sowie in Impressum und Datenschutz ersetzen.
 - Preise in der Preistabelle bestätigen.
 
 Tests und Messwerte: `docs/TESTBERICHT.md`.

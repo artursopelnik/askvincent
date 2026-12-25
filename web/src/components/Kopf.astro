@@ -1,7 +1,7 @@
 ---
 // Kopfzeile für alle Seiten. Auf der Startseite sind die Ziele reine Anker, auf Unterseiten führen sie dorthin zurück.
 import Logo from './Logo.astro';
-import { TEXTE, GITHUB, type Sprache } from '../i18n/texte';
+import { TEXTE, GITHUB, PFADE, type Sprache } from '../i18n/texte';
 
 interface Props { lang: Sprache; startseite?: boolean }
 const { lang, startseite = false } = Astro.props;
@@ -16,7 +16,7 @@ const start = startseite ? '' : t.pfadStart;
         <a href={t.pfadWarum}>{t.navWarum}</a>
         <a href={`${start}#preise`}>{t.navPreise}</a>
         <a href={GITHUB} rel="noopener" class="gh" aria-label={t.navCode}>GitHub</a>
-        <a href="mailto:me@artursopelnik.de" class="kontakt" aria-label={t.kontaktLabel}>
+        <a href={PFADE.kontakt[lang]} class="kontakt" aria-label={t.navKontakt}>
           <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg>
           <span>{t.navKontakt}</span>
         </a>
@@ -32,7 +32,7 @@ const start = startseite ? '' : t.pfadStart;
     <a href={t.pfadWarum}>{t.navWarum}</a>
     <a href={`${start}#preise`}>{t.navPreise}</a>
     <a href={GITHUB} rel="noopener">{t.navCode}</a>
-    <a href="mailto:me@artursopelnik.de">{t.kontaktLabel}</a>
+    <a href={PFADE.kontakt[lang]}>{t.navKontakt}</a>
     <a href={t.andereSpracheLink} hreflang={t.andereSpracheCode} lang={t.andereSpracheCode}>{t.andereSpracheName}</a>
   </nav>
 </header>

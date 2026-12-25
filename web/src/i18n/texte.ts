@@ -26,6 +26,7 @@ export const PFADE = {
   // Nicht /mcp: Unter dieser Adresse antwortet der MCP-Server selbst.
   verbinden: { de: '/de/verbinden', en: '/connect' },
   testergebnisse: { de: '/de/testergebnisse', en: '/test-results' },
+  kontakt: { de: '/de/kontakt', en: '/contact' },
 } as const;
 export type Seite = keyof typeof PFADE;
 
@@ -201,7 +202,6 @@ const basis = {
     navUnterstuetzer: 'Unterstützer',
     navCode: 'Code auf GitHub',
     navKontakt: 'Kontakt',
-    kontaktLabel: 'Kontakt per E-Mail',
     datenLink: 'Code ansehen',
     impressum: 'Impressum',
     datenschutz: 'Datenschutz',
@@ -375,7 +375,6 @@ const basis = {
     navUnterstuetzer: 'Supporters',
     navCode: 'Code on GitHub',
     navKontakt: 'Contact',
-    kontaktLabel: 'Contact by email',
     datenLink: 'View the code',
     impressum: 'Legal notice',
     datenschutz: 'Privacy',

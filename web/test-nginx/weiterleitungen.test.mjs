@@ -203,7 +203,7 @@ for (const host of ['www.askvincent.app', 'askvincent.sotec.app']) {
 }
 
 test('Alte Pfade auf askvincent.app leiten dauerhaft um, ohne Host in der Adresse', async () => {
-  const wege = { '/regeln': '/de/regeln', '/fuer-teams?x=1': '/de/fuer-teams?x=1', '/danke': '/de/danke', '/en': '/', '/en/limits': '/limits', '/de/': '/de' };
+  const wege = { '/regeln': '/de/regeln', '/fuer-teams?x=1': '/de/fuer-teams?x=1', '/danke': '/de/danke', '/kontakt': '/de/kontakt', '/en': '/', '/en/limits': '/limits', '/de/': '/de' };
   for (const [alt, neu] of Object.entries(wege)) {
     const r = await hole(`https://askvincent.app${alt}`, { sprache: EN });
     assert.equal(r.status, 301, alt);
