@@ -19,9 +19,9 @@ export const ANWENDUNGEN = {
       ['Mit großem Interesse habe ich Ihre Anzeige gelesen', 'Schreib, welcher Punkt der Anzeige dich angesprochen hat und warum.'],
     ],
     beispiele: [
-      { name: 'Der Einstieg', vorher: 'In der heutigen schnelllebigen Zeit ist guter Kundenservice wichtiger denn je. Mit großem Interesse habe ich daher Ihre Anzeige gelesen.', nachher: 'Sie suchen jemanden, der Reklamationen in der Filiale übernimmt. Genau das mache ich im Baumarkt jeden Tag.' },
-      { name: 'Die Stärken', vorher: 'Teamarbeit spielt eine zentrale Rolle in meinem Berufsleben. Dabei verfolge ich stets einen ganzheitlichen Ansatz.', nachher: 'Im Lager plane ich die Schichten zusammen mit meiner Kollegin. Fällt jemand aus, klären wir die Vertretung noch am selben Vormittag.' },
-      { name: 'Der Schluss', vorher: 'Letztendlich bin ich überzeugt, dass ich Ihr Team bereichern werde. Vielen Dank für Ihre Aufmerksamkeit.', nachher: 'Gern zeige ich Ihnen im Gespräch, wie wir den Schichtplan aufgebaut haben. Ab März kann ich bei Ihnen anfangen.' },
+      { name: 'Der Einstieg', vorher: 'In der heutigen schnelllebigen Zeit ist guter Kundenservice wichtiger denn je. Mit großem Interesse habe ich daher Ihre Anzeige gelesen. Im Baumarkt übernehme ich jeden Tag Reklamationen.', nachher: 'Im Baumarkt übernehme ich jeden Tag Reklamationen. Deshalb passt Ihre Anzeige zu mir.' },
+      { name: 'Die Stärken', vorher: 'Teamarbeit spielt eine zentrale Rolle in meinem Berufsleben. Dabei verfolge ich stets einen ganzheitlichen Ansatz. Im Lager plane ich mit meiner Kollegin die Schichten, auch wenn jemand ausfällt.', nachher: 'Im Lager plane ich die Schichten zusammen mit meiner Kollegin, auch wenn jemand ausfällt.' },
+      { name: 'Der Schluss', vorher: 'Letztendlich bin ich überzeugt, dass ich Ihr Team bereichern werde. Ab März könnte ich anfangen, über ein Gespräch freue ich mich. Vielen Dank für Ihre Aufmerksamkeit.', nachher: 'Ab März kann ich bei Ihnen anfangen. Ich freue mich auf ein Gespräch.' },
     ],
     fragen: [
       ['Merkt Vincent, ob ich die Bewerbung mit KI geschrieben habe?', 'Nein. Vincent sagt nur, ob Sätze nach Schema klingen, nicht, wer sie geschrieben hat. Wie ein KI-Detektor über deinen Text urteilt, lässt sich daraus nicht ablesen.'],
@@ -46,9 +46,9 @@ export const ANWENDUNGEN = {
       ['Es gibt aufregende Neuigkeiten', 'Ob sie aufregend sind, entscheiden die Leser. Schreib, was neu ist.'],
     ],
     beispiele: [
-      { name: 'Die Begrüßung', vorher: 'Ich hoffe, diese Nachricht erreicht Sie bei bester Gesundheit. In der heutigen digitalen Welt bleibt kaum noch Zeit für echtes Handwerk.', nachher: 'Am Samstag öffnen wir unsere Werkstatt für Besucher. Sie können zusehen, wie ein alter Stuhl neu bespannt wird.' },
-      { name: 'Die Einladung', vorher: 'Lass uns gemeinsam die Welt der Kräuter erkunden! Das Ergebnis? Unvergesslich.', nachher: 'Im Kräuterkurs am Freitag pflanzt du Salbei und Thymian in einen Topf. Den nimmst du danach mit nach Hause.' },
-      { name: 'Das neue Angebot', vorher: 'Studien zeigen, dass Pausen guttun. Unser neuer Tee ist mehr als nur ein Getränk.', nachher: 'Unser neuer Tee ist da: Pfefferminze aus dem eigenen Garten, im Juni geerntet und von Hand verpackt.' },
+      { name: 'Die Begrüßung', vorher: 'Ich hoffe, diese Nachricht erreicht Sie bei bester Gesundheit. In der heutigen digitalen Welt bleibt kaum noch Zeit für echtes Handwerk. Am Samstag öffnen wir deshalb unsere Werkstatt und bespannen einen alten Stuhl neu.', nachher: 'Am Samstag öffnen wir unsere Werkstatt. Sie können zusehen, wie wir einen alten Stuhl neu bespannen.' },
+      { name: 'Die Einladung', vorher: 'Lass uns gemeinsam die Welt der Kräuter erkunden! Am Freitag pflanzen wir Salbei und Thymian in einen Topf zum Mitnehmen. Das Ergebnis? Unvergesslich.', nachher: 'Am Freitag pflanzen wir Salbei und Thymian in einen Topf. Den nimmst du danach mit.' },
+      { name: 'Das neue Angebot', vorher: 'Studien zeigen, dass Pausen guttun. Unser neuer Tee ist mehr als nur ein Getränk. Die Pfefferminze kommt aus dem eigenen Garten und wurde im Juni geerntet.', nachher: 'Unser neuer Tee ist da: Pfefferminze aus dem eigenen Garten, im Juni geerntet.' },
     ],
     fragen: [
       ['Soll ich den Betreff mit einfügen?', 'Ja, aber ohne das Wort „Betreff:“ davor. Am Anfang einer Zeile hält Vincent es für einen Rest aus dem Chat mit einer KI und meldet einen groben Fehler.'],
@@ -74,9 +74,9 @@ export const ANWENDUNGEN = {
       ['für jeden Anlass geeignet', 'Hilft niemandem beim Aussuchen. Nenn einen Anlass, für den es besonders passt.'],
     ],
     beispiele: [
-      { name: 'Eine Tasse', vorher: 'Tauchen Sie in die Welt des Kaffees ein! Diese Tasse ist mehr als nur eine Tasse.', nachher: 'Die Tasse ist aus Steinzeug und darf in die Spülmaschine. Durch den Henkel passen drei Finger.' },
-      { name: 'Eine Decke', vorher: 'Unsere Decke bietet nahtlosen Komfort und ein atemberaubendes Design.', nachher: 'Die Decke ist aus Baumwolle gewebt, auf der einen Seite blau, auf der anderen grau. Sie darf in den Trockner.' },
-      { name: 'Eine Lampe', vorher: 'In einer Welt, in der alles schneller wird, sorgt diese Lampe für Ruhe. Letztendlich ist sie ein unverzichtbarer Begleiter.', nachher: 'Die Lampe leuchtet warmweiß und lässt sich am Kabel dimmen. Der Schirm aus Leinen blendet nicht, wenn man daneben liest.' },
+      { name: 'Eine Tasse', vorher: 'Tauchen Sie in die Welt des Kaffees ein! Diese Tasse ist mehr als nur eine Tasse. Sie ist aus Steinzeug und darf in die Spülmaschine.', nachher: 'Die Tasse ist aus Steinzeug und darf in die Spülmaschine.' },
+      { name: 'Eine Decke', vorher: 'Unsere Decke aus Baumwolle bietet nahtlosen Komfort und ein atemberaubendes Design in Blau und Grau. Sie darf in den Trockner.', nachher: 'Die Decke ist aus Baumwolle, in Blau und Grau. Sie darf in den Trockner.' },
+      { name: 'Eine Lampe', vorher: 'In einer Welt, in der alles schneller wird, sorgt diese Lampe für Ruhe. Letztendlich ist sie ein unverzichtbarer Begleiter. Sie leuchtet warmweiß, ist dimmbar und hat einen Schirm aus Leinen.', nachher: 'Die Lampe leuchtet warmweiß und lässt sich dimmen. Der Schirm ist aus Leinen.' },
     ],
     fragen: [
       ['Kann ich die Produktseite direkt prüfen?', 'Ja, mit ihrer Adresse im Reiter „Website“. Vincent lädt die öffentliche Seite einmal und speichert nichts. Die Zahl der Seiten pro Tag ist begrenzt, eingefügte Texte kannst du unbegrenzt prüfen.'],

@@ -125,10 +125,10 @@ export const RATGEBER: Record<'gedankenstriche' | 'formulierungen', Ratgeber> = 
     ],
     gruppenDanach: 't3n nennt außerdem „auf das nächste Level heben“, „integraler Bestandteil“ und „vielfältige Möglichkeiten“. Dafür hat Vincent keine Regel, auf diese achtest du selbst.',
     beispieleTitel: 'Vorher und nachher',
-    beispieleVor: 'Die Beispiele sind erfunden. Die Angaben im Nachher kennt keine KI, die kommen von dir.',
+    beispieleVor: 'Die Beispiele sind erfunden. Das Nachher behält nur, was im Vorher schon an Angaben steht.',
     beispiele: [
-      { name: 'Ein Beitrag im Firmenblog', vorher: 'In der heutigen digitalen Welt spielt Weiterbildung eine zentrale Rolle. Es ist wichtig zu beachten, dass Lernen Zeit braucht.', nachher: 'Freitags ab zwei lernt bei uns jeder, was er für seine Arbeit braucht. Termine legen wir in dieser Zeit keine.' },
-      { name: 'Ein Text über einen Laden', vorher: 'Es geht nicht um Fahrräder, sondern um Freiheit. Wir sind nicht nur eine Werkstatt, sondern auch ein Treffpunkt. Das Ergebnis? Pure Begeisterung.', nachher: 'Wir reparieren dein Fahrrad, während du an der Theke einen Kaffee trinkst. Einen Platten flicken wir sofort.' },
+      { name: 'Ein Beitrag im Firmenblog', vorher: 'In der heutigen digitalen Welt spielt Weiterbildung eine zentrale Rolle. Es ist wichtig zu beachten, dass Lernen Zeit braucht. Freitags ab zwei halten wir uns deshalb dafür frei.', nachher: 'Lernen braucht Zeit. Deshalb halten wir uns freitags ab zwei dafür frei.' },
+      { name: 'Ein Text über einen Laden', vorher: 'Es geht nicht um Fahrräder, sondern um Freiheit. Wir sind nicht nur eine Werkstatt, sondern auch ein Treffpunkt. Das Ergebnis? Pure Begeisterung. Während wir reparieren, trinkst du an der Theke einen Kaffee.', nachher: 'Wir reparieren dein Fahrrad, während du an der Theke einen Kaffee trinkst.' },
     ],
     abschnitte: [
       {
