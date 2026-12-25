@@ -207,6 +207,10 @@ const basis = {
     andereSpracheKurz: 'EN',
     andereSpracheCode: 'en',
     andereSpracheLabel: 'EN: English version',
+    andereSpracheName: 'English version',
+    menue: 'Menü',
+    fussTeams: 'Für Teams',
+    fussBuchhandel: 'Für Buchhandel',
   },
   en: {
     metaTitel: 'AskVincent: Does your text sound like everyone else?',
@@ -376,6 +380,10 @@ const basis = {
     andereSpracheKurz: 'DE',
     andereSpracheCode: 'de',
     andereSpracheLabel: 'DE: Deutsche Version',
+    andereSpracheName: 'Deutsche Version',
+    menue: 'Menu',
+    fussTeams: 'For teams',
+    fussBuchhandel: 'For booksellers',
   },
 };
 /** Texte für das Skript im Browser. */

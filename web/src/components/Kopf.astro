@@ -22,9 +22,22 @@ const start = startseite ? '' : t.pfadStart;
         </a>
         <a href={t.andereSpracheLink} hreflang={t.andereSpracheCode} lang={t.andereSpracheCode} aria-label={t.andereSpracheLabel}>{t.andereSpracheKurz}</a>
       </nav>
+      <button type="button" class="menue-knopf" id="kopf-menue-knopf" aria-expanded="false" aria-controls="kopf-menue" aria-label={t.menue}>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path class="auf" d="M4 7h16M4 12h16M4 17h16"/><path class="zu" d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
       <a href={`${start}#pruefen`} class="kopf-knopf" id="kopf-pruefen">{t.kopfPruefen}</a>
   </div>
+  <nav class="menue" id="kopf-menue" aria-label={t.menue} hidden>
+    <a href={`${start}#so`}>{t.navSo}</a>
+    <a href={t.pfadWarum}>{t.navWarum}</a>
+    <a href={`${start}#preise`}>{t.navPreise}</a>
+    <a href={GITHUB} rel="noopener">{t.navCode}</a>
+    <a href="mailto:me@artursopelnik.de">{t.kontaktLabel}</a>
+    <a href={t.andereSpracheLink} hreflang={t.andereSpracheCode} lang={t.andereSpracheCode}>{t.andereSpracheName}</a>
+  </nav>
 </header>
+
+<script src="../lib/kopf.js"></script>
 
 <style>
   /* Die Kopfzeile bleibt beim Scrollen sichtbar, mit Sprung zurück zum Eingabefeld */
@@ -47,11 +60,24 @@ const start = startseite ? '' : t.pfadStart;
   }
   /* Tablets: enger, damit alles in einer Zeile bleibt */
   @media (max-width: 860px) { .kopf { gap: 12px; } .nav { gap: 8px 12px; font-size: 15px; } .marke { font-size: 22px; } }
-  @media (max-width: 720px) { .nav a:not([hreflang]):not(.gh):not(.kontakt) { display: none; } .kopf-knopf { padding: 0 14px; font-size: 15px; } }
+  /* Handy: Die Punkte stehen im Menü, in der Zeile bleiben Brief, Menüknopf und „Text prüfen“ */
+  .menue-knopf { display: none; }
+  .menue { display: none; }
+  @media (max-width: 720px) {
+    .nav a:not(.kontakt) { display: none; }
+    .kopf-knopf { padding: 0 14px; font-size: 15px; }
+    .menue-knopf { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--paper); cursor: pointer; }
+    .menue-knopf[aria-expanded="true"] .auf, .menue-knopf[aria-expanded="false"] .zu { display: none; }
+    .menue { display: block; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 64px); overflow-y: auto; box-sizing: border-box; padding: 4px 24px 16px; background: #0E162C; box-shadow: 0 16px 28px rgba(0, 0, 0, .35); animation: menue-auf .15s ease-out; }
+    .menue a { display: block; padding: 13px 0; border-top: 1px solid rgba(255, 255, 255, .1); color: var(--paper); font-size: 18px; line-height: 1.35; text-decoration: none; }
+    .menue a:first-child { border-top: 0; }
+    .menue a:hover, .menue a:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
+  }
+  @keyframes menue-auf { from { opacity: 0; transform: translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .menue { animation: none; } }
   @media (max-width: 560px) { .nav { gap: 6px 16px; font-size: 15px; } }
   /* Schmale Handys: enger, unter 375 px ohne Zeichen, damit der Knopf ganz sichtbar bleibt */
-  @media (max-width: 420px) { .kopf { gap: 10px; } .kopf-knopf { padding: 0 12px; } .nav { gap: 6px 12px; flex-wrap: nowrap; } .marke { gap: 7px; font-size: 20px; } .marke :global(svg) { width: 30px; height: 30px; } }
-  @media (max-width: 560px) { .nav .gh { display: none; } }
+  @media (max-width: 420px) { .kopf { gap: 10px; } .menue-knopf { margin-right: -10px; } .kopf-knopf { padding: 0 12px; } .nav { gap: 6px 12px; flex-wrap: nowrap; } .marke { gap: 7px; font-size: 20px; } .marke :global(svg) { width: 30px; height: 30px; } }
   @media (max-width: 374px) { .marke :global(svg) { display: none; } }
-  @media (max-width: 359px) { .kopf { padding-inline: 16px; } }
+  @media (max-width: 359px) { .kopf, .menue { padding-inline: 16px; } .marke { font-size: 19px; } .kopf-knopf { padding: 0 10px; } }
 </style>

@@ -15,7 +15,7 @@ for (const [pfad, name] of [['/de', 'Kontakt per E-Mail'], ['/', 'Contact by ema
       await page.setViewportSize({ width, height: 800 });
       const m = await page.evaluate(() => {
         const kasten = (e) => e.getBoundingClientRect();
-        const teile = [...document.querySelectorAll('.kopf .marke, .kopf .nav a, .kopf .kopf-knopf')].map(kasten).filter((b) => b.width > 0);
+        const teile = [...document.querySelectorAll('.kopf .marke, .kopf .nav a, .kopf .menue-knopf, .kopf .kopf-knopf')].map(kasten).filter((b) => b.width > 0);
         const mitte = (b) => b.top + b.height / 2;
         const k = kasten(document.querySelector('.kopf .kontakt'));
         return {
