@@ -49,9 +49,9 @@ Vincent reads your text the way an editor would and tells you what he thinks.
 
 <table align="center">
   <tr>
-    <td align="center"><img src="web/public/vincent/neutral.svg" width="140" height="140" alt="Vincent in his straw hat, looking at your text"></td>
-    <td align="center"><img src="web/public/vincent/zufrieden.svg" width="140" height="140" alt="Vincent smiling with his eyes closed, next to a yellow check mark"></td>
-    <td align="center"><img src="web/public/vincent/skeptisch.svg" width="140" height="140" alt="Vincent with one eyebrow raised, holding a red pencil"></td>
+    <td align="center"><img src="web/public/gemalt/vincent-neutral.webp" width="140" alt="Vincent in his straw hat, looking at your text"></td>
+    <td align="center"><img src="web/public/gemalt/vincent-zufrieden.webp" width="140" alt="Vincent smiling with his eyes closed"></td>
+    <td align="center"><img src="web/public/gemalt/vincent-skeptisch.webp" width="140" alt="Vincent with one eyebrow raised, holding a red pencil"></td>
   </tr>
   <tr>
     <td align="center"><b>Let me see.</b><br>Checking your text</td>

@@ -98,7 +98,7 @@ const basis = {
     einsatzTitel: 'Für welche Texte?',
     einsatz: [
       ['Klappentexte und Produkttexte', 'Damit ein Buch oder Produkt nicht klingt wie alle anderen. Prüfbar auch direkt über die Adresse der Seite.', '/de/produkttexte-pruefen'],
-      ['Buchhandel und Verlage', 'Jeden Klappentext beim Einstellen prüfen und Lesern zeigen: Vincent sagt „Einzigartig“.', PFADE.buchhandel.de],
+      ['Buchhandel und Verlage', 'Jeden Klappentext beim Einstellen prüfen und Lesern zeigen, welcher menschlich klingt.', PFADE.buchhandel.de],
       ['Teams und Unternehmen', 'Vincent auf eurer eigenen Infrastruktur, mit euren Hausregeln. Wir richten ein und pflegen.', PFADE.teams.de],
       ['Websites und Landingpages', 'Adresse eingeben: Vincent prüft Haupttext und Beschreibung der Seite und zeigt, wo sie nach Vorlage klingt.'],
       ['Bewerbungen und Anschreiben', 'Personaler erkennen Schablonen schnell. Vincent zeigt, welche Sätze nach Vorlage klingen.', '/de/bewerbung-schreiben-ohne-floskeln'],
@@ -272,7 +272,7 @@ const basis = {
     einsatzTitel: 'Which texts?',
     einsatz: [
       ['Blurbs and product copy', 'So a book or product does not sound like all the others. You can also check the page by its address.'],
-      ['Bookstores and publishers', 'Check every blurb on upload and show readers: Vincent says “Unique”.', PFADE.buchhandel.en],
+      ['Bookstores and publishers', 'Check every blurb on upload and show readers which ones sound human.', PFADE.buchhandel.en],
       ['Teams and companies', 'Vincent on your own infrastructure, with your house rules. We set it up and keep it current.', PFADE.teams.en],
       ['Websites and landing pages', 'Enter an address: Vincent checks the main text and description of the page and shows where it sounds like a template.'],
       ['Applications and cover letters', 'Recruiters spot templates fast. Vincent shows which sentences sound copied.'],

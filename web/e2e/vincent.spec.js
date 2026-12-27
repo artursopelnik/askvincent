@@ -57,3 +57,16 @@ for (const pfad of ['/', '/de']) {
     for (const src of await page.$$eval('.einsatz img', (b) => b.map((e) => e.getAttribute('src')))) expect((await page.request.get(src)).status(), src).toBe(200);
   });
 }
+
+for (const [pfad, siegel] of [['/de/fuer-buchhandel', 'Klingt menschlich by Vincent'], ['/for-booksellers', 'Sounds human by Vincent']]) {
+  test(`Siegel: kurz, gemalter Vincent, Einzelheiten erst beim Antippen (${pfad})`, async ({ page }) => {
+    await page.goto(pfad);
+    const knopf = page.locator('details.vincent summary');
+    await expect(knopf).toHaveCount(1);
+    await expect(knopf).toHaveText(siegel);
+    await expect(knopf.locator('img')).toHaveAttribute('src', '/gemalt/kopf.webp');
+    await expect(page.locator('details.vincent p')).toBeHidden();
+    await knopf.click();
+    await expect(page.locator('details.vincent p')).toContainText('100');
+  });
+}
