@@ -68,3 +68,30 @@ for (const [lang, s] of Object.entries(SPRACHEN)) {
     await expect(page.locator('#kopf-menue-knopf')).toBeHidden();
   });
 }
+
+test('Am Handy steht das Menü ganz rechts, die Startseite zeigt GitHub statt „Text prüfen“', async ({ page }) => {
+  for (const width of [320, 390, 720]) {
+    await page.setViewportSize({ width, height: 780 });
+    for (const [pfad, start] of [['/de', true], ['/de/warum-vincent', false]]) {
+      await page.goto(pfad);
+      const kopf = page.locator('.kopf');
+      const git = kopf.getByRole('link', { name: 'Code auf GitHub', exact: true });
+      const pruefen = page.locator('#kopf-pruefen');
+      if (start) {
+        await expect(git).toBeVisible();
+        const b = await git.boundingBox();
+        expect(Math.min(b.width, b.height)).toBeGreaterThanOrEqual(44);
+        await expect(pruefen).toBeHidden();
+      } else {
+        await expect(git).toHaveCount(0);
+        await expect(pruefen).toBeVisible();
+      }
+      const rechts = await kopf.locator('a, button').evaluateAll((alle) => alle.filter((e) => e.getBoundingClientRect().width > 0).sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right)[0].id);
+      expect(rechts, `${pfad} bei ${width}`).toBe('kopf-menue-knopf');
+    }
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/de');
+  await expect(page.locator('#kopf-pruefen')).toBeVisible();
+  await expect(page.locator('.gh-zeichen')).toBeHidden();
+});

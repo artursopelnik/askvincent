@@ -30,7 +30,8 @@ for (const [pfad, name, ziel, schreiben] of [['/de', 'Kontakt', '/de/kontakt', '
         const k = kasten(document.querySelector('.kopf .kontakt'));
         return {
           ueberstand: document.documentElement.scrollWidth - window.innerWidth,
-          rechts: Math.max(...teile.map((b) => b.right)),
+          // Beim Menüknopf zählt das sichtbare Zeichen, seine Tippfläche ragt rechts etwas darüber hinaus
+          rechts: Math.max(...[...document.querySelectorAll('.kopf .marke, .kopf .nav a, .kopf .menue-knopf svg, .kopf .kopf-knopf')].map(kasten).filter((b) => b.width > 0).map((b) => b.right)),
           versatz: Math.max(...teile.map((b) => Math.abs(mitte(b) - mitte(teile[0])))),
           ueberlappung: Math.max(...teile.slice(1).map((b, i) => teile[i].right - b.left)),
           breite: k.width,
