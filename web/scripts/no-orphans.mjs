@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const MAX = 22; // längere Wortpaare würden auf schmalen Bildschirmen überlaufen
-// Ohne h1: Dort sorgt text-wrap: balance dafür, und „Produkttexte prüfen“ liefe bei 320 px über den Rand
+// Ohne h1: Dort sorgt text-wrap: pretty dafür, und „Produkttexte prüfen“ liefe bei 320 px über den Rand
 const TAGS = 'p|li|td|th|h2|h3|a|button|label|div|figcaption';
 const re = new RegExp(`(>[^<>]*?\\S) ([^\\s<>]+)(?=</(?:${TAGS})>)`, 'g');
 

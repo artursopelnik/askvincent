@@ -24,7 +24,7 @@
 
 html, body { margin: 0; overflow-x: clip; background: var(--ground); }
 body { font-family: var(--sans); font-size: 18px; color: var(--ink); }
-h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: pretty; }
 a { color: inherit; }
 @media (hover: hover) { a:hover { color: var(--red); } button:hover { filter: brightness(.94); } }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }

@@ -190,7 +190,6 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
         <h3>{w.titel}</h3>
         <p>{w.text}</p>
         {'code' in w && <p><code>{w.code}</code></p>}
-        {'ziel' in w && <p><a href={w.ziel}>{w.zielText}</a></p>}
       </li>
     ))}
   </ul>
@@ -218,8 +217,8 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
 </section>
 
 <section id="lesezeichen" class="innen abschnitt lesezeichen" aria-labelledby="lesezeichen-titel">
+  <h2 id="lesezeichen-titel">{t.lesezeichenTitel}</h2>
   <div>
-    <h2 id="lesezeichen-titel">{t.lesezeichenTitel}</h2>
     <p>{t.lesezeichenText}</p>
     <details class="lesezeichen-handy"><summary>{t.lesezeichenHandy}</summary><p>{t.lesezeichenTipp}</p></details>
   </div>
@@ -341,9 +340,9 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   .wege h3, .wege p { margin: 0; }
   .wege .ort { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.02em; color: var(--blue); }
   .wege code { overflow-wrap: anywhere; }
-  .wege li p:last-child:has(a) { margin-top: auto; }
   .wege-hinweis { margin: 20px 0 0; max-width: 70ch; text-wrap: pretty; }
-  h1 { margin: clamp(14px, 3vw, 36px) 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4.6vw, 46px); line-height: 1.14; text-wrap: balance; letter-spacing: 0; max-width: 760px; }
+  h1 { margin: clamp(14px, 3vw, 36px) 0 0; font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 4.6vw, 46px); line-height: 1.14; text-wrap: pretty; letter-spacing: 0; max-width: 760px; }
+  @media (min-width: 761px) { h1 { max-width: min(680px, calc(100% - 240px)); } }
   .lead { margin: 10px 0 0; font-size: clamp(17px, 2vw, 20px); line-height: 1.5; color: #E4E9F3; max-width: 620px; }
   /* Am Handy soll das Eingabefeld ohne Scrollen zu sehen sein (Artur, 27.12.2026) */
   @media (max-width: 760px) { h1 { font-size: clamp(26px, 7.4vw, 34px); } .lead { font-size: 16px; line-height: 1.45; margin-top: 8px; } .hero-innen .vorteile { margin-top: 10px; } .hero-innen .karte { margin-top: 16px; } }
@@ -467,6 +466,8 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   .einsatz h3 { margin: 0 0 6px; font-size: 17px; }
   .einsatz p { margin: 0; font-size: 16px; }
   .lesezeichen { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; }
+  .lesezeichen > h2 { flex: 1 0 100%; margin: 0; }
+  .lesezeichen > div > p:first-child { margin-top: 0; }
   .lesezeichen > div { flex: 1 1 420px; }
   .lesezeichen-handy summary { cursor: pointer; min-height: 44px; display: list-item; line-height: 44px; font-weight: 600; }
   .lesezeichen-handy p { margin: 0; font-size: 16px; }
