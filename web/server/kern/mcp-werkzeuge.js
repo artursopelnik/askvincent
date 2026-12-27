@@ -19,8 +19,8 @@ function spracheFuer(k, text, angegeben, derSeite) {
 }
 
 const HINWEIS = {
-  de: 'Ändere nur die gefundenen Stellen. Zahlen, Daten, Beträge, Namen, Zitate und Quellen bleiben genau gleich, nichts Neues erfinden. Danach erneut prüfen, höchstens drei Runden. Ziel ist ein Text, der nach dem Autor klingt, nicht ein perfekter Score.',
-  en: 'Change only the passages found. Numbers, dates, prices, names, quotes and sources stay exactly the same, invent nothing. Then check again, at most three rounds. The goal is a text that sounds like its author, not a perfect score.',
+  de: 'Ändere nur die gefundenen Stellen. Zahlen, Daten, Beträge, Namen, Zitate und Quellen bleiben genau gleich, nichts Neues erfinden. Förmliches bleibt förmlich, Fachbegriffe bleiben stehen. Danach erneut prüfen, höchstens drei Runden. Ziel ist ein Text, der nach dem Autor klingt, nicht ein perfekter Score.',
+  en: 'Change only the passages found. Numbers, dates, prices, names, quotes and sources stay exactly the same, invent nothing. Formal stays formal, technical terms stay. Then check again, at most three rounds. The goal is a text that sounds like its author, not a perfect score.',
 };
 
 /** Knappe Form eines Ergebnisses für Agenten. */

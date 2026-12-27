@@ -85,3 +85,17 @@ test('Englisch: typischer KI-Text fällt durch, Auftrag ist englisch', () => {
   const w = rewrite(text, { lang: 'en' });
   assert.match(rewritePrompt(w.text, check(w.text, { lang: 'en' }).findings, 'en'), /^Revise the text below[\s\S]*Line 1, "/);
 });
+
+test('Auftrag für die eigene KI: Förmliches bleibt förmlich, Fachbegriffe bleiben (Artur, 27.12.2026)', () => {
+  assert.match(rewritePrompt('Text.', []), /Förmliches bleibt förmlich, Fachbegriffe bleiben stehen/);
+  assert.match(rewritePrompt('Text.', [], 'en'), /formal stays formal, technical terms stay/);
+});
+
+test('F5: Grußformel in derselben Zeile ist kein abgebrochener Text, ein echter Abbruch schon (Artur, 27.12.2026)', () => {
+  const f5 = (t, lang) => check(t, { lang }).findings.filter((f) => f.rule === 'F5').length;
+  const brief = 'Das Angebot liegt bei. Rückfragen beantwortet Frau Weber unter der Durchwahl 214.';
+  for (const gruss of ['Mit freundlichen Grüßen', 'Mit freundlichen Grüßen Petra Weber', 'Viele Grüße, Petra', 'Hochachtungsvoll']) assert.equal(f5(`${brief} ${gruss}`, 'de'), 0, gruss);
+  for (const gruss of ['Kind regards', 'Best regards, Petra Weber', 'Yours sincerely']) assert.equal(f5(`The offer is attached. Please call me with any questions. ${gruss}`, 'en'), 0, gruss);
+  assert.equal(f5(`${brief} Der zweite Teil der Lieferung kommt dann`, 'de'), 1);
+  assert.equal(f5(`${brief} Wir schließen den Brief mit freundlichen Grüßen und`, 'de'), 1);
+});

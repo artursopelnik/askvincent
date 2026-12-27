@@ -82,6 +82,7 @@ const FUNCTION_WORDS = new Set([
   'unter', 'wie', 'was', 'so', 'noch', 'mehr', 'ohne', 'gegen', 'durch', 'um', 'als', 'auch',
 ]);
 
+const GRUSS = /(?:^|[.!?]\s+)(?:[Mm]it (?:freundlichen|besten|herzlichen|lieben) Grüßen|(?:Freundliche|Viele|Beste|Herzliche|Liebe) Grüße|Hochachtungsvoll|(?:Kind|Best|Warm) regards|Yours (?:sincerely|faithfully|truly)|Sincerely),?(?:\s+\p{Lu}[\p{L}.-]*){0,4}$/u;
 const DETECTORS = {
   // R3: Überschriften mit englischer Großschreibung („Die Besten Tipps Für …“)
   title_case(text) {
@@ -146,13 +147,13 @@ const DETECTORS = {
     return hits.length >= 2 ? hits : [];
   },
 
-  // F5: Text bricht ab oder Klammern bleiben offen
+  // F5: Text bricht ab oder Klammern bleiben offen. Eine Grußformel am Ende, auch mit Namen, ist kein Abbruch.
   truncated(text) {
     const hits = [];
     const trimmed = text.trimEnd();
     const lastLine = trimmed.split('\n').pop().trim();
     const isProse = lastLine.length > 30 && !/^([-*+]|\d+\.|#{1,6})\s/.test(lastLine);
-    if (isProse && !/[.!?…:)"“»]$/.test(lastLine)) {
+    if (isProse && !/[.!?…:)"“»]$/.test(lastLine) && !GRUSS.test(lastLine)) {
       hits.push({ index: trimmed.length - lastLine.length, length: lastLine.length });
     }
     const open = (text.match(/\(/g) || []).length;
@@ -366,14 +367,14 @@ export function rewritePrompt(text, left, lang = 'de') {
     return [
       'Revise the text below. Change only these passages:',
       ...stellen.map((s) => s.replace('Zeile', 'Line').replace(/„|“/g, '"')),
-      'Rules: Numbers, dates, prices, deadlines, names, direct quotes and sources stay exactly the same. Add nothing: no new facts, examples, experiences or quotes. Whatever is not in the text stays out of it. Keep the tone and the form of address. If a passage is fine as it is, leave it.',
+      'Rules: Numbers, dates, prices, deadlines, names, direct quotes and sources stay exactly the same. Add nothing: no new facts, examples, experiences or quotes. Whatever is not in the text stays out of it. Keep the tone and the form of address: formal stays formal, technical terms stay. If a passage is fine as it is, leave it.',
       'Return only the revised text, no introduction.', '', text,
     ].join('\n');
   }
   return [
     'Überarbeite den Text unten. Ändere nur diese Stellen:',
     ...stellen,
-    'Regeln: Zahlen, Daten, Beträge, Fristen, Namen, wörtliche Zitate und Quellenangaben bleiben genau gleich. Erfinde nichts dazu: keine neuen Fakten, Beispiele, Erfahrungen oder Zitate. Was nicht im Text steht, kommt auch nicht hinein. Ton und Anrede bleiben. Ist eine Stelle so in Ordnung, lass sie stehen.',
+    'Regeln: Zahlen, Daten, Beträge, Fristen, Namen, wörtliche Zitate und Quellenangaben bleiben genau gleich. Erfinde nichts dazu: keine neuen Fakten, Beispiele, Erfahrungen oder Zitate. Was nicht im Text steht, kommt auch nicht hinein. Ton und Anrede bleiben: Förmliches bleibt förmlich, Fachbegriffe bleiben stehen. Ist eine Stelle so in Ordnung, lass sie stehen.',
     'Gib nur den überarbeiteten Text zurück, ohne Einleitung.', '', text,
   ].join('\n');
 }
