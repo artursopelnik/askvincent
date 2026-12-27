@@ -50,7 +50,7 @@ const basis = {
     navPreise: 'Preise',
     navWarum: 'Warum Vincent',
     navEntwickler: 'Deine KI',
-    h1: 'Dein Text klingt wie alle anderen. Vincent hat es\u00a0gemerkt.',
+    h1: 'Dein Text klingt wie\u00a0alle. Vincent hat es\u00a0gemerkt.',
     lead: 'Vincent findet die Floskeln und KI\u2011Muster, die jeden Text austauschbar machen, und zeigt dir den Weg zurück zu deinem eigenen\u00a0Ton.',
     tabText: 'Text',
     tabWebsite: 'Website',

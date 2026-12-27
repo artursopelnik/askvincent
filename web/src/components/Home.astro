@@ -27,7 +27,13 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
     <p class="lead">{t.lead}</p>
     <ul class="vorteile">{t.vorteile.map((v) => <li>{v}</li>)}</ul>
 
-    <div class="hero-vincent" aria-hidden="true"><img src="/vincent/neutral.svg" alt="" width="200" height="200" decoding="async"><span>{lang === 'de' ? 'Zeig mal her.' : 'Let me see.'}</span></div>
+    <div class="hero-vincent" id="hero-vincent" aria-hidden="true">
+      <span class="sagt">{lang === 'de' ? 'Zeig mal her.' : 'Let me see.'}</span>
+      <div class="figur">
+        <img class="vincent-bild" src="/gemalt/vincent.webp" alt="" width="720" height="953" decoding="async" fetchpriority="high">
+        <img class="pupille links" src="/gemalt/pupille-1.webp" alt="" width="80" height="80"><img class="pupille rechts" src="/gemalt/pupille-2.webp" alt="" width="80" height="80">
+      </div>
+    </div>
     <div class="karte">
       <div role="tablist" aria-label={t.tabsLabel} class="tabs" data-aktiv="0">
         <span class="schieber" aria-hidden="true"></span>
@@ -80,7 +86,7 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   <div class="ergebnis-karte">
     <div class="ergebnis-kopf">
       <p class="klein gedimmt" id="ergebnis-quelle"></p>
-      <p class="score"><img id="ergebnis-vincent" class="ergebnis-vincent" src="/vincent/neutral.svg" alt="" width="88" height="88"><span class="klein gedimmt">{t.score}</span> <span id="ergebnis-wert" class="score-zahl">0</span> <span class="klein gedimmt">{t.von100}</span></p>
+      <p class="score"><img id="ergebnis-vincent" class="ergebnis-vincent" src="/gemalt/vincent-neutral.webp" alt="" width="720" height="953"><span class="klein gedimmt">{t.score}</span> <span id="ergebnis-wert" class="score-zahl">0</span> <span class="klein gedimmt">{t.von100}</span></p>
       <div class="urteil">
         <h2 id="ergebnis-titel" tabindex="-1">{t.ergebnisTitel}</h2>
         <p id="ergebnis-summe" class="gedimmt"></p>
@@ -193,7 +199,7 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
 
 <section id="einsatz" class="innen abschnitt" aria-labelledby="einsatz-titel">
   <h2 id="einsatz-titel">{t.einsatzTitel}</h2>
-  <ul class="einsatz">{t.einsatz.map(([titel, text, ziel]) => <li><h3>{ziel ? <a href={ziel}>{titel}</a> : titel}</h3><p>{text}</p></li>)}</ul>
+  <ul class="einsatz">{t.einsatz.map(([titel, text, ziel], i) => <li><img src={`/gemalt/${['buch', 'laden', 'tisch', 'fenster', 'brief', 'tinte', 'post'][i]}.webp`} alt="" width="440" height="440" loading="lazy" decoding="async"><div><h3>{ziel ? <a href={ziel}>{titel}</a> : titel}</h3><p>{text}</p></div></li>)}</ul>
 </section>
 
 <section id="preise" class="innen abschnitt">
@@ -306,12 +312,22 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   .hero-schleier { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 22, 44, .97) 0%, rgba(14, 22, 44, .95) 55%, rgba(14, 22, 44, .82) 100%); }
   .hero-innen { position: relative; padding-top: 8px; padding-bottom: 48px; }
   /* Maskottchen: nur wo Platz ist, rechts neben der Überschrift */
-  .hero-vincent { position: absolute; right: 24px; margin-top: 8px; width: 200px; display: grid; justify-items: center; gap: 14px; }
-  .hero-vincent img { width: 200px; height: 200px; filter: drop-shadow(0 8px 20px rgba(0, 0, 0, .4)); }
-  .hero-vincent span { position: relative; padding: 8px 14px; border-radius: 12px; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 20px; }
-  .hero-vincent span::before { content: ""; position: absolute; left: 50%; top: -8px; margin-left: -8px; border: 8px solid transparent; border-top: 0; border-bottom-color: var(--paper); }
-  @media (max-width: 1100px) { .hero-vincent { display: none; } }
-  .ergebnis-vincent { width: 88px; height: 88px; margin-bottom: 6px; }
+  .hero-vincent { position: absolute; right: 40px; z-index: 2; width: 225px; transform: translateY(calc(-94.5% + 24px)); pointer-events: none; }
+  .figur { position: relative; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .45)); }
+  .figur img { display: block; }
+  .vincent-bild { width: 100%; height: auto; }
+  .pupille { position: absolute; width: 5.07%; height: auto; transform: translate(calc(-50% + var(--x, -10) * 1%), calc(-50% + var(--y, 40) * 1%)); transition: transform .18s ease-out; }
+  .pupille.links { left: 39.69%; top: 35.02%; }
+  .pupille.rechts { left: 59.06%; top: 35.05%; }
+  .hero-vincent[data-stimmung] .pupille { display: none; }
+  .sagt { position: absolute; right: calc(100% - 8px); bottom: 17%; white-space: nowrap; padding: 8px 14px; border-radius: 12px; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 20px; }
+  .sagt::before { content: ""; position: absolute; left: 100%; top: 50%; margin-top: -8px; border: 8px solid transparent; border-right: 0; border-left-color: var(--paper); }
+  .hero .karte { max-width: none; }
+  @media (min-width: 761px) and (max-width: 1100px) { .hero-innen .lead { max-width: 460px; } }
+  @media (max-width: 1100px) { .hero-vincent { width: 170px; } .hero-innen .vorteile { min-height: 74px; align-content: flex-end; padding-right: 330px; } }
+  @media (max-width: 760px) { .hero-vincent { width: 74px; right: 28px; transform: translateY(calc(-96% + 16px)); } .hero-innen .vorteile { min-height: 76px; flex-wrap: nowrap; padding-right: 120px; flex-direction: column; align-items: flex-start; justify-content: flex-end; } .sagt { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .pupille { transition: none; } }
+  .ergebnis-vincent { width: 132px; height: auto; margin-bottom: 6px; }
   @media (prefers-reduced-motion: no-preference) { :global(html) { scroll-behavior: smooth; } }
   .vertrauen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
   .vertrauen li { border-top: 3px solid var(--yellow); padding-top: 14px; }
@@ -441,10 +457,12 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   .anleitung .knopf-rand { min-height: 46px; padding: 0 18px; }
   .anleitung label p { font-weight: 600; }
   .anleitung textarea { min-height: 110px; margin-bottom: 10px; }
-  .einsatz { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  @media (max-width: 860px) { .einsatz { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .einsatz { grid-template-columns: 1fr; } }
-  .einsatz li { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 18px; }
+  .einsatz { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .einsatz li { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .einsatz li > div { padding: 16px 18px 18px; }
+  .einsatz img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  @media (min-width: 861px) { .einsatz li:first-child { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; align-items: center; } .einsatz li:first-child img { height: 100%; aspect-ratio: auto; } }
+  @media (max-width: 860px) { .einsatz { grid-template-columns: 1fr; } .einsatz li { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; } .einsatz img { height: 100%; aspect-ratio: auto; } }
   .einsatz h3 { margin: 0 0 6px; font-size: 17px; }
   .einsatz p { margin: 0; font-size: 16px; }
   .lesezeichen { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; }

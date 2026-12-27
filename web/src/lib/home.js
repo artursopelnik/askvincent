@@ -139,7 +139,9 @@ function zeige(text, r, quelle = '', { fokus = true, magie = [], hinweis = '' } 
   $('bild-status').textContent = '';
   $('ergebnis-wert').textContent = String(r.vincentValue);
   // Vincent zeigt das Urteil: zufrieden ab 90, Stift bei vielen Floskeln
-  $('ergebnis-vincent').src = `/vincent/${r.verdict === 'Einzigartig' ? 'zufrieden' : r.verdict === 'Viele Floskeln' ? 'skeptisch' : 'neutral'}.svg`;
+  const stimmung = r.verdict === 'Einzigartig' ? 'zufrieden' : r.verdict === 'Viele Floskeln' ? 'skeptisch' : 'neutral';
+  $('ergebnis-vincent').src = `/gemalt/vincent-${stimmung}.webp`;
+  zeigeStimmung(stimmung);
   $('ergebnis-wert').style.color = COLORS[r.verdict];
   const skala = $('ergebnis-skala');
   skala.setAttribute('aria-label', fmt(T.wertLabel, r.vincentValue));
@@ -605,3 +607,35 @@ for (const knopf of document.querySelectorAll('[data-kopieren]')) {
     setTimeout(() => { knopf.textContent = alt; knopf.style.minWidth = ''; }, 2000);
   });
 }
+
+// Vincent lehnt am Prüffeld: Seine Augen folgen dem Mauszeiger und beim Tippen der Schreibstelle.
+function blicke(x, y) {
+  const figur = document.querySelector('#hero-vincent .figur');
+  const r = figur.getBoundingClientRect();
+  if (!r.width || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const dx = x - (r.left + r.width * 0.494);
+  const dy = y - (r.top + r.height * 0.35);
+  const weit = Math.hypot(dx, dy) || 1;
+  // Spielraum der Pupille im Augenweiß, in Prozent ihrer eigenen Größe
+  const weg = 40 * Math.min(1, weit / (r.width * 0.5));
+  figur.style.setProperty('--x', (dx / weit) * weg);
+  figur.style.setProperty('--y', (dy / weit) * weg);
+}
+
+function zeigeStimmung(stimmung) {
+  const kopf = $('hero-vincent');
+  if (stimmung === 'neutral') delete kopf.dataset.stimmung;
+  else kopf.dataset.stimmung = stimmung;
+  kopf.querySelector('.vincent-bild').src = stimmung === 'neutral' ? '/gemalt/vincent.webp' : `/gemalt/vincent-${stimmung}.webp`;
+}
+
+addEventListener('pointermove', (e) => blicke(e.clientX, e.clientY), { passive: true });
+$('eingabe').addEventListener('input', (e) => {
+  zeigeStimmung('neutral');
+  const f = e.target;
+  const r = f.getBoundingClientRect();
+  const proZeile = Math.max(10, Math.floor((r.width - 30) / 8.4));
+  const absatz = f.value.slice(0, f.selectionStart).split('\n');
+  const spalte = absatz.at(-1).length % proZeile;
+  blicke(r.left + 15 + spalte * 8.4, r.top + Math.min(r.height - 12, 24 + absatz.length * 26));
+});
