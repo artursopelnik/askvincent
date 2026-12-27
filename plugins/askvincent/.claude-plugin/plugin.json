@@ -7,5 +7,19 @@
     "url": "https://artursopelnik.de/"
   },
   "homepage": "https://askvincent.app/",
-  "license": "MIT"
+  "license": "MIT",
+  "displayName": "AskVincent",
+  "repository": "https://github.com/artursopelnik/askvincent",
+  "documentationUrl": "https://github.com/artursopelnik/askvincent/tree/main/plugins/askvincent#readme",
+  "supportUrl": "https://github.com/artursopelnik/askvincent/issues",
+  "privacyPolicyUrl": "https://askvincent.app/privacy",
+  "keywords": [
+    "writing",
+    "editing",
+    "copy",
+    "filler-words",
+    "ai-patterns",
+    "german",
+    "english"
+  ]
 }
