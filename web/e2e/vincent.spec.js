@@ -37,3 +37,23 @@ test('Vincent zeigt das Urteil und schaut beim Tippen wieder neutral', async ({ 
   await expect(page.locator('#hero-vincent')).not.toHaveAttribute('data-stimmung');
   await expect(page.locator('#hero-vincent .vincent-bild')).toHaveAttribute('src', '/gemalt/vincent.webp');
 });
+
+for (const pfad of ['/', '/de']) {
+  test(`Der Hut hält Abstand zur Kopfzeile (${pfad})`, async ({ page }) => {
+    await page.goto(pfad);
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [390, 761, 1000, 1101, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const luft = await page.evaluate(() => document.querySelector('.vincent-bild').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom);
+      expect.soft(luft, `Breite ${width}`).toBeGreaterThanOrEqual(16);
+    }
+  });
+
+  test(`Reihenfolge und acht Bilder auf der Startseite (${pfad})`, async ({ page }) => {
+    await page.goto(pfad);
+    const ids = await page.$$eval('main > section[id]', (s) => s.map((e) => e.id));
+    expect(ids.slice(-3)).toEqual(['lesezeichen', 'entwickler', 'fragen']);
+    await expect(page.locator('.einsatz li')).toHaveCount(8);
+    for (const src of await page.$$eval('.einsatz img', (b) => b.map((e) => e.getAttribute('src')))) expect((await page.request.get(src)).status(), src).toBe(200);
+  });
+}
