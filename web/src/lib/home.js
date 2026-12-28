@@ -5,6 +5,7 @@ import rulesEn from './rules-en.json';
 import { scalePos } from './scale.js';
 import { unterschied } from './unterschied.js';
 import { ergebnisBild } from './bild.js';
+import { zaehle } from './zaehlen.js';
 
 const $ = (id) => document.getElementById(id);
 const T = JSON.parse($('i18n').textContent);
@@ -281,6 +282,8 @@ $('form-text').addEventListener('submit', (e) => {
   meldung('');
   setzeSprache(LANG);
   textPruefen(text);
+  // Das geladene Beispiel ist kein eigener Text
+  if (!beispielModus) zaehle('ziel-text-geprueft');
 });
 
 // ---------- Website ----------
@@ -334,6 +337,7 @@ $('form-url').addEventListener('submit', async (e) => {
     liste.hidden = teile.length < 2;
     liste.onclick = (e) => { const b = e.target.closest('button'); if (b) zeigeTeil(teile[Number(b.dataset.teil)], false); };
     zeigeTeil(schwach, true);
+    zaehle('ziel-website-geprueft');
   } catch {
     meldung(T.netz);
   } finally {

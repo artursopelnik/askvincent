@@ -49,11 +49,12 @@ const alternativen = seite ? SPRACHEN.map((s) => ({ s, href: adresse(seite.seite
     <meta property="og:image:alt" content={lang === 'en' ? 'AskVincent: Your text sounds like everyone else\u2019s. Vincent noticed.' : 'Frag Vincent: Dein Text klingt wie alle anderen. Vincent hat es gemerkt.'}>
     <meta property="og:site_name" content={lang === 'en' ? 'AskVincent' : 'Frag Vincent'}>
     <meta name="twitter:card" content="summary_large_image">
-    <!-- Reichweitenmessung mit Umami: eigener Server, ohne Cookies (siehe Datenschutz) -->
-    <script is:inline defer src="https://umami.sotec.app/script.js" data-website-id="b7c99f1e-edef-4aec-9695-37511140d345" data-do-not-track="true" data-exclude-search="true" data-exclude-hash="true"></script>
+    <!-- Reichweitenmessung mit Umami: eigener Server, ohne Cookies (siehe Datenschutz). Zählt nur auf den echten Adressen, nicht in Tests -->
+    <script is:inline defer src="https://umami.sotec.app/script.js" data-website-id="b7c99f1e-edef-4aec-9695-37511140d345" data-domains="askvincent.app,www.askvincent.app" data-do-not-track="true" data-exclude-search="true" data-exclude-hash="true"></script>
   </head>
   <body>
     <a class="skip-link" href="#inhalt">{lang === 'en' ? 'Skip to content' : 'Zum Inhalt springen'}</a>
     <slot />
+    <script src="../lib/zaehlen.js"></script>
   </body>
 </html>

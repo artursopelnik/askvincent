@@ -53,6 +53,10 @@ Für den Reiter „Website“ läuft im selben Container ein kleiner Node-Dienst
 
 Auf `/de/fuer-buchhandel`, `/for-booksellers` und `/de/produkttexte-pruefen`: `src/components/Sammelpruefung.astro`, Verhalten in `src/lib/liste.js`, CSV und Wertung in `src/lib/sammlung.js`. Alles läuft im Browser. Gewertet wird wie im Prüffeld der Startseite, ein Klick öffnet den Text dort über `#text=`. Die Beispiellisten liegen in `public/beispiele/`, `npm test` prüft, dass darin jede Einstufung vorkommt.
 
+## Gezählte Ereignisse
+
+`src/lib/zaehlen.js` meldet Umami nur Namen, nie Inhalte: `kontakt-mail` bei jedem `mailto:`-Link (`kontakt-telefon` und `kontakt-whatsapp`, sobald es solche Links gibt), `ziel-text-geprueft` und `ziel-website-geprueft`, wenn das Ergebnis dasteht. Das Beispiel zählt nicht. ArtOS liest diese Namen, deshalb nicht umbenennen. Wegen `data-domains` in `Base.astro` zählt Umami nur auf askvincent.app, auch keine Besuche in Vorschau und Tests.
+
 ## Deployment auf Coolify
 
 1. Repo in Coolify als neue Ressource anlegen, Build-Typ **Dockerfile**, Base Directory `/web`, Dockerfile Location `/Dockerfile` (relativ zum Base Directory).
