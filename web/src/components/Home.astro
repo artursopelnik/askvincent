@@ -11,7 +11,8 @@ interface Props { lang: Sprache }
 const { lang } = Astro.props;
 const t = TEXTE[lang];
 // Drei kurze Beispiele unter dem Eingabefeld, der Rest steht auf der Regelseite
-const vorschau = regelnMitBeispiel(lang === 'en' ? regelnEn : regelnDe, lang).filter((r) => ['R7', 'R14', 'R15'].includes(r.id));
+const alle = regelnMitBeispiel(lang === 'en' ? regelnEn : regelnDe, lang);
+const vorschau = ['R15', 'R7', 'R14'].map((id) => alle.find((r) => r.id === id)!);
 const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeURIComponent(betreff)}`;
 ---
 <Base title={t.metaTitel} description={t.metaBeschreibung} lang={lang}>
