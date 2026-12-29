@@ -371,7 +371,7 @@ export function rewritePrompt(text, left, lang = 'de') {
       ...stellen.map((s) => s.replace('Zeile', 'Line').replace('“ in „', '" in "').replace(/„|“/g, '"')),
       'Rules: Numbers, dates, prices, deadlines, names, direct quotes and sources stay exactly the same. Add nothing: no new facts, examples, experiences or quotes. Whatever is not in the text stays out of it. Keep the tone and the form of address: formal stays formal, technical terms stay. All other sentences stay word for word.',
       'The words named first no longer appear in the result, nor does a similar buzzword. Only if they are meant literally do they stay. If no sensible sentence is left without them, say the core in one short, everyday sentence. No sentence gets longer than before, and no new promise is added.',
-      'Return only the revised text, no introduction.', '', text,
+      'Return the whole text, including the unchanged sentences, with no introduction and no notes.', '', text,
     ].join('\n');
   }
   return [
@@ -379,6 +379,6 @@ export function rewritePrompt(text, left, lang = 'de') {
     ...stellen,
     'Regeln: Zahlen, Daten, Beträge, Fristen, Namen, wörtliche Zitate und Quellenangaben bleiben genau gleich. Erfinde nichts dazu: keine neuen Fakten, Beispiele, Erfahrungen oder Zitate. Was nicht im Text steht, kommt auch nicht hinein. Ton und Anrede bleiben: Förmliches bleibt förmlich, Fachbegriffe bleiben stehen. Alle anderen Sätze bleiben Wort für Wort gleich.',
     'Die zuerst genannten Wörter kommen im Ergebnis nicht mehr vor, auch kein gleichbedeutendes Modewort. Nur wenn sie wörtlich gemeint sind, bleiben sie stehen. Bleibt ohne sie kein sinnvoller Satz übrig, sag den Kern in einem kurzen, alltäglichen Satz. Kein Satz wird länger als vorher, kein neues Versprechen kommt dazu.',
-    'Gib nur den überarbeiteten Text zurück, ohne Einleitung.', '', text,
+    'Gib den ganzen Text zurück, auch die unveränderten Sätze, ohne Einleitung und ohne Hinweise.', '', text,
   ].join('\n');
 }

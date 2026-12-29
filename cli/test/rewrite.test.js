@@ -60,6 +60,9 @@ test('Der Auftrag nennt das gefundene Wort und schützt den Rest (Artur, 29.12.2
   const e = rewritePrompt(en, check(en, { lang: 'en' }).findings, 'en');
   assert.match(e, /Line 1, "seamlessly" in "/);
   assert.match(e, /All other sentences stay word for word/);
+  // Einmal kam nur der geänderte Satz zurück, das Datum daneben war weg
+  assert.match(p, /Gib den ganzen Text zurück/);
+  assert.match(e, /Return the whole text/);
 });
 
 test('R15 findet die Rolle auch in Mehrzahl und Vergangenheit, das Theater nicht', () => {
