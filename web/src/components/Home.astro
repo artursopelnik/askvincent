@@ -125,12 +125,25 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
       </form>
       <ol id="anleitung" class="anleitung" hidden>
         <li>
+          <details class="stil" id="stil">
+            <summary>{t.stilTitel} <span class="gedimmt">{t.stilFreiwillig}</span></summary>
+            {lang === 'de' && (
+              <fieldset class="stil-anrede">
+                <legend>{t.stilAnrede}</legend>
+                {t.stilAnreden.map(([wert, name]) => <label><input type="radio" name="stil-anrede" value={wert} checked={wert === ''} />{name}</label>)}
+              </fieldset>
+            )}
+            <label for="stil-probe">{t.stilProbe}</label>
+            <textarea id="stil-probe" rows="3" maxlength="600" placeholder={t.stilPlatzhalter} aria-describedby="stil-info"></textarea>
+            <p id="stil-info" class="klein gedimmt">{t.stilInfo}</p>
+          </details>
           <p>{t.schritt1}</p>
           <div class="aktionen">
             <a id="ki-chatgpt" class="knopf-rand" target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/">ChatGPT</a>
             <a id="ki-claude" class="knopf-rand" target="_blank" rel="noopener noreferrer" href="https://claude.ai/new">Claude</a>
             <button type="button" id="auftrag" class="knopf-rand">{t.auftrag}</button>
           </div>
+          <p class="klein">{t.kiModell}</p>
           <p class="klein gedimmt">{t.kiHinweis}</p>
         </li>
         <li><p>{t.schritt2}</p></li>
@@ -457,6 +470,16 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   .anleitung p { margin: 0 0 10px; }
   .anleitung .aktionen { margin: 4px 0 12px; gap: 10px 12px; }
   .anleitung .knopf-rand { min-height: 46px; padding: 0 18px; }
+  .stil { margin: 0 0 16px; padding: 0 16px; border-radius: 8px; background: #fff; }
+  .stil[open] { padding-bottom: 14px; }
+  .stil summary { cursor: pointer; min-height: 46px; line-height: 46px; font-weight: 600; }
+  .stil summary .gedimmt { font-weight: 400; }
+  .stil-anrede { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0 0 12px; padding: 0; border: 0; }
+  .stil-anrede legend { padding: 0; font-weight: 600; }
+  .stil-anrede label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+  .stil-anrede input { width: 20px; height: 20px; margin: 0; accent-color: var(--night); }
+  .stil > label { display: block; margin-bottom: 6px; font-weight: 600; }
+  .stil .klein { margin: 8px 0 0; }
   .anleitung label p { font-weight: 600; }
   .anleitung textarea { min-height: 110px; margin-bottom: 10px; }
   .einsatz { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }

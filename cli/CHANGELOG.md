@@ -1,5 +1,12 @@
 # Änderungen
 
+## 1.1.1 (29.12.2026)
+
+- Neu: Dein Stil. Anrede und eigene Sätze kommen mit in den Auftrag für die eigene KI, je Projekt in `.askvincentrc.json`.
+- Der Auftrag verlangt immer den ganzen Text zurück und lässt keine neuen Versprechen zu.
+- Englisch: viele geläufige Werbewörter kommen dazu, etwa „leverage“, „game-changing“ und „world-class“.
+- Wörtlich gemeinte nahtlose Rohre gelten nicht mehr als Floskel.
+
 ## 1.1.0 (29.12.2026)
 
 - Der Auftrag für die eigene KI (`askvincent fix --prompt`) nennt jetzt das gefundene Wort. Alle anderen Sätze sollen unverändert bleiben, wörtlich Gemeintes auch.

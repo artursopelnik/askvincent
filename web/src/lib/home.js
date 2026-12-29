@@ -348,8 +348,30 @@ $('form-url').addEventListener('submit', async (e) => {
 // ---------- Mit eigener KI ----------
 // ChatGPT und Claude öffnen mit vorausgefülltem Auftrag. Sehr lange Texte passen nicht in einen Link.
 const MAX_LINK = 6000;
+
+// Dein Stil (Artur, 29.12.2026): Anrede und eigene Sätze für den Auftrag. Bleibt nur in diesem Browser.
+const STIL = 'vincent-stil';
+const anreden = [...document.querySelectorAll('input[name="stil-anrede"]')];
+const stil = () => ({ anrede: anreden.find((r) => r.checked)?.value || '', probe: $('stil-probe').value.trim() });
+try {
+  const s = JSON.parse(localStorage.getItem(STIL) || 'null');
+  if (s) {
+    $('stil-probe').value = String(s.probe || '');
+    for (const r of anreden) r.checked = r.value === (s.anrede || '');
+    $('stil').open = Boolean(stil().anrede || stil().probe);
+  }
+} catch { /* Speicher gesperrt oder unlesbar: ohne Stil weiter */ }
+$('stil').addEventListener('input', () => {
+  const s = stil();
+  try {
+    if (s.anrede || s.probe) localStorage.setItem(STIL, JSON.stringify(s));
+    else localStorage.removeItem(STIL);
+  } catch { /* Speicher gesperrt: gilt dann nur für diesen Besuch */ }
+  kiLinks();
+});
+
 function kiLinks() {
-  const prompt = rewritePrompt(aktuell, check(aktuell).findings, sprache);
+  const prompt = rewritePrompt(aktuell, check(aktuell).findings, sprache, stil());
   const passt = prompt.length <= MAX_LINK;
   $('ki-chatgpt').href = passt ? `https://chatgpt.com/?q=${encodeURIComponent(prompt)}` : 'https://chatgpt.com/';
   $('ki-claude').href = passt ? `https://claude.ai/new?q=${encodeURIComponent(prompt)}` : 'https://claude.ai/new';
@@ -551,7 +573,7 @@ $('zurueck').addEventListener('click', () => {
 
 $('auftrag').addEventListener('click', async () => {
   const offen = check(aktuell).findings;
-  const prompt = rewritePrompt(aktuell, offen, sprache);
+  const prompt = rewritePrompt(aktuell, offen, sprache, stil());
   try {
     await navigator.clipboard.writeText(prompt);
     status(fmt(T.kopiert, n(offen.filter((f) => f.length > 0).length, ...T.stelle)));

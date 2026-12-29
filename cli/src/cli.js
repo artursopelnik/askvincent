@@ -117,7 +117,11 @@ async function main() {
     const text = readFileSync(opts.file ?? 0, 'utf8');
     if (!spracheSetzen(opts, text)) return 1;
     const w = rewrite(text, { lang: opts.lang, format: opts.file?.endsWith('.md') ? 'markdown' : opts.format });
-    if (opts.prompt) { console.log(rewritePrompt(w.text, check(w.text, { lang: opts.lang }).findings, opts.lang)); return 0; }
+    if (opts.prompt) {
+      const config = existsSync(opts.config) ? JSON.parse(readFileSync(opts.config, 'utf8')) : {};
+      console.log(rewritePrompt(w.text, check(w.text, { lang: opts.lang }).findings, opts.lang, config.stil || {}));
+      return 0;
+    }
     if (opts.write && opts.file) writeFileSync(opts.file, w.text);
     else process.stdout.write(w.text.endsWith('\n') ? w.text : `${w.text}\n`);
     const n = w.applied.length;

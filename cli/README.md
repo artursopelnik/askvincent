@@ -92,6 +92,21 @@ Ausgabe: ein Urteil (Einzigartig, Ein paar Floskeln, Viele Floskeln), die Zahl d
 
 Ohne `reason` wird der Eintrag ignoriert. Floor-Regeln lassen sich nicht erlauben.
 
+## Dein Stil je Projekt
+
+In derselben Datei `.askvincentrc.json`. `askvincent fix --prompt` gibt ihn mit in den Auftrag für deine KI:
+
+```json
+{
+  "stil": {
+    "anrede": "du",
+    "probe": "Zwei, drei Sätze, die du selbst geschrieben hast."
+  }
+}
+```
+
+`anrede` ist `du` oder `sie` und gilt nur für deutsche Texte. Beide Angaben sind freiwillig. Den Score ändert der Stil nicht.
+
 ## Neue Regel anlegen
 
 Eine YAML-Datei in `rules/de/` oder `rules/en/`. Pflicht sind `id`, `tier`, `name` und je ein `examples.hit` und `examples.miss`.

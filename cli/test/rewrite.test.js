@@ -1,3 +1,7 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -83,6 +87,24 @@ test('Englisch findet geläufige Werbewörter, wörtlich Gemeintes nicht (Artur,
   assert.ok(n('Wir bieten nahtlose Abläufe.', 'de') > 0);
 });
 
+test('Dein Stil: Anrede und eigene Sätze kommen in den Auftrag, ohne Stil bleibt er gleich (Artur, 29.12.2026)', () => {
+  const t = 'Eine nahtlose Lösung für Sie.';
+  const f = check(t).findings;
+  const ohne = rewritePrompt(t, f);
+  assert.equal(rewritePrompt(t, f, 'de', { anrede: '', probe: '  ' }), ohne);
+  const du = rewritePrompt(t, f, 'de', { anrede: 'du' });
+  assert.match(du, /Anrede im ganzen Text: immer „du“/);
+  assert.doesNotMatch(du, /So klingt der Autor/);
+  const probe = rewritePrompt(t, f, 'de', { probe: 'Komm »vorbei«!' });
+  assert.match(probe, /So klingt der Autor.*keine Inhalte daraus.*»Komm vorbei!«/);
+  assert.doesNotMatch(probe, /Wort für Wort gleich/);
+  assert.ok(!rewritePrompt(t, f, 'de', { probe: 'a'.repeat(900) }).includes('a'.repeat(601)));
+  assert.equal(rewritePrompt(t, f, 'de', { anrede: 'quatsch' }), ohne);
+  const en = check('A seamless day.', { lang: 'en' }).findings;
+  assert.match(rewritePrompt('A seamless day.', en, 'en', { anrede: 'du', probe: 'Pop in!' }), /how the author sounds.*"Pop in!"/);
+  assert.equal(rewritePrompt('A seamless day.', en, 'en', { anrede: 'du' }), rewritePrompt('A seamless day.', en, 'en'));
+});
+
 test('Der umgeschriebene KI-Text hat weniger Funde und keine neuen', () => {
   const text = readFileSync(new URL('./fixtures/ki-text.txt', import.meta.url), 'utf8');
   const vorher = check(text).findings;
@@ -132,4 +154,13 @@ test('F5: Grußformel in derselben Zeile ist kein abgebrochener Text, ein echter
   for (const gruss of ['Kind regards', 'Best regards, Petra Weber', 'Yours sincerely']) assert.equal(f5(`The offer is attached. Please call me with any questions. ${gruss}`, 'en'), 0, gruss);
   assert.equal(f5(`${brief} Der zweite Teil der Lieferung kommt dann`, 'de'), 1);
   assert.equal(f5(`${brief} Wir schließen den Brief mit freundlichen Grüßen und`, 'de'), 1);
+});
+
+test('Kommandozeile liest den Stil aus der Konfiguration', () => {
+  const ordner = mkdtempSync(join(tmpdir(), 'vincent-'));
+  writeFileSync(join(ordner, '.askvincentrc.json'), JSON.stringify({ stil: { anrede: 'du', probe: 'Komm vorbei!' } }));
+  const aus = execFileSync(process.execPath, [new URL('../src/cli.js', import.meta.url).pathname, 'fix', '--prompt', '--lang', 'de'], { cwd: ordner, input: 'Das ist von entscheidender Bedeutung für Sie.', encoding: 'utf8' });
+  rmSync(ordner, { recursive: true });
+  assert.match(aus, /immer „du“/);
+  assert.match(aus, /»Komm vorbei!«/);
 });
