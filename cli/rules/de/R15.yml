@@ -5,7 +5,7 @@ weight: 2
 name: Aufgeblähte Bedeutung
 patterns:
   - '\b(?:ist|steht als|dient als) (?:ein )?(?:eindrucksvolles |lebendiges )?zeugnis\b'
-  - '\bspielt (?:eine|weiterhin eine) (?:wichtige|bedeutende|zentrale|entscheidende|wesentliche) rolle\b'
+  - '\bspiel(?:t|en|te|ten) (?:eine|weiterhin eine) (?:wichtige|bedeutende|zentrale|entscheidende|wesentliche) rolle\b'
   - '\bunterstreicht (?:seine|ihre|die) bedeutung\b'
   - '\bhinterlässt (?:einen )?bleibenden eindruck\b'
   - '\bschlüsselmoment\b'

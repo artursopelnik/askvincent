@@ -362,19 +362,23 @@ export function rewriteWithRules(text, result, rules) {
 
 // Auftrag für die eigene KI: nur die Stellen, die AskVincent nicht sicher selbst ändern kann.
 export function rewritePrompt(text, left, lang = 'de') {
-  const stellen = left.filter((f) => f.length > 0).map((f) => `- Zeile ${f.line}, „${f.excerpt}“: ${f.name}. ${f.hint || ''}`.trim());
+  // Das gefundene Wort steht vorn: Mit dem Ausschnitt allein riet die KI, welches gemeint ist (Test vom 29.12.2026).
+  const wort = (f) => { const w = text.slice(f.index, f.index + f.length).replace(/\s+/g, ' ').trim(); return w && w.length <= 80 ? `„${w}“ in ` : ''; };
+  const stellen = left.filter((f) => f.length > 0).map((f) => `- Zeile ${f.line}, ${wort(f)}„${f.excerpt}“: ${f.name}. ${f.hint || ''}`.trim());
   if (lang === 'en') {
     return [
       'Revise the text below. Change only these passages:',
-      ...stellen.map((s) => s.replace('Zeile', 'Line').replace(/„|“/g, '"')),
-      'Rules: Numbers, dates, prices, deadlines, names, direct quotes and sources stay exactly the same. Add nothing: no new facts, examples, experiences or quotes. Whatever is not in the text stays out of it. Keep the tone and the form of address: formal stays formal, technical terms stay. If a passage is fine as it is, leave it.',
+      ...stellen.map((s) => s.replace('Zeile', 'Line').replace('“ in „', '" in "').replace(/„|“/g, '"')),
+      'Rules: Numbers, dates, prices, deadlines, names, direct quotes and sources stay exactly the same. Add nothing: no new facts, examples, experiences or quotes. Whatever is not in the text stays out of it. Keep the tone and the form of address: formal stays formal, technical terms stay. All other sentences stay word for word.',
+      'The words named first no longer appear in the result, nor does a similar buzzword. Only if they are meant literally do they stay. If no sensible sentence is left without them, say the core in one short, everyday sentence.',
       'Return only the revised text, no introduction.', '', text,
     ].join('\n');
   }
   return [
     'Überarbeite den Text unten. Ändere nur diese Stellen:',
     ...stellen,
-    'Regeln: Zahlen, Daten, Beträge, Fristen, Namen, wörtliche Zitate und Quellenangaben bleiben genau gleich. Erfinde nichts dazu: keine neuen Fakten, Beispiele, Erfahrungen oder Zitate. Was nicht im Text steht, kommt auch nicht hinein. Ton und Anrede bleiben: Förmliches bleibt förmlich, Fachbegriffe bleiben stehen. Ist eine Stelle so in Ordnung, lass sie stehen.',
+    'Regeln: Zahlen, Daten, Beträge, Fristen, Namen, wörtliche Zitate und Quellenangaben bleiben genau gleich. Erfinde nichts dazu: keine neuen Fakten, Beispiele, Erfahrungen oder Zitate. Was nicht im Text steht, kommt auch nicht hinein. Ton und Anrede bleiben: Förmliches bleibt förmlich, Fachbegriffe bleiben stehen. Alle anderen Sätze bleiben Wort für Wort gleich.',
+    'Die zuerst genannten Wörter kommen im Ergebnis nicht mehr vor, auch kein gleichbedeutendes Modewort. Nur wenn sie wörtlich gemeint sind, bleiben sie stehen. Bleibt ohne sie kein sinnvoller Satz übrig, sag den Kern in einem kurzen, alltäglichen Satz.',
     'Gib nur den überarbeiteten Text zurück, ohne Einleitung.', '', text,
   ].join('\n');
 }

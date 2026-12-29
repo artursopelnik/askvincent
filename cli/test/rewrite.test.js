@@ -49,6 +49,27 @@ test('Was nicht sicher geht, bleibt offen und landet im Auftrag für die eigene 
   assert.ok(p.endsWith(text));
 });
 
+test('Der Auftrag nennt das gefundene Wort und schützt den Rest (Artur, 29.12.2026)', () => {
+  const de = 'Es ist von entscheidender Bedeutung, innovative Lösungen nahtlos zu implementieren.';
+  const p = rewritePrompt(de, check(de).findings);
+  assert.match(p, /Zeile 1, „nahtlos“ in „/);
+  assert.match(p, /Zeile 1, „von entscheidender Bedeutung“ in „/);
+  assert.match(p, /Alle anderen Sätze bleiben Wort für Wort gleich/);
+  assert.match(p, /wörtlich gemeint/);
+  const en = 'It is crucial to seamlessly implement innovative solutions.';
+  const e = rewritePrompt(en, check(en, { lang: 'en' }).findings, 'en');
+  assert.match(e, /Line 1, "seamlessly" in "/);
+  assert.match(e, /All other sentences stay word for word/);
+});
+
+test('R15 findet die Rolle auch in Mehrzahl und Vergangenheit, das Theater nicht', () => {
+  const r15 = (t, lang) => check(t, { lang }).findings.some((f) => f.rule === 'R15');
+  assert.ok(r15('Nachtlinsen spielen eine zentrale Rolle.', 'de'));
+  assert.ok(r15('Der Brunnen spielte eine wichtige Rolle.', 'de'));
+  assert.ok(!r15('Die Kinder spielen eine Rolle im Theater.', 'de'));
+  assert.ok(r15('It played a vital role in the town.', 'en'));
+});
+
 test('Der umgeschriebene KI-Text hat weniger Funde und keine neuen', () => {
   const text = readFileSync(new URL('./fixtures/ki-text.txt', import.meta.url), 'utf8');
   const vorher = check(text).findings;

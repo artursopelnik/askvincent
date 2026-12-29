@@ -5,7 +5,7 @@ weight: 2
 name: Inflated significance
 patterns:
   - '\b(?:serves|stands) as a (?:testament|reminder|symbol)\b'
-  - '\bplays? an? (?:vital|crucial|pivotal|significant|key|important) role\b'
+  - '\bplay(?:s|ed)? an? (?:vital|crucial|pivotal|significant|key|important) role\b'
   - '\bunderscores? (?:its|their|the) (?:importance|significance)\b'
   - '\bleaves? a lasting (?:impression|legacy)\b'
   - '\b(?:deeply rooted|enduring legacy|pivotal moment)\b'
