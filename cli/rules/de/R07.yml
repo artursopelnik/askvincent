@@ -4,7 +4,7 @@ tier: reflex
 weight: 2
 name: Leere Verstärker
 patterns:
-  - '\bnahtlos(?:e[mnrs]?)?\b'
+  - '\bnahtlos(?:e[mnrs]?)?\b(?! (?:gezogen|geschweißt|stahlrohr|rohr))'
   - '\bmaßgeschneidert(?:e[mnrs]?)?\b'
   - '\bganzheitlich(?:e[mnrs]?)?\b'
   - '\bessenziell(?:e[mnrs]?)?\b'

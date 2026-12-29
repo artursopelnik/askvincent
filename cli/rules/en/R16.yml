@@ -8,8 +8,11 @@ patterns:
   - '\bbreathtaking\b'
   - '\bmust-(?:see|visit)\b'
   - '\bin the heart of\b'
-  - '\bnestled (?:in|among|between)\b'
+  - '\bnestled (?:in the heart of|in|among|between)\b'
   - '\bvibrant\b'
+  - '\bhidden gems?\b'
+  - '\bstunning (?:views?|scenery|landscapes?|backdrop)\b'
+  - '\bboasts? (?:a|an)\b'
 fix:
   art: streichen
   vorWort: true

@@ -4,7 +4,7 @@ tier: reflex
 weight: 2
 name: Empty intensifiers
 patterns:
-  - '\bseamless(?:ly)?\b'
+  - '\bseamless(?:ly)?\b(?! (?:steel|stainless|tub(?:e|es|ing)|pipes?|gutters?|stockings))'
   - '\btailored\b'
   - '\bholistic\b'
   - '\bcutting-edge\b'
@@ -12,6 +12,13 @@ patterns:
   - '\bgroundbreaking\b'
   - '\bstate-of-the-art\b'
   - '\bbest-in-class\b'
+  - '\bgame.?changing\b'
+  - '\bworld-class\b'
+  - '\bunparalleled\b'
+  - '\bdynamic team\b'
+  - '\brobust (?:solutions?|frameworks?|platforms?)\b'
+  - '\bbespoke solutions?\b'
+  - '\bmeticulously (?:crafted|designed|curated)\b'
 fix:
   art: streichen
   vorWort: true

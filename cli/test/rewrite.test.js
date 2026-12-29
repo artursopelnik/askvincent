@@ -70,6 +70,16 @@ test('R15 findet die Rolle auch in Mehrzahl und Vergangenheit, das Theater nicht
   assert.ok(r15('It played a vital role in the town.', 'en'));
 });
 
+test('Englisch findet geläufige Werbewörter, wörtlich Gemeintes nicht (Artur, 29.12.2026)', () => {
+  const n = (t, lang = 'en') => check(t, { lang }).findings.length;
+  for (const t of ['We leverage our network.', 'Elevate your brand with us.', 'A game-changing product.', 'Harness the power of data.', 'Take it to the next level.', 'We offer world-class service.', 'The hotel boasts a pool.', 'Look no further.'])
+    assert.ok(n(t) > 0, t);
+  for (const t of ['The seamless steel tube withstands 16 bar.', 'Leverage ratios rose in May.', 'The lift elevates the car.', 'She boasted about it.'])
+    assert.equal(n(t), 0, t);
+  assert.equal(n('Das Rohr ist nahtlos gezogen.', 'de'), 0);
+  assert.ok(n('Wir bieten nahtlose Abläufe.', 'de') > 0);
+});
+
 test('Der umgeschriebene KI-Text hat weniger Funde und keine neuen', () => {
   const text = readFileSync(new URL('./fixtures/ki-text.txt', import.meta.url), 'utf8');
   const vorher = check(text).findings;
