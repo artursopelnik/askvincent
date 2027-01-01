@@ -156,6 +156,16 @@ test('F5: Grußformel in derselben Zeile ist kein abgebrochener Text, ein echter
   assert.equal(f5(`${brief} Wir schließen den Brief mit freundlichen Grüßen und`, 'de'), 1);
 });
 
+test('F5: Signatur mit Ort und Berufszeile ist kein abgebrochener Text, ein Satz nach dem Gruß schon', () => {
+  const f5 = (t, lang) => check(t, { lang }).findings.filter((f) => f.rule === 'F5').length;
+  const brief = 'Das Angebot liegt bei. Rückfragen beantwortet Frau Weber unter der Durchwahl 214.';
+  assert.equal(f5(`${brief}\n\nViele Grüße aus Frankfurt\nPetra Weber\nSoftwareentwicklerin, CPUX-F seit 2021`, 'de'), 0);
+  assert.equal(f5(`${brief}\n\nMit freundlichen Grüßen\nPetra Weber\nWeber Dachtechnik GmbH, Darmstadt`, 'de'), 0);
+  assert.equal(f5('The offer is attached. Please call me with any questions.\n\nBest regards from Frankfurt,\nPetra Weber\nSoftware developer, certified since 2021', 'en'), 0);
+  assert.equal(f5(`${brief}\n\nViele Grüße\nPetra Weber\n\nPS: Der zweite Teil der Lieferung kommt erst in der nächsten Woche, weil dann`, 'de'), 1);
+  assert.equal(f5(`${brief}\n\nDer zweite Teil der Lieferung kommt dann`, 'de'), 1);
+});
+
 test('Kommandozeile liest den Stil aus der Konfiguration', () => {
   const ordner = mkdtempSync(join(tmpdir(), 'vincent-'));
   writeFileSync(join(ordner, '.askvincentrc.json'), JSON.stringify({ stil: { anrede: 'du', probe: 'Komm vorbei!' } }));

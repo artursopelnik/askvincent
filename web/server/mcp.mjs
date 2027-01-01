@@ -17,10 +17,13 @@ const REGELN = {
 };
 export const MAX_KOERPER = 256 * 1024;
 
+// Version der CLI, aus der Kern und Regeln stammen (schreibt scripts/sync-engine.mjs)
+const { version } = JSON.parse(readFileSync(new URL('./kern/version.json', import.meta.url), 'utf8'));
+
 const INFO = {
     name: 'askvincent',
     title: 'Frag Vincent',
-    version: '1.0.2',
+    version,
     websiteUrl: 'https://askvincent.app/',
     icons: [
       { src: 'https://askvincent.app/favicon.svg', mimeType: 'image/svg+xml', sizes: ['any'] },
