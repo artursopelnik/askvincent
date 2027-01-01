@@ -179,7 +179,7 @@ Cursor and others:
 | **Patterns** | "The result? Unforgettable.", rules of three, em dashes, sentences that are all the same length |
 | **Leftovers from the chat** | "Here is your text", placeholders, Markdown, hidden characters |
 
-Leftovers such as "Here is your text" are serious errors: with one of them, a text cannot be *Unique*. Everything else lowers the score, depending on how much filler there is per hundred words.
+AI meta text, placeholders and Markdown in plain text are serious errors, and so is a text that breaks off in the middle. With one of them, a text cannot be *Unique*. Everything else lowers the score, depending on how much filler there is per hundred words.
 
 <table align="center">
   <tr>
