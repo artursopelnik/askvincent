@@ -11,13 +11,9 @@ Vincent finds the filler phrases and AI patterns that make a text interchangeabl
   - `fix_safe` returns the text with safe corrections, such as dashes and quotation marks
   - `get_rules` lists the rules with examples
 
-## Install and try it
+## Try it
 
-```
-/plugin install askvincent --marketplace artursopelnik/askvincent
-```
-
-Then ask in your own words:
+Ask in your own words:
 
 > Check this product description with Vincent and rewrite what he finds.
 
