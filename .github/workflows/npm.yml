@@ -1,6 +1,7 @@
 name: npm veröffentlichen
 
 # Steht in cli/package.json eine Version, die es auf npm noch nicht gibt, veröffentlicht dieser Workflow sie.
+# Danach bekommt der Commit den Tag und ein Release mit dem Abschnitt aus cli/CHANGELOG.md.
 # Per Trusted Publishing (OIDC), ohne gespeicherten Token. Auf npmjs.com eingetragen: artursopelnik/askvincent, npm.yml.
 on:
   push:
@@ -15,6 +16,8 @@ permissions:
 jobs:
   veroeffentlichen:
     runs-on: ubuntu-latest
+    outputs:
+      neu: ${{ steps.version.outputs.neu }}
     defaults:
       run:
         working-directory: cli
@@ -37,3 +40,20 @@ jobs:
         run: npm install -g npm@latest
       - if: steps.version.outputs.neu == 'ja'
         run: npm publish --access public
+
+  # Eigener Job: Nur er darf ins Repo schreiben, nicht der Job mit den fremden Paketen.
+  release:
+    needs: veroeffentlichen
+    if: needs.veroeffentlichen.outputs.neu == 'ja'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tag und Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./cli/package.json').version")
+          awk -v v="$V" '/^## /{an = ($2 == v); next} an' cli/CHANGELOG.md > "$RUNNER_TEMP/notizen.md"
+          gh release create "v$V" --target "$GITHUB_SHA" --title "v$V" --notes-file "$RUNNER_TEMP/notizen.md"
