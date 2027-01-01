@@ -83,6 +83,14 @@ const FUNCTION_WORDS = new Set([
 ]);
 
 const GRUSS = /(?:^|[.!?]\s+)(?:[Mm]it (?:freundlichen|besten|herzlichen|lieben) Grüßen|(?:Freundliche|Viele|Beste|Herzliche|Liebe) Grüße|Hochachtungsvoll|(?:Kind|Best|Warm) regards|Yours (?:sincerely|faithfully|truly)|Sincerely),?(?:\s+\p{Lu}[\p{L}.-]*){0,4}$/u;
+// Eigene Zeile mit Gruß („Viele Grüße aus Frankfurt“), danach höchstens fünf kurze Zeilen: Das ist eine Signatur.
+const GRUSSZEILE = /^(?:[Mm]it (?:freundlichen|besten|herzlichen|lieben) Grüßen|(?:Freundliche|Viele|Beste|Herzliche|Liebe) Grüße|Hochachtungsvoll|(?:Kind|Best|Warm) regards|Yours (?:sincerely|faithfully|truly)|Sincerely)(?:,?$|,? (?:aus|from) \p{Lu}[\p{L} .-]{1,40},?$)/u;
+function endetMitSignatur(text) {
+  const zeilen = text.split('\n').map((z) => z.trim()).filter(Boolean);
+  const i = zeilen.findLastIndex((z) => GRUSSZEILE.test(z));
+  const danach = zeilen.slice(i + 1);
+  return i >= 0 && danach.length <= 5 && danach.every((z) => z.length <= 60);
+}
 const DETECTORS = {
   // R3: Überschriften mit englischer Großschreibung („Die Besten Tipps Für …“)
   title_case(text) {
@@ -147,13 +155,13 @@ const DETECTORS = {
     return hits.length >= 2 ? hits : [];
   },
 
-  // F5: Text bricht ab oder Klammern bleiben offen. Eine Grußformel am Ende, auch mit Namen, ist kein Abbruch.
+  // F5: Text bricht ab oder Klammern bleiben offen. Grußformel oder Signatur am Ende sind kein Abbruch.
   truncated(text) {
     const hits = [];
     const trimmed = text.trimEnd();
     const lastLine = trimmed.split('\n').pop().trim();
     const isProse = lastLine.length > 30 && !/^([-*+]|\d+\.|#{1,6})\s/.test(lastLine);
-    if (isProse && !/[.!?…:)"“»]$/.test(lastLine) && !GRUSS.test(lastLine)) {
+    if (isProse && !/[.!?…:)"“»]$/.test(lastLine) && !GRUSS.test(lastLine) && !endetMitSignatur(trimmed)) {
       hits.push({ index: trimmed.length - lastLine.length, length: lastLine.length });
     }
     const open = (text.match(/\(/g) || []).length;
