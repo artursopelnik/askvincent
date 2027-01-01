@@ -1,5 +1,10 @@
 # Änderungen
 
+## Nächste Version
+
+- Eine Signatur mit Ort oder Berufszeile gilt nicht mehr als abgebrochener Text.
+- Der Connector auf askvincent.app meldet die Version der CLI, von der sein Kern stammt.
+
 ## 1.1.1 (29.12.2026)
 
 - Neu: Dein Stil. Anrede und eigene Sätze kommen mit in den Auftrag für die eigene KI, je Projekt in `.askvincentrc.json`.
