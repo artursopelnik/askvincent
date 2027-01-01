@@ -29,6 +29,7 @@
   <img src="https://img.shields.io/badge/language_model-none-2ea44f" alt="No language model">
   <img src="https://img.shields.io/badge/API_key-not_needed-2ea44f" alt="No API key needed">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-artursopelnik-askvincent-2e63b1c9"><img src="https://mcp-index.tensorblock.co/v1/servers/github-artursopelnik-askvincent-2e63b1c9/badge.svg" alt="Indexed on TensorBlock MCP Index"></a>
 </p>
 
 ## What you get
