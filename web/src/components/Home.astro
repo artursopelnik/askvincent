@@ -316,6 +316,7 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
 
 <script type="application/json" id="i18n" set:html={JSON.stringify(t.skript)}></script>
 <script src="../lib/home.js"></script>
+<script src="../lib/pinsel.js"></script>
 
 <style>
   .seite { font-size: 18px; color: var(--ink); }
@@ -377,6 +378,13 @@ const mail = (betreff: string) => `mailto:me@artursopelnik.de?subject=${encodeUR
   .vorschau .neu { padding: 10px 12px 12px 14px; border-radius: 8px; border-left: 4px solid var(--yellow); background: var(--paper); color: var(--ink); font-weight: 500; }
   .vorschau .neu .etikett { color: var(--blue); }
   .vorschau > p { margin-top: 14px; }
+  /* Pinselstrich: pinsel.js setzt diese Klassen. Ohne Skript bleibt die Karte, wie sie oben beschrieben ist. */
+  .vorschau li.leer .alt mark { text-decoration-color: transparent; background: linear-gradient(#D9634B, #D9634B) no-repeat 0 58% / 0 3px; -webkit-box-decoration-break: slice; box-decoration-break: slice; }
+  .vorschau li.durch .alt mark { background-size: 100% 3px; transition: background-size .6s ease-in-out; }
+  .vorschau li.leer .neu { position: relative; z-index: 0; border-left: 0; padding-left: 16px; padding-block: 12px 14px; background: none; opacity: 0; }
+  .vorschau li.gemalt .neu { opacity: 1; }
+  .vorschau li.leer .neu .etikett { color: #33291A; }
+  .vorschau .neu :global(canvas) { position: absolute; z-index: -1; inset: 0 -6px; width: calc(100% + 12px); height: 100%; }
   /* Umschalter: ein gelber Schieber gleitet unter die gewählte Seite */
   .tabs { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; margin: 10px 0 16px; padding: 4px; border-radius: 999px; background: #E3E7EF; }
   .tabs button { position: relative; z-index: 1; font: inherit; font-size: 16px; font-weight: 600; padding: 0 22px; min-height: 44px; min-width: 112px; border: 0; border-radius: 999px; background: none; color: var(--body); cursor: pointer; transition: color .25s ease; }
