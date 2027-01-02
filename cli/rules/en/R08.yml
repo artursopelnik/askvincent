@@ -5,7 +5,8 @@ weight: 2
 name: Contrast formula repeated
 min_count: 2
 patterns:
-  - '\bit(?:[''’]s| is) not (?:just|only|merely) (?:about )?[^.!?]{1,80}(?:,|;|—) ?it(?:[''’]s| is)\b'
+  - '\b(?:it|this|that)(?:[''’]s not| is not| isn[''’]t) [^.!?]{1,80}[.,;:–—]\s*(?:it|this|that)(?:[''’]s| is)(?! not\b|n[''’]t\b)\b'
+  - '\bstop [\p{L}-]+ing\b[^.!?]{0,60}[.,;:–—]\s*(?:and )?start [\p{L}-]+ing\b'
   - '\bnot only\b[^.!?]{0,80}\bbut also\b'
 examples:
   hit: 'It''s not just a website, it''s a promise. We are not only fast but also reliable.'

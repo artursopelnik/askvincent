@@ -10,16 +10,10 @@ AskVincent prüft nach festen Regeln, ohne Sprachmodell. Es liefert einen Vincen
 ## Welcher Weg
 
 1. **MCP-Werkzeuge vorhanden** (`check_text`, `check_url`, `fix_safe`, `get_rules`): diese nutzen.
-2. **Sonst die Kommandozeile**, wenn sie installiert ist: `askvincent check --json datei.md` (Markdown und Sprache werden erkannt, stdin mit `-`). Website: `askvincent scan <url> --json`.
-3. **Sonst den öffentlichen Server** per HTTP:
+2. **Sonst die Kommandozeile** von AskVincent, wenn sie installiert ist. Welche Befehle es gibt, steht in ihrer Hilfe.
+3. **Sonst den öffentlichen Server** `https://askvincent.app/mcp` direkt ansprechen. Er spricht MCP über HTTP und merkt sich nichts zwischen den Anfragen: Ein einzelner Aufruf von `tools/call` mit dem Werkzeug `check_text` und dem Text im Feld `text` genügt.
 
-```bash
-curl -s https://askvincent.app/mcp \
-  -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' \
-  -d "$(jq -n --arg t "$(cat datei.md)" '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"check_text",arguments:{text:$t}}}')"
-```
-
-Texte werden dort nicht gespeichert. Für vertrauliche Texte trotzdem den lokalen Weg nehmen (`askvincent mcp` oder die Kommandozeile).
+Texte werden dort nicht gespeichert. Für vertrauliche Texte trotzdem den lokalen Weg über die Kommandozeile nehmen.
 
 ## Ablauf
 

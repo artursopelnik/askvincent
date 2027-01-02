@@ -9,6 +9,9 @@ patterns:
   - '\bes ist (?:wichtig|erwähnenswert) zu (?:beachten|betonen|erwähnen|bemerken|bedenken)\b'
   - '\bin gewisser weise\b'
   - '\bes sei (?:darauf hingewiesen|angemerkt)\b'
+  - '\b(?:seien|sind) wir (?:doch )?(?:mal |einmal )?(?:ganz )?ehrlich\b'
+  - '\bich bin (?:jetzt )?(?:mal|einmal) (?:ganz )?ehrlich\b'
+  - '\bhand aufs herz(?=\s*[:.,–—])'
 examples:
   hit: 'Es ist wichtig zu beachten, dass die Kosten variieren.'
   miss: 'Die Kosten hängen von der Seitenzahl ab.'

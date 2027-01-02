@@ -5,7 +5,9 @@ weight: 2
 name: Kontrastformel gehäuft
 min_count: 2
 patterns:
-  - '\bes geht nicht (?:nur )?(?:um|darum)\b[^.!?]{0,80}\b(?:sondern|es geht)\b'
+  - '\bes geht (?:hier |dabei )?nicht (?:nur )?(?:um|darum)\b[^.!?]{0,80}(?:\bsondern\b|[.,;:–—]\s*es geht\b)'
+  - '\b(?:das|dies|es) ist (?:nicht|kein(?:e[nmrs]?)?) [^.!?]{1,80}[.,;:–—]\s*(?:das|dies|es) ist\b(?! (?:nicht|kein(?:e[nmrs]?)?)\b)'
+  - '\bhör(?:t|en sie)? auf,? [^.!?]{1,60}[.,;:–—]\s*(?:und )?fang(?:t|en sie)? an\b'
   - '\bnicht nur\b[^.!?]{0,80}\bsondern auch\b'
 examples:
   hit: 'Es geht nicht um Technik, sondern um Menschen. Wir sind nicht nur schnell, sondern auch sicher.'

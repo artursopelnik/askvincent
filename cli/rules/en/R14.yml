@@ -7,6 +7,10 @@ patterns:
   - '\bno discussion of [^.!?]{1,40} would be complete without\b'
   - '\bit(?:[''’]s| is) (?:important|worth|crucial) (?:to note|noting|to remember|to mention) that\s+'
   - '\bit should be noted that\s+'
+  - '\blet me be (?:completely |totally |brutally |really )?(?:honest|real)\b'
+  - '\blet[''’]s be (?:completely |totally |brutally |really )?(?:honest|real)\b(?! (?:with|about|to)\b)'
+  - '\bi(?:[''’]ll| will) be (?:completely |totally |brutally |really )?honest\b'
+  - '\bhere(?:[''’]s| is) the (?:thing|truth|kicker)(?=\s*[:.,–—])'
 fix:
   art: streichen
   nur: [1, 2]

@@ -13,6 +13,8 @@ patterns:
   - '\b(?:auf diesem Weg|auf meinem Weg) begleitet\b'
   - '\b(?:stolz|glücklich),? (?:euch|Ihnen) (?:verkünden|mitteilen) zu (?:dürfen|können)\b'
   - '\bdie Reise geht weiter\b'
+  - '\blass(?:t|en Sie)? das (?:mal |erst ?mal |einmal |kurz )?(?:sacken|auf (?:dich|euch|Sie) wirken)\b'
+  - '(?:^|(?<=[.!?]\s))lies (?:das|den Satz) (?:ruhig )?noch ?(?:ein)?mal(?=[.!:])'
 examples:
   hit: 'Ich freue mich riesig, euch mitteilen zu dürfen, dass ich ab Januar ein neues Kapitel aufschlage!'
   miss: 'Ab Januar bin ich Teamleiterin Digitales beim Landesarchiv Hessen.'

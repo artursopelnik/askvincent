@@ -12,6 +12,9 @@ patterns:
   - '\bcan.t wait to see what\b'
   - '\bthe journey continues\b'
   - '\bgrateful (?:to|for) everyone who\b'
+  - '\blet that sink in\b'
+  - '(?:^|(?<=[.!?]\s))read that again(?=[.!:])'
+  - '\bthat[''’]s the real (?:story|win|magic|secret|lesson)\b'
 examples:
   hit: 'I am thrilled to announce that I am starting a new chapter in January!'
   miss: 'From January, I lead the digital team at the Hesse State Archives.'
