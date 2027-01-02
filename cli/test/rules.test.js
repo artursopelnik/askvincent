@@ -61,6 +61,16 @@ for (const [lang, id, text] of [
   ['de', 'R8', 'Hör auf zu raten. Fang an zu messen. Es geht nicht um Technik, es geht um Menschen.'],
   ['de', 'R14', 'Seien wir mal ehrlich: Die erste Fassung war langsam.'],
   ['de', 'R26', 'Wir haben 40 Stunden gespart. Lass das mal sacken.'],
+  ['en', 'R4', "We tested three ovens. Let's dive in."],
+  ['en', 'R4', 'Without further ado, here is the menu.'],
+  ['en', 'R6', 'Unlock the power of your data and supercharge your sales.'],
+  ['en', 'R16', "Whether you're a beginner or a seasoned pro, this course helps."],
+  ['de', 'R6', 'Hier kommt unser neuer Ofen ins Spiel.'],
+  ['de', 'R6', 'Wir heben Ihre Werbung auf das nächste Level.'],
+  ['de', 'R6', 'So können Sie Ihr volles Potenzial entfalten.'],
+  ['de', 'R6', 'Entfalte dein volles Potenzial!'],
+  ['de', 'R6', 'Gute Planung ist der Schlüssel zum Erfolg.'],
+  ['de', 'R16', 'Egal ob Einsteiger oder Profi, bei uns bist du richtig.'],
 ]) test(`${lang} ${id} findet: ${text}`, () => assert.ok(regeln(text, lang).includes(id)));
 for (const [lang, text] of [
   ['en', "This isn't a bug, it's a missing setting."],
@@ -69,5 +79,8 @@ for (const [lang, text] of [
   ['en', 'Run one command. Send one PDF. Here is what I learned in Kassel.'],
   ['de', 'Das ist nicht rot, sondern blau. Der Laden ist nicht groß, sondern hoch.'],
   ['de', 'Es geht nicht um den Preis, es geht um die Lieferzeit.'],
+  ['en', "Let's dive in the lake. Whether you're a tenant or an owner, the fee is 20 euros. Supercharged engines need more fuel."],
+  ['de', 'Der Ersatzspieler kommt ins Spiel. Der Schlüssel zum Keller hängt im Flur. Das Potenzial liegt bei 40 Kilowatt.'],
+  ['de', 'Ob Anfänger zugelassen sind, steht im Plan. Im Spiel geht es auf das nächste Stockwerk.'],
   ['de', 'Das Team ist ehrlich. Der Teig muss sacken. Lies das Kapitel noch einmal.'],
-]) test(`${lang} kein Fehlalarm: ${text}`, () => assert.deepEqual(regeln(text, lang).filter((r) => ['R8', 'R14', 'R26'].includes(r)), []));
+]) test(`${lang} kein Fehlalarm: ${text}`, () => assert.deepEqual(regeln(text, lang).filter((r) => ['R4', 'R6', 'R8', 'R14', 'R16', 'R26'].includes(r)), []));

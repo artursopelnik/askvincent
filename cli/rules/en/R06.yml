@@ -23,6 +23,8 @@ patterns:
   - '\brevolutioni[sz](?:e|es|ing) (?:the way|how|your)\b'
   - '\bfoster(?:s|ing)? (?:a sense of|growth|innovation|collaboration|creativity|connections?)\b'
   - '\bcomprehensive guide\b'
+  - '\bunlock(?:s|ing)? the (?:full |true )?power of\b'
+  - '\bsupercharg(?:e|es|ing) (?:your|our|their)\b'
 examples:
   hit: 'Let''s delve into the rich tapestry of design systems.'
   miss: 'This guide explains how design tokens work.'

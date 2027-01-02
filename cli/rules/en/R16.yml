@@ -13,6 +13,7 @@ patterns:
   - '\bhidden gems?\b'
   - '\bstunning (?:views?|scenery|landscapes?|backdrop)\b'
   - '\bboasts? (?:a|an)\b'
+  - '\bwhether you(?:[''’]re| are) (?:just starting out|(?:a|an) (?:complete |total |absolute |seasoned |curious )?(?:beginner|newbie|novice|professional|pro|expert|enthusiast))\b[^.!?]{0,40}\bor\b'
 fix:
   art: streichen
   vorWort: true

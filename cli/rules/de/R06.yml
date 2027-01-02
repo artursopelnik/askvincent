@@ -12,6 +12,11 @@ patterns:
   - '\b(?:spannende|aufregende|gemeinsame) reise\b'
   - '\b(?:digitale|technologische|regulatorische)n? landschaft\b'
   - '\bmacht (?:das |es )?(?:total |absolut )?sinn\b'
+  - '\b(?:hier|genau hier|an dieser stelle) komm(?:t|en) [^.!?]{2,50} ins spiel\b'
+  - '\bauf(?:s| das| ein)(?: ganz)? (?:nächstes?|neues) level\b'
+  - '\b(?:volles|ganzes|ungeahntes|wahres|volle) potenzial (?:[^.!?]{0,20} )?(?:entfalten|entfaltet|ausschöpf(?:en|t)|freisetz(?:en|t)|entfessel[nt])\b'
+  - '\b(?:entfalten sie|entfalte|entdecken sie|entdecke) (?:ihr|dein) (?:volles|ganzes|wahres) potenzial\b'
+  - '\bschlüssel zum erfolg\b'
 examples:
   hit: 'Lass uns gemeinsam in die Welt der Design Systems eintauchen.'
   miss: 'Im Workshop lernen Sie, wie ein Design System aufgebaut ist.'

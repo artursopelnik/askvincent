@@ -10,6 +10,7 @@ patterns:
   - '\bim herzen (?:von|des|der)\b'
   - '\b(?:malerisch|idyllisch) eingebettet\b'
   - '\bbeeindruckende[mnrs]? natürliche[mnrs]? schönheit\b'
+  - '\b(?:egal,? )?ob (?:sie |du )?(?:blutiger? |absolute[rn]? |neugierige[rn]? )?(?:einsteiger|anfänger|neuling)(?:in)?s? oder (?:erfahrene[rn]? |alte[rn]? )?(?:profi|experte|expertin|fortgeschrittene[rn]?|kenner|hase)(?:s|n)?\b'
 fix:
   art: streichen
   vorNomen: true
